@@ -1,5 +1,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
 @prefix schema: <http://schema.org/> .
 @prefix gtfs: <http://vocab.gtfs.org/terms#> .
 
@@ -31,3 +35,39 @@ gtfs:thursday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:thursday ) .
 gtfs:friday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:friday ) .
 gtfs:saturday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:saturday ) .
 gtfs:sunday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:sunday ) .
+
+# Linked GTFS used to reuse properties from other vocabularies. It now has its own property for each.
+# As these are equivalent, older data can be used with the GTFS terms, and newer data can still be
+# used by clients that only know the other vocabulary.
+# Caution: a gtfs:Station used to have its rider-facing code in dct:identifier, which is now gtfs:code.
+# For such data, gtfs:identifier will contain that code.
+
+gtfs:name owl:equivalentProperty foaf:name .
+gtfs:url owl:equivalentProperty foaf:page .
+gtfs:phone owl:equivalentProperty foaf:phone .
+gtfs:latitude owl:equivalentProperty geo:lat .
+gtfs:longitude owl:equivalentProperty geo:long .
+gtfs:identifier owl:equivalentProperty dct:identifier .
+gtfs:description owl:equivalentProperty dct:description .
+gtfs:language owl:equivalentProperty dct:language .
+gtfs:date owl:equivalentProperty dct:date .
+gtfs:price owl:equivalentProperty schema:price .
+gtfs:currency owl:equivalentProperty schema:priceCurrency .
+gtfs:title owl:equivalentProperty dct:title .
+gtfs:issued owl:equivalentProperty dct:issued .
+gtfs:modified owl:equivalentProperty dct:modified .
+gtfs:contactPoint owl:equivalentProperty dcat:contactPoint .
+gtfs:spatial owl:equivalentProperty dct:spatial .
+gtfs:publisher owl:equivalentProperty dct:publisher .
+gtfs:accrualPeriodicity owl:equivalentProperty dct:accrualPeriodicity .
+gtfs:distribution owl:equivalentProperty dcat:distribution .
+gtfs:version owl:equivalentProperty schema:version .
+
+# Relations to classes of other vocabularies. Each gtfs:Feed also gets the EuroVoc theme Transport.
+
+gtfs:Feed rdfs:subClassOf dcat:Dataset ,
+                          [ a owl:Restriction ;
+                            owl:onProperty dcat:theme ;
+                            owl:hasValue <http://eurovoc.europa.eu/2015> ] .
+gtfs:Agency rdfs:subClassOf foaf:Agent .
+gtfs:FareClass rdfs:subClassOf schema:PriceSpecification .
