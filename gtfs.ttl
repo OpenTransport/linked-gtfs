@@ -485,7 +485,7 @@ gtfs:distanceTraveled a rdf:Property ;
                       rdfs:comment "Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route."@en ;
                       rdfs:comment "Indica la distancia a una parada desde el primer punto del recorrido. Representa una distancia de viaje real durante la ruta en unidades expresadas como pies o kilómetros. Esta información permite que quien planifica el viaje determine la porción de la forma que se debe trazar al mostrar parte de un viaje en el mapa. Los valores utilizados para gtfs:distanceTraveled se deben incrementar junto con los de gtfs:stopSequence, es decir, no se pueden usar para mostrar el recorrido inverso a lo largo de una ruta."@es ;
                       rdfs:domain gtfs:StopTime, gtfs:Shape ;
-                      rdfs:range xsd:nonNegativeInteger .
+                      rdfs:range xsd:decimal .
 
 gtfs:pickupType a rdf:Property ;
                 status:term_status "unstable"@en ;
