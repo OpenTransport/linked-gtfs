@@ -20,18 +20,18 @@
                               foaf:primaryTopic <http://vocab.gtfs.org/terms#> ;
                               dct:issued "2014-10-23"^^xsd:date ;
                               dct:modified "2026-12-16"^^xsd:date ;
-                              dct:hasFormat <https://raw.githubusercontent.com/OpenTransport/vocabulary/master/gtfs/gtfs.ttl> ;
+                              dct:hasFormat <https://raw.githubusercontent.com/OpenTransport/linked-gtfs/master/gtfs.ttl> ;
                               cc:license <http://creativecommons.org/licenses/by/3.0/> ;
                               dct:rights "Copyright 2014 - Open Transport contributors" .
 
 <http://vocab.gtfs.org/terms#> a owl:Ontology ;
                                rdfs:label "General Transit Feed Specification"@en ;
                                rdfs:label "Especificación General de Feeds de Transporte Público"@es ;
-                               dct:description "This ontology is a translation of the General Transit Feed Specification towards URIs. Its intended use is creating an exchange platform where the Linked GTFS model can be used as a start to get the right data into the right format. For semantics of the classes and properties, see https://developers.google.com/transit/gtfs/reference."@en ;
-                               dct:description "Esta ontología es una traducción de la Especificación General de Feeds de Transporte Público a URIs. El objetivo es crear una plataforma de intercambio donde el modelo Linked GTFS pueda usarse para obtener los datos correctos en el formato adecuado. Para la especificación semántica de clases y propiedades, visite https://developers.google.com/transit/gtfs/reference."@es ;
+                               dct:description "This ontology is a translation of the General Transit Feed Specification towards URIs. Its intended use is creating an exchange platform where the Linked GTFS model can be used as a start to get the right data into the right format. For semantics of the classes and properties, see https://gtfs.org/documentation/schedule/reference/."@en ;
+                               dct:description "Esta ontología es una traducción de la Especificación General de Feeds de Transporte Público a URIs. El objetivo es crear una plataforma de intercambio donde el modelo Linked GTFS pueda usarse para obtener los datos correctos en el formato adecuado. Para la especificación semántica de clases y propiedades, visite https://gtfs.org/documentation/schedule/reference/."@es ;
                                vann:preferredNamespacePrefix "gtfs" ;
                                vann:preferredNamespaceUri "http://vocab.gtfs.org/terms#";
-                               rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference> ;
+                               rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/> ;
                                dct:creator [ foaf:mbox "Pieter.Colpaert@UGent.be"; foaf:name "Pieter Colpaert" ] ;
                                dct:creator [ foaf:mbox "abyrd@conveyal.com"; foaf:name "Andrew Byrd" ] .
 
@@ -42,14 +42,14 @@ gtfs:Feed a rdfs:Class ;
           rdfs:label "GTFS Feed"@es ;
           rdfs:comment "An instance of a gtfs:Feed is a linked GTFS feed that complies to this specification."@en ;
           rdfs:comment "Una instancia de gtfs:Feed es un feed GTFS enlazado que cumple con esta especificación."@es ;
-          rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#feed_info_fields> .
+          rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#feed_infotxt> .
 
 gtfs:Agency a rdfs:Class ;
             status:term_status "stable"@en ;
             status:term_status "estable"@es ;
             rdfs:label "Agency"@en ;
 				rdfs:label "Empresa"@es ;
-            rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#agency_fields> ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#agencytxt> ;
             rdfs:comment "An agency operates a certain schedule based transport mode"@en ;
 				rdfs:comment "Una empresa opera un cierto modo de transporte de manera programada"@es .
 
@@ -70,7 +70,7 @@ gtfs:fareUrl a rdf:Property ;
              rdfs:label "URL de tarifas"@es ;
              rdfs:comment "The URL of a web page that allows a rider to purchase tickets or other fare instruments for that agency online"@en ;
              rdfs:comment "La URL de una página web que permite a un usuario comprar online billetes u otros productos de transporte de esa empresa"@es ;
-             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#agency_fields> ;
+             rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#agencytxt> ;
              rdfs:domain gtfs:Agency .
 
 gtfs:Stop a rdfs:Class;
@@ -81,14 +81,14 @@ gtfs:Stop a rdfs:Class;
             rdfs:label "Parada"@es ;
             rdfs:comment "A stop is a physical location where a vehicle stops or leaves. Multiple routes may use the same stop."@en ;
             rdfs:comment "Un lugar donde los pasajeros suben o bajan de un vehículo de transporte público."@es ;
-            rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stops_fields> .
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stopstxt> .
 
 gtfs:code a rdf:Property ;
             status:term_status "unstable"@en ;
             rdfs:label "Stop Code"@en ;
             rdfs:comment "A gtfs:code predicate defines the code that identifies a stop, or another gtfs:Location, for riders."@en ;
             gtfs:comment "This is the stop_code field"@en ;
-            rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stops_fields> .
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stopstxt> .
 
 gtfs:zone a rdf:Property ;
             status:term_status "unstable"@en ;
@@ -124,7 +124,7 @@ gtfs:Station a rdfs:Class ;
              rdfs:subClassOf gtfs:Location ;
              status:term_status "unstable"@en ;
              status:term_status "inestable"@es ;
-             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stops_fields> ;
+             rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stopstxt> ;
              rdfs:label "Station"@en ;
              rdfs:label "Estación"@es ;
              rdfs:comment "A physical structure or area that contains one or more platform."@en ;
@@ -147,7 +147,7 @@ gtfs:wheelchairAccessible a rdf:Property ;
 gtfs:WheelchairBoardingStatus a rdfs:Class ;
                               status:term_status "unstable"@en ;
                               status:term_status "inestable"@es ;
-                              rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stops_fields> ;
+                              rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stopstxt> ;
                               rdfs:label "Wheelchair Boarding Information"@en ;
 										rdfs:label "Información de accesibilidad para silla de ruedas"@es ;
                               rdfs:comment "A class whom's instances indicate how accessible a gtfs:Trip, gtfs:Stop or gtfs:Station is."@en ;
@@ -191,7 +191,7 @@ gtfs:Route a rdfs:Class ;
            rdfs:label "Ruta"@es ;
            rdfs:comment "A gtfs:Route is a commercial route followed entirely or partly by gtfs:Trips"@en ;
 			  rdfs:comment "Una gtfs:Route es un grupo de viajes (gtfs:Trips) que se muestran a los usuarios como servicio independiente"@es ;
-           rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#routes_fields> .
+           rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt> .
 
 gtfs:color a rdf:Property ;
            status:term_status "unstable"@en ;
@@ -207,7 +207,7 @@ gtfs:routeUrl a rdf:Property ;
               rdfs:label "Route URL"@en ;
               rdfs:comment "The URL of a web page about a particular route. This should be different from the URL of the agency."@en ;
               gtfs:comment "This is the route_url field in routes.txt"@en ;
-              rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#routes_fields> ;
+              rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt> ;
               rdfs:domain gtfs:Route .
 
 gtfs:textColor a rdf:Property ;
@@ -226,7 +226,7 @@ gtfs:shortName a rdf:Property ;
                rdfs:label "nombre corto"@es ;
                rdfs:comment "Short name given to a route or a trip"@en ;
                rdfs:comment "Nombre corto dado a una ruta o viaje"@es ;
-               rdfs:seeAlso <https://developers.google.com/transit/gtfs/examples/display-to-users#RouteShortName> ;
+               rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt> ;
                rdfs:subPropertyOf gtfs:title ;
                rdfs:domain gtfs:Trip, gtfs:Route .
 
@@ -238,7 +238,7 @@ gtfs:longName a rdf:Property ;
               rdfs:comment "Long name given to a route. This name is generally more descriptive than the gtfs:shortName and often includes the route's destination or stop."@en ;
               rdfs:comment "Nombre completo de una ruta"@es ;
               rdfs:domain gtfs:Route ;
-              rdfs:seeAlso <https://developers.google.com/transit/gtfs/examples/display-to-users#RouteLongName> ;
+              rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt> ;
               rdfs:subPropertyOf gtfs:title .
 
 gtfs:agency  a rdf:Property ;
@@ -259,7 +259,7 @@ gtfs:routeType a rdf:Property ;
                rdfs:comment "Enlaza al tipo de vehículo que opera en esta ruta"@es ;
                rdfs:domain gtfs:Route ;
                rdfs:range gtfs:RouteType ;
-               rdfs:seeAlso <https://developers.google.com/transit/gtfs/examples/display-to-users#RouteType>.
+               rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt>.
 
 gtfs:RouteType a rdfs:Class ;
                status:term_status "unstable"@en ;
@@ -351,7 +351,7 @@ gtfs:Trip a rdfs:Class ;
           rdfs:label "Viaje"@es ;
           rdfs:comment "A collection of gtfs:StopTimes followed by a transit vehicle"@en ;
           rdfs:comment "Trayecto de dos o más paradas realizadas por un vehículo que se produce a una gtfs:StopTime"@es ;
-          rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#trips_fields> .
+          rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#tripstxt> .
 
 gtfs:service a rdf:Property ;
              status:term_status "unstable"@en ;
@@ -414,7 +414,7 @@ gtfs:StopTime a rdfs:Class ;
               rdfs:label "Hora de parada"@es ;
               rdfs:comment "Describes a stop time as part of a trip"@en;
 				  rdfs:comment "Describe una hora de parada como parte de un viaje"@es;
-              rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stop_times_fields> .
+              rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> .
 
 gtfs:trip a rdf:Property ;
           status:term_status "unstable"@en ;
@@ -441,7 +441,7 @@ gtfs:arrivalTime a rdf:Property ;
                  rdfs:label "hora de llegada"@es ;
                  rdfs:comment "Check the original specification for special cases"@en ;
                  rdfs:comment "Compruebe la especificación original para casos especiales"@es ;
-                 rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stop_times_fields> ;
+                 rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
                  rdfs:domain gtfs:StopTime ;
                  rdfs:range xsd:duration .
 
@@ -452,7 +452,7 @@ gtfs:departureTime a rdf:Property ;
                    rdfs:label "hora de salida"@es ;
                    rdfs:comment "Check the original specification for special cases"@en ;
                    rdfs:comment "Compruebe la especificación original para casos especiales"@es ;
-                   rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stop_times_fields> ;
+                   rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
                    rdfs:domain gtfs:StopTime ;
                    rdfs:range xsd:duration .
 
@@ -474,7 +474,7 @@ gtfs:headsign a rdf:Property ;
               rdfs:label "destino del viaje"@es ;
               rdfs:comment "The gtfs:headsign property contains the text that appears on a sign that identifies the trip's destination to passengers."@en ;
               rdfs:comment "Esta propiedad apunta al texto que indica el destino del viaje a los pasajeros."@es ;
-              rdfs:seeAlso <https://developers.google.com/transit/gtfs/examples/display-to-users#TripHeadsign> ;
+              rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#tripstxt> ;
               rdfs:range xsd:string .
 
 gtfs:distanceTraveled a rdf:Property ;
@@ -580,7 +580,7 @@ gtfs:MustCoordinateWithDriverForContinuous a gtfs:ContinuousPickup, gtfs:Continu
 gtfs:Service a rdfs:Class ;
              status:term_status "unstable"@en ;
 				 status:term_status "inestable"@es ;
-             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> , <https://developers.google.com/transit/gtfs/reference#calendar_dates_fields> ;
+             rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#calendartxt> , <https://gtfs.org/documentation/schedule/reference/#calendar_datestxt> ;
              rdfs:label "Service"@en ;
              rdfs:label "Servicio"@es ;
              rdfs:comment "Identifies a set of dates when a service is available for one or more routes. The dates are specified using a weekly schedule with a start and end date, using exceptions for specific dates, or using both."@en ;
@@ -694,7 +694,7 @@ gtfs:startDate a rdf:Property ;
              rdfs:comment "La primera fecha del periodo en el que se aplica. Esta fecha está incluida en el periodo."@es ;
              gtfs:comment "This is the start_date field in calendar.txt, or the feed_start_date field in feed_info.txt"@en ;
              gtfs:comment "Este es el campo start_date en calendar.txt, o el campo feed_start_date en feed_info.txt"@es ;
-             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> ;
+             rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#calendartxt> ;
              rdfs:range xsd:date .
 
 gtfs:endDate a rdf:Property ;
@@ -706,13 +706,13 @@ gtfs:endDate a rdf:Property ;
              rdfs:comment "La última fecha del periodo en el que se aplica. Esta fecha está incluida en el periodo."@es ;
              gtfs:comment "This is the end_date field in calendar.txt, or the feed_end_date field in feed_info.txt"@en ;
              gtfs:comment "Este es el campo end_date en calendar.txt, o el campo feed_end_date en feed_info.txt"@es ;
-             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> ;
+             rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#calendartxt> ;
              rdfs:range xsd:date .
 
 gtfs:CalendarDateRule a rdfs:Class ;
                       status:term_status "unstable"@en ;
                       status:term_status "inestable"@es ;
-                      rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_dates_fields> ;
+                      rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#calendar_datestxt> ;
                       rdfs:label "Calendar date rule"@en ;
                       rdfs:label "Regla de fecha de calendario"@es ;
                       rdfs:comment "Defines exceptions for the services defined in gtfs:Service."@en ;
@@ -735,9 +735,9 @@ gtfs:dateAddition a rdf:Property ;
 gtfs:FareClass a rdfs:Class ;
                status:term_status "unstable"@en ;
                status:term_status "inestable"@es ;
-               rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#fare_attributes_fields> ,
-                 <https://developers.google.com/transit/gtfs/reference#fare_rules_fields>,
-                 <https://code.google.com/p/googletransitdatafeed/wiki/FareExamples> ;
+               rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_attributestxt> ,
+                 <https://gtfs.org/documentation/schedule/reference/#fare_rulestxt>,
+                 <https://gtfs.org/resources/gtfs-schedule-feature-guides/fares/fares-v1/> ;
                rdfs:label "Fare Class"@en ;
                rdfs:label "Clase tarifaria"@es ;
                rdfs:comment "A class describing how the fare is calculated."@en ;
@@ -872,7 +872,7 @@ gtfs:Shape a rdfs:Class ;
            rdfs:label "forma del recorrido, trayecto, itinerario"@es ;
            rdfs:comment "A polygon formed by gtfs:ShapePoints"@en ;
            rdfs:comment "Un polígono o línea formado por gtfs:ShapePoints"@es ;
-           rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#shapes_fields> .
+           rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#shapestxt> .
            
 
 gtfs:shapePoint a rdf:Property ;
@@ -888,7 +888,7 @@ gtfs:shapePoint a rdf:Property ;
 gtfs:ShapePoint a rdfs:Class ;
                 status:term_status "unstable"@en ;
 					 status:term_status "inestable"@es ;
-                rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#shapes_fields> ;
+                rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#shapestxt> ;
                 rdfs:label "Shape Point"@en ;
                 rdfs:label "Punto de recorrido"@es ;
                 rdfs:comment "A geographic point within a gtfs:Shape"@en ;
@@ -907,7 +907,7 @@ gtfs:pointSequence a rdf:Property ;
 gtfs:Frequency a rdfs:Class ;
                status:term_status "unstable"@en ;
 					status:term_status "inestable"@es ;
-               rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#frequencies_fields> ;
+               rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#frequenciestxt> ;
                rdfs:label "Frequency"@en ;
                rdfs:label "Frecuencia"@es ;
                rdfs:comment "An alternative to defining departures and arrivals as StopTimes: define frequencies for transit vehicle"@en ;
@@ -960,7 +960,7 @@ gtfs:TransferRule a rdfs:Class ;
                   rdfs:label "Regla de transbordo"@es ;
                   rdfs:comment "Define additional rules for making connections between routes."@en ;
                   rdfs:comment "Define reglas adicionales para transbordos entre rutas."@es ;
-                  rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#transfers_fields> .
+                  rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#transferstxt> .
 
 gtfs:originStop a rdf:Property ;
                 status:term_status "unstable"@en ;
