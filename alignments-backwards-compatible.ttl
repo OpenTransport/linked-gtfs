@@ -1,0 +1,73 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix schema: <http://schema.org/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+
+# Backwards compatible alignments: these derive current Linked GTFS terms from older ways of describing the same data.
+# Load this file together with your data in a reasoner that supports the OWL 2 RL/RDF rules.
+# The property chains below rely on rule prp-spo2. They end in a literal, which the RDF-based
+# rules allow, but OWL 2 DL tools may reject or ignore.
+
+# gtfs:startDate and gtfs:endDate replace dct:temporal with a schema:startDate and schema:endDate.
+# See https://github.com/OpenTransport/linked-gtfs/issues/2
+#  * 1st chain: the dates become available on the resource that has the dct:temporal.
+#  * 2nd chain: the dates of a deprecated gtfs:CalendarRule become available on its gtfs:Service.
+
+gtfs:startDate owl:propertyChainAxiom ( dct:temporal schema:startDate ) ,
+                                      ( gtfs:serviceRule gtfs:startDate ) .
+
+gtfs:endDate owl:propertyChainAxiom ( dct:temporal schema:endDate ) ,
+                                    ( gtfs:serviceRule gtfs:endDate ) .
+
+# The weekday properties are now used directly on gtfs:Service.
+# These chains make the weekdays of a deprecated gtfs:CalendarRule available on its gtfs:Service.
+# Caution: when a gtfs:Service has multiple gtfs:CalendarRules, their dates and weekdays are merged
+# on that gtfs:Service, and can no longer be told apart. Such data needs to be converted differently.
+
+gtfs:monday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:monday ) .
+gtfs:tuesday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:tuesday ) .
+gtfs:wednesday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:wednesday ) .
+gtfs:thursday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:thursday ) .
+gtfs:friday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:friday ) .
+gtfs:saturday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:saturday ) .
+gtfs:sunday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:sunday ) .
+
+# Linked GTFS used to reuse properties from other vocabularies. It now has its own property for each.
+# As these are equivalent, older data can be used with the GTFS terms, and newer data can still be
+# used by clients that only know the other vocabulary.
+# Caution: a gtfs:Station used to have its rider-facing code in dct:identifier, which is now gtfs:code.
+# For such data, gtfs:identifier will contain that code.
+
+gtfs:name owl:equivalentProperty foaf:name .
+gtfs:url owl:equivalentProperty foaf:page .
+gtfs:phone owl:equivalentProperty foaf:phone .
+gtfs:latitude owl:equivalentProperty geo:lat .
+gtfs:longitude owl:equivalentProperty geo:long .
+gtfs:identifier owl:equivalentProperty dct:identifier .
+gtfs:description owl:equivalentProperty dct:description .
+gtfs:language owl:equivalentProperty dct:language .
+gtfs:date owl:equivalentProperty dct:date .
+gtfs:price owl:equivalentProperty schema:price .
+gtfs:currency owl:equivalentProperty schema:priceCurrency .
+gtfs:title owl:equivalentProperty dct:title .
+gtfs:issued owl:equivalentProperty dct:issued .
+gtfs:modified owl:equivalentProperty dct:modified .
+gtfs:contactPoint owl:equivalentProperty dcat:contactPoint .
+gtfs:spatial owl:equivalentProperty dct:spatial .
+gtfs:publisher owl:equivalentProperty dct:publisher .
+gtfs:accrualPeriodicity owl:equivalentProperty dct:accrualPeriodicity .
+gtfs:distribution owl:equivalentProperty dcat:distribution .
+gtfs:version owl:equivalentProperty schema:version .
+
+# Relations to classes of other vocabularies. Each gtfs:Feed also gets the EuroVoc theme Transport.
+
+gtfs:Feed rdfs:subClassOf dcat:Dataset ,
+                          [ a owl:Restriction ;
+                            owl:onProperty dcat:theme ;
+                            owl:hasValue <http://eurovoc.europa.eu/2015> ] .
+gtfs:Agency rdfs:subClassOf foaf:Agent .
+gtfs:FareClass rdfs:subClassOf schema:PriceSpecification .

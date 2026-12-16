@@ -15,22 +15,19 @@
 
 An instance of a [gtfs:Feed](http://vocab.gtfs.org/terms#Feed) is a linked GTFS feed that complies to this specification. The mandatory and recommended properties are there to provide meta-data to the feed.
 
-When something is of a type [gtfs:Feed](http://vocab.gtfs.org/terms#Feed), it
- * is automatically a [dcat:Dataset](http://www.w3.org/ns/dcat#Dataset).
- * has a theme [Transport](http://eurovoc.europa.eu/2015) from the eurovoc taxonomy
-
 _Recommended properties_:
- * [dct:title](http://purl.org/dc/terms/title) - Give a short title to the feed
- * [dct:issued](http://purl.org/dc/terms/issued) (xsd:date) - when was it issued
- * [dct:modified](http://purl.org/dc/terms/modified) (xsd:date) - when was it modified
- * [dcat:contactPoint](http://www.w3.org/ns/dcat#contactPoint) - who to contact in case of an error
- * [dct:temporal](http://purl.org/dc/terms/temporal) - what timespan does it apply to
- * [dct:spatial](http://purl.org/dc/terms/spatial) - what region does it apply to. E.g., <http://www.geonames.org/6695072>
- * [dct:publisher](http://purl.org/dc/terms/publisher) - a link to the data publisher
- * [dct:accrualPeriodicity](http://purl.org/dc/terms/accrualPeriodicity) - how fast does the data change
- * [dct:language](http://purl.org/dc/terms/language) - the main language used by the feed
- * [dcat:distribution](http://www.w3.org/ns/dcat#distribution) - e.g., link to the zip or link to the Linked Data interface
- * [schema:version](http://schema.org/version) - the version number
+ * [gtfs:title](http://vocab.gtfs.org/terms#title) - Give a short title to the feed
+ * [gtfs:issued](http://vocab.gtfs.org/terms#issued) (xsd:date) - when was it issued
+ * [gtfs:modified](http://vocab.gtfs.org/terms#modified) (xsd:date) - when was it modified
+ * [gtfs:contactPoint](http://vocab.gtfs.org/terms#contactPoint) - who to contact in case of an error
+ * [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) - the first date the feed applies to (xsd:date)
+ * [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) - the last date the feed applies to, which is included (xsd:date)
+ * [gtfs:spatial](http://vocab.gtfs.org/terms#spatial) - what region does it apply to. E.g., <http://www.geonames.org/6695072>
+ * [gtfs:publisher](http://vocab.gtfs.org/terms#publisher) - a link to the data publisher
+ * [gtfs:accrualPeriodicity](http://vocab.gtfs.org/terms#accrualPeriodicity) - how fast does the data change
+ * [gtfs:language](http://vocab.gtfs.org/terms#language) - the main language used by the feed
+ * [gtfs:distribution](http://vocab.gtfs.org/terms#distribution) - e.g., link to the zip or link to the Linked Data interface
+ * [gtfs:version](http://vocab.gtfs.org/terms#version) - the version number
  * [gtfs:contactUrl](http://vocab.gtfs.org/terms#contactUrl) - a URL for technical contact about the dataset and its publishing practices, such as a web-form or support desk. This is not a customer service contact. (xsd:string)
  * [gtfs:defaultLanguage](http://vocab.gtfs.org/terms#defaultLanguage) - the language to use when the data consumer doesn't know the language of the rider, often English (en) (xsd:string)
 
@@ -39,13 +36,13 @@ _Recommended properties_:
 A [gtfs:Agency](http://vocab.gtfs.org/terms#Agency) operates a certain schedule based transport mode.
 
 _Mandatory properties_:
- * [foaf:name](http://xmlns.com/foaf/0.1/name) - a name for the agency
- * [foaf:page](http://xmlns.com/foaf/0.1/page) - a webpage for the agency
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - a name for the agency
+ * [gtfs:url](http://vocab.gtfs.org/terms#url) - a webpage for the agency
  * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - a timezone as a string (e.g., Europe/Brussels or America/Los_Angeles)
 
 _Recommended properties_:
- * [dct:language](http://purl.org/dc/terms/language) - the main language of the agency
- * [foaf:phone](http://xmlns.com/foaf/0.1/phone) - a single voice telephone number for the specified agency
+ * [gtfs:language](http://vocab.gtfs.org/terms#language) - the main language of the agency
+ * [gtfs:phone](http://vocab.gtfs.org/terms#phone) - a single voice telephone number for the specified agency
  * [gtfs:fareUrl](http://vocab.gtfs.org/terms#fareUrl) - the URL of a web page that allows a rider to purchase tickets or other fare instruments for that agency online.
 
 ### [gtfs:Location](http://vocab.gtfs.org/terms#Location)
@@ -62,15 +59,15 @@ _Optional properties_:
 A [gtfs:Stop](http://vocab.gtfs.org/terms#Stop) is a physical location where a vehicle stops or leaves. Multiple routes may use the same stop. It is a subclass of [gtfs:Location](http://vocab.gtfs.org/terms#Location).
 
 _Mandatory properties_:
- * [foaf:name](http://xmlns.com/foaf/0.1/name) - The name of the stop
- * [geo:long](http://www.w3.org/2003/01/geo/wgs84_pos#long), [geo:lat](http://www.w3.org/2003/01/geo/wgs84_pos#lat) - longitude an latitude in WGS84
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - The name of the stop
+ * [gtfs:longitude](http://vocab.gtfs.org/terms#longitude), [gtfs:latitude](http://vocab.gtfs.org/terms#latitude) - longitude and latitude in WGS84
 
 _Optional properties_:
- * [dct:identifier](http://purl.org/dc/terms/identifier) - original local identifier within the GTFS ZIP file
+ * [gtfs:identifier](http://vocab.gtfs.org/terms#identifier) - original local identifier within the GTFS ZIP file
  * [gtfs:code](http://vocab.gtfs.org/terms#code) - a "code": short text or a number that uniquely identifies the stop for passengers. They are often used in phone-based transit information systems or printed on stop signage to make it easier for riders to get a stop schedule or real-time arrival information for a particular stop.
- * [dct:description](http://purl.org/dc/terms/description) - quality information (sic) describing a stop
+ * [gtfs:description](http://vocab.gtfs.org/terms#description) - quality information (sic) describing a stop
  * [gtfs:zone](http://vocab.gtfs.org/terms#zone) - defines the fare zone. Zones are required if you want to provide fare information using a [gtfs:FareClass](http://vocab.gtfs.org/terms#FareClass).
- * [foaf:page](http://xmlns.com/foaf/0.1/page) - a page of the stop with more information
+ * [gtfs:url](http://vocab.gtfs.org/terms#url) - a page of the stop with more information
  * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - timezone the stop is in (if different from the [gtfs:Agency](http://vocab.gtfs.org/terms#Agency))
  * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - If this stop is part of a station, add a link to the station
  * [gtfs:wheelchairAccessible](http://vocab.gtfs.org/terms#wheelchairAccessible) - a wheelchair accessibility type
@@ -80,13 +77,14 @@ _Optional properties_:
 A [gtfs:Station](http://vocab.gtfs.org/terms#Station) is a physical structure or area that contains 1 or more instances of [gtfs:Stop](http://vocab.gtfs.org/terms#Stop) or [gtfs:Platform](http://vocab.gtfs.org/terms#Platform). It is a subclass of [gtfs:Location](http://vocab.gtfs.org/terms#Location).
 
 _Mandatory properties_:
- * [foaf:name](http://xmlns.com/foaf/0.1/name) - The name of the station
- * [geo:long](http://www.w3.org/2003/01/geo/wgs84_pos#long), [geo:lat](http://www.w3.org/2003/01/geo/wgs84_pos#lat) - longitude an latitude in WGS84
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - The name of the station
+ * [gtfs:longitude](http://vocab.gtfs.org/terms#longitude), [gtfs:latitude](http://vocab.gtfs.org/terms#latitude) - longitude and latitude in WGS84
 
 _Optional properties_:
- * [dct:identifier](http://purl.org/dc/terms/identifier) - a "code": short text or a number that uniquely identifies the stop for passengers. They are often used in phone-based transit information systems or printed on stop signage to make it easier for riders to get a stop schedule or real-time arrival information for a particular station.
- * [dct:description](http://purl.org/dc/terms/description) - quality information (sic) describing a station
- * [foaf:page](http://xmlns.com/foaf/0.1/page) - a page of the station with more information
+ * [gtfs:identifier](http://vocab.gtfs.org/terms#identifier) - original local identifier within the GTFS ZIP file
+ * [gtfs:code](http://vocab.gtfs.org/terms#code) - a "code": short text or a number that uniquely identifies the station for passengers. They are often used in phone-based transit information systems or printed on stop signage to make it easier for riders to get a stop schedule or real-time arrival information for a particular station.
+ * [gtfs:description](http://vocab.gtfs.org/terms#description) - quality information (sic) describing a station
+ * [gtfs:url](http://vocab.gtfs.org/terms#url) - a page of the station with more information
  * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - timezone the stop is in (if different from the [gtfs:Agency](http://vocab.gtfs.org/terms#Agency))
  * [gtfs:wheelchairAccessible](http://vocab.gtfs.org/terms#wheelchairAccessible) - a wheelchair accessibility type
 
@@ -176,7 +174,7 @@ _Mandatory properties_:
  * [gtfs:agency](http://vocab.gtfs.org/terms#agency) - Links to an agency (note that this wasn't mandatory in the GTFS CSV spec)
 
 _Optional properties_:
- * [dct:description](http://purl.org/dc/terms/description) - The route_desc field contains a description of a route. Please provide useful, quality information. Do not simply duplicate the name of the route. For example, "A trains operate between Inwood-207 St, Manhattan and Far Rockaway-Mott Avenue, Queens at all times. Also from about 6AM until about midnight, additional A trains operate between Inwood-207 St and Lefferts Boulevard (trains typically alternate between Lefferts Blvd and Far Rockaway)."
+ * [gtfs:description](http://vocab.gtfs.org/terms#description) - The route_desc field contains a description of a route. Please provide useful, quality information. Do not simply duplicate the name of the route. For example, "A trains operate between Inwood-207 St, Manhattan and Far Rockaway-Mott Avenue, Queens at all times. Also from about 6AM until about midnight, additional A trains operate between Inwood-207 St and Lefferts Boulevard (trains typically alternate between Lefferts Blvd and Far Rockaway)."
  * [gtfs:routeUrl](http://vocab.gtfs.org/terms#routeUrl) - The route_url field contains the URL of a web page about that particular route. This should be different from the agency_url.
  * [gtfs:color](http://vocab.gtfs.org/terms#color) - In systems that have colors assigned to routes, the gtfs:color field defines a color that corresponds to a route. The color must be provided as a six-character hexadecimal number, for example, 00FFFF. If no color is specified, the default route:color is white (FFFFFF).
  * [gtfs:textColor](http://vocab.gtfs.org/terms#textColor) - The textColor property can be used to specify a legible color to use for text drawn against a background of route_color. The color must be provided as a six-character hexadecimal number, for example, FFD700. If no color is specified, the default text color is black (000000).
@@ -266,7 +264,10 @@ A [gtfs:Service](http://vocab.gtfs.org/terms#Service) identifies a set of dates 
 
 _Properties for a weekly schedule (use all of them together)_:
  * [gtfs:monday](http://vocab.gtfs.org/terms#monday), [gtfs:tuesday](http://vocab.gtfs.org/terms#tuesday), [gtfs:wednesday](http://vocab.gtfs.org/terms#wednesday), [gtfs:thursday](http://vocab.gtfs.org/terms#thursday), [gtfs:friday](http://vocab.gtfs.org/terms#friday), [gtfs:saturday](http://vocab.gtfs.org/terms#saturday), [gtfs:sunday](http://vocab.gtfs.org/terms#sunday) - whether the service is available on all of these weekdays within the time period (xsd:boolean)
- * [dct:temporal](http://purl.org/dc/terms/temporal) - time period in which a startDate and an endDate are given (e.g., using [schema:startDate](http://schema.org/startDate) and [schema:endDate](http://schema.org/endDate))
+ * [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) - the first date of the weekly schedule (xsd:date)
+ * [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) - the last date of the weekly schedule, which is included (xsd:date)
+
+Older data describes this period using dct:temporal with a schema:startDate and a schema:endDate. With the property chains in [alignments-backwards-compatible.ttl](alignments-backwards-compatible.ttl), an OWL 2 RL reasoner derives gtfs:startDate and gtfs:endDate from it. It also derives the weekday properties of a gtfs:Service from its deprecated gtfs:CalendarRule.
 
 _Optional properties (mandatory when there is no weekly schedule)_:
  * [gtfs:serviceRule](http://vocab.gtfs.org/terms#serviceRule) - links to a [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule). Can be used multiple times.
@@ -276,16 +277,16 @@ _Optional properties (mandatory when there is no weekly schedule)_:
 A [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule) defines an exception to a [gtfs:Service](http://vocab.gtfs.org/terms#Service): it adds or removes one date.
 
 _Mandatory properties_:
- * [dct:date](http://purl.org/dc/terms/date) - the date the CalendarDateRule applies
+ * [gtfs:date](http://vocab.gtfs.org/terms#date) - the date the CalendarDateRule applies
  * [gtfs:dateAddition](http://vocab.gtfs.org/terms#dateAddition) - A boolean whether to add (true) or remove (false) a date
 
 ### gtfs:FareClass
 
-A fare class defines a class of pricing. It's a subclass of [schema:PriceSpecification](https://schema.org/PriceSpecification) and extends it with transit specific properties.
+A fare class defines a class of pricing.
 
 _Mandatory properties_
- * schema:price
- * schema:priceCurrency
+ * [gtfs:price](http://vocab.gtfs.org/terms#price) - the price of the fare
+ * [gtfs:currency](http://vocab.gtfs.org/terms#currency) - the currency of the price
  * gtfs:paymentMethod: is gtfs:OnBoard or gtfs:BeforeBoarding
  * gtfs:transfers - one of these: gtfs:NoTransfersAllowed, gtfs:OneTransfersAllowed, gtfs:TwoTransfersAllowed, gtfs:UnlimitedTransfersAllowed
 _Optional properties_
@@ -324,7 +325,7 @@ _Mandatory properties_:
 ### gtfs:ShapePoint
 
 _Mandatory properties_:
- * [geo:long](http://www.w3.org/2003/01/geo/wgs84_pos#long), [geo:lat](http://www.w3.org/2003/01/geo/wgs84_pos#lat) - longitude an latitude in WGS84
+ * [gtfs:longitude](http://vocab.gtfs.org/terms#longitude), [gtfs:latitude](http://vocab.gtfs.org/terms#latitude) - longitude and latitude in WGS84
  * [gtfs:pointSequence](http://vocab.gtfs.org/terms#pointSequence) - The gtfs:pointSequence field associates the latitude and longitude of a shape point with its sequence order along the shape. The values must increase along the trip.
 
 _Optional properties_:
@@ -367,7 +368,7 @@ Translated information of a transit agency. Any entity can be linked to its tran
 
 ### Deprecated classes
 
- * [gtfs:CalendarRule](http://vocab.gtfs.org/terms#CalendarRule) - use the weekday properties and dct:temporal directly on [gtfs:Service](http://vocab.gtfs.org/terms#Service)
+ * [gtfs:CalendarRule](http://vocab.gtfs.org/terms#CalendarRule) - use the weekday properties, [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) and [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) directly on [gtfs:Service](http://vocab.gtfs.org/terms#Service)
  * [gtfs:ServiceRule](http://vocab.gtfs.org/terms#ServiceRule) - use [gtfs:Service](http://vocab.gtfs.org/terms#Service) for a weekly schedule, and [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule) for exceptions on specific dates
 
 ### Deprecated properties
@@ -378,3 +379,35 @@ These properties duplicate an older property, which must be used instead:
  * [gtfs:origin](http://vocab.gtfs.org/terms#origin) - use [gtfs:originZone](http://vocab.gtfs.org/terms#originZone)
  * [gtfs:destination](http://vocab.gtfs.org/terms#destination) - use [gtfs:destinationZone](http://vocab.gtfs.org/terms#destinationZone)
  * [gtfs:transferDuration](http://vocab.gtfs.org/terms#transferDuration) - use [gtfs:transferExpiryTime](http://vocab.gtfs.org/terms#transferExpiryTime)
+
+### Alignments with other vocabularies
+
+This specification used to reuse properties from other vocabularies. Each of them now has a GTFS specific property instead. [alignments-backwards-compatible.ttl](alignments-backwards-compatible.ttl) declares them as equivalent, so an OWL 2 RL reasoner can translate in both directions.
+
+| GTFS property | Equivalent property |
+|:----|:----|
+| [gtfs:name](http://vocab.gtfs.org/terms#name) | foaf:name |
+| [gtfs:url](http://vocab.gtfs.org/terms#url) | foaf:page |
+| [gtfs:phone](http://vocab.gtfs.org/terms#phone) | foaf:phone |
+| [gtfs:latitude](http://vocab.gtfs.org/terms#latitude) | geo:lat |
+| [gtfs:longitude](http://vocab.gtfs.org/terms#longitude) | geo:long |
+| [gtfs:identifier](http://vocab.gtfs.org/terms#identifier) | dct:identifier |
+| [gtfs:description](http://vocab.gtfs.org/terms#description) | dct:description |
+| [gtfs:language](http://vocab.gtfs.org/terms#language) | dct:language |
+| [gtfs:date](http://vocab.gtfs.org/terms#date) | dct:date |
+| [gtfs:price](http://vocab.gtfs.org/terms#price) | schema:price |
+| [gtfs:currency](http://vocab.gtfs.org/terms#currency) | schema:priceCurrency |
+| [gtfs:title](http://vocab.gtfs.org/terms#title) | dct:title |
+| [gtfs:issued](http://vocab.gtfs.org/terms#issued) | dct:issued |
+| [gtfs:modified](http://vocab.gtfs.org/terms#modified) | dct:modified |
+| [gtfs:contactPoint](http://vocab.gtfs.org/terms#contactPoint) | dcat:contactPoint |
+| [gtfs:spatial](http://vocab.gtfs.org/terms#spatial) | dct:spatial |
+| [gtfs:publisher](http://vocab.gtfs.org/terms#publisher) | dct:publisher |
+| [gtfs:accrualPeriodicity](http://vocab.gtfs.org/terms#accrualPeriodicity) | dct:accrualPeriodicity |
+| [gtfs:distribution](http://vocab.gtfs.org/terms#distribution) | dcat:distribution |
+| [gtfs:version](http://vocab.gtfs.org/terms#version) | schema:version |
+
+The same file also states that:
+ * a [gtfs:Feed](http://vocab.gtfs.org/terms#Feed) is a [dcat:Dataset](http://www.w3.org/ns/dcat#Dataset) with the theme [Transport](http://eurovoc.europa.eu/2015) from the EuroVoc taxonomy
+ * an [gtfs:Agency](http://vocab.gtfs.org/terms#Agency) is a [foaf:Agent](http://xmlns.com/foaf/0.1/Agent)
+ * a [gtfs:FareClass](http://vocab.gtfs.org/terms#FareClass) is a [schema:PriceSpecification](http://schema.org/PriceSpecification)

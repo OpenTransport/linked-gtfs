@@ -38,18 +38,15 @@
 gtfs:Feed a rdfs:Class ;
           status:term_status "stable"@en ;
           status:term_status "estable"@es ;
-          rdfs:subClassOf dcat:Dataset ;
           rdfs:label "GTFS Feed"@en ;
           rdfs:label "GTFS Feed"@es ;
           rdfs:comment "An instance of a gtfs:Feed is a linked GTFS feed that complies to this specification."@en ;
           rdfs:comment "Una instancia de gtfs:Feed es un feed GTFS enlazado que cumple con esta especificación."@es ;
-          rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#feed_info_fields> ;
-          dcat:theme <http://eurovoc.europa.eu/2015> .
+          rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#feed_info_fields> .
 
 gtfs:Agency a rdfs:Class ;
             status:term_status "stable"@en ;
             status:term_status "estable"@es ;
-            rdfs:subClassOf foaf:Agent ;
             rdfs:label "Agency"@en ;
 				rdfs:label "Empresa"@es ;
             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#agency_fields> ;
@@ -69,7 +66,6 @@ gtfs:timeZone a rdf:Property ;
 gtfs:fareUrl a rdf:Property ;
              status:term_status "unstable"@en ;
              status:term_status "inestable"@es ;
-             rdfs:subPropertyOf foaf:page ;
              rdfs:label "fare URL"@en ;
              rdfs:label "URL de tarifas"@es ;
              rdfs:comment "The URL of a web page that allows a rider to purchase tickets or other fare instruments for that agency online"@en ;
@@ -208,7 +204,6 @@ gtfs:color a rdf:Property ;
 
 gtfs:routeUrl a rdf:Property ;
               status:term_status "unstable"@en ;
-              rdfs:subPropertyOf foaf:page ;
               rdfs:label "Route URL"@en ;
               rdfs:comment "The URL of a web page about a particular route. This should be different from the URL of the agency."@en ;
               gtfs:comment "This is the route_url field in routes.txt"@en ;
@@ -232,7 +227,7 @@ gtfs:shortName a rdf:Property ;
                rdfs:comment "Short name given to a route or a trip"@en ;
                rdfs:comment "Nombre corto dado a una ruta o viaje"@es ;
                rdfs:seeAlso <https://developers.google.com/transit/gtfs/examples/display-to-users#RouteShortName> ;
-               rdfs:subPropertyOf dct:title ;
+               rdfs:subPropertyOf gtfs:title ;
                rdfs:domain gtfs:Trip, gtfs:Route .
 
 gtfs:longName a rdf:Property ;
@@ -244,7 +239,7 @@ gtfs:longName a rdf:Property ;
               rdfs:comment "Nombre completo de una ruta"@es ;
               rdfs:domain gtfs:Route ;
               rdfs:seeAlso <https://developers.google.com/transit/gtfs/examples/display-to-users#RouteLongName> ;
-              rdfs:subPropertyOf dct:title .
+              rdfs:subPropertyOf gtfs:title .
 
 gtfs:agency  a rdf:Property ;
              status:term_status "unstable"@en ;
@@ -590,8 +585,8 @@ gtfs:Service a rdfs:Class ;
              rdfs:label "Servicio"@es ;
              rdfs:comment "Identifies a set of dates when a service is available for one or more routes. The dates are specified using a weekly schedule with a start and end date, using exceptions for specific dates, or using both."@en ;
              rdfs:comment "Indica el conjunto de fechas en el que el servicio está disponible para una o más rutas. Las fechas se especifican mediante un horario semanal con fecha de inicio y de fin, mediante excepciones para fechas concretas, o mediante ambos."@es ;
-             gtfs:comment "A row from calendar.txt maps to the weekday properties and dct:temporal of a gtfs:Service. Each row from calendar_dates.txt with the same service_id maps to a gtfs:CalendarDateRule, linked using gtfs:serviceRule."@en ;
-             gtfs:comment "Una línea de calendar.txt corresponde a las propiedades de los días de la semana y a dct:temporal de un gtfs:Service. Cada línea de calendar_dates.txt con el mismo service_id corresponde a un gtfs:CalendarDateRule, enlazado mediante gtfs:serviceRule."@es .
+             gtfs:comment "A row from calendar.txt maps to the weekday properties, gtfs:startDate and gtfs:endDate of a gtfs:Service. Each row from calendar_dates.txt with the same service_id maps to a gtfs:CalendarDateRule, linked using gtfs:serviceRule."@en ;
+             gtfs:comment "Una línea de calendar.txt corresponde a las propiedades de los días de la semana, gtfs:startDate y gtfs:endDate de un gtfs:Service. Cada línea de calendar_dates.txt con el mismo service_id corresponde a un gtfs:CalendarDateRule, enlazado mediante gtfs:serviceRule."@es .
 
 gtfs:serviceRule a rdf:Property ;
                  status:term_status "unstable"@en ;
@@ -624,7 +619,7 @@ gtfs:CalendarRule a rdfs:Class ;
                   gtfs:comment "una línea de calendar.txt"@es ;
                   owl:deprecated true ;
                   dct:isReplacedBy gtfs:Service ;
-                  adms:versionNotes "A service_id can only appear once in calendar.txt, so the weekday properties and dct:temporal must now be used directly on gtfs:Service."@en .
+                  adms:versionNotes "A service_id can only appear once in calendar.txt, so the weekday properties, gtfs:startDate and gtfs:endDate must now be used directly on gtfs:Service."@en .
 
 gtfs:monday a rdf:Property ;
             status:term_status "unstable"@en ;
@@ -689,6 +684,31 @@ gtfs:sunday a rdf:Property ;
             rdfs:comment "Servicio disponible los domingos"@es ;
             rdfs:range xsd:boolean .
 
+#domain left open: alignments-backwards-compatible.ttl also derives these for other resources with a dct:temporal, such as a gtfs:Feed
+gtfs:startDate a rdf:Property ;
+             status:term_status "unstable"@en ;
+             status:term_status "inestable"@es ;
+             rdfs:label "Start Date"@en ;
+             rdfs:label "fecha de inicio"@es ;
+             rdfs:comment "The first date of the period in which this applies. This date is included in the period."@en ;
+             rdfs:comment "La primera fecha del periodo en el que se aplica. Esta fecha está incluida en el periodo."@es ;
+             gtfs:comment "This is the start_date field in calendar.txt, or the feed_start_date field in feed_info.txt"@en ;
+             gtfs:comment "Este es el campo start_date en calendar.txt, o el campo feed_start_date en feed_info.txt"@es ;
+             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> ;
+             rdfs:range xsd:date .
+
+gtfs:endDate a rdf:Property ;
+             status:term_status "unstable"@en ;
+             status:term_status "inestable"@es ;
+             rdfs:label "End Date"@en ;
+             rdfs:label "fecha de fin"@es ;
+             rdfs:comment "The last date of the period in which this applies. This date is included in the period."@en ;
+             rdfs:comment "La última fecha del periodo en el que se aplica. Esta fecha está incluida en el periodo."@es ;
+             gtfs:comment "This is the end_date field in calendar.txt, or the feed_end_date field in feed_info.txt"@en ;
+             gtfs:comment "Este es el campo end_date en calendar.txt, o el campo feed_end_date en feed_info.txt"@es ;
+             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> ;
+             rdfs:range xsd:date .
+
 gtfs:CalendarDateRule a rdfs:Class ;
                       status:term_status "unstable"@en ;
                       status:term_status "inestable"@es ;
@@ -718,7 +738,6 @@ gtfs:FareClass a rdfs:Class ;
                rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#fare_attributes_fields> ,
                  <https://developers.google.com/transit/gtfs/reference#fare_rules_fields>,
                  <https://code.google.com/p/googletransitdatafeed/wiki/FareExamples> ;
-               rdfs:subClassOf schema:PriceSpecification ;
                rdfs:label "Fare Class"@en ;
                rdfs:label "Clase tarifaria"@es ;
                rdfs:comment "A class describing how the fare is calculated."@en ;
@@ -1299,4 +1318,127 @@ gtfs:traversalTime a rdf:Property ;
                   rdfs:label "Traversal Time"@en ;
                   rdfs:comment "Average time in seconds needed to walk through the pathway from the gtfs:originStop to the gtfs:destinationStop."@en ;
                   rdfs:domain gtfs:Pathway ;
-                  rdfs:range xsd:positiveInteger .           
+                  rdfs:range xsd:positiveInteger .
+
+# General properties. Their equivalents in other vocabularies are in alignments-backwards-compatible.ttl.
+# They have no domain or range on purpose: through those alignments, it would also apply to unrelated data.
+
+gtfs:name a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Name"@en ;
+            rdfs:comment "The name of this, such as an agency, a stop or a station."@en ;
+            gtfs:comment "This is the agency_name field in agency.txt, or the stop_name field in stops.txt"@en .
+
+gtfs:url a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "URL"@en ;
+            rdfs:comment "The URL of a web page about this, such as an agency, a stop or a station."@en ;
+            gtfs:comment "This is the agency_url field in agency.txt, or the stop_url field in stops.txt"@en .
+
+gtfs:phone a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Phone"@en ;
+            rdfs:comment "A single voice telephone number."@en ;
+            gtfs:comment "This is the agency_phone field in agency.txt"@en .
+
+gtfs:latitude a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Latitude"@en ;
+            rdfs:comment "The latitude in WGS84."@en ;
+            gtfs:comment "This is the stop_lat field in stops.txt, or the shape_pt_lat field in shapes.txt"@en .
+
+gtfs:longitude a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Longitude"@en ;
+            rdfs:comment "The longitude in WGS84."@en ;
+            gtfs:comment "This is the stop_lon field in stops.txt, or the shape_pt_lon field in shapes.txt"@en .
+
+gtfs:identifier a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Identifier"@en ;
+            rdfs:comment "The original local identifier within the GTFS ZIP file. Use gtfs:code for the code shown to riders."@en ;
+            gtfs:comment "This is the stop_id field in stops.txt"@en .
+
+gtfs:description a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Description"@en ;
+            rdfs:comment "A description that provides useful, quality information."@en ;
+            gtfs:comment "This is the stop_desc field in stops.txt, or the route_desc field in routes.txt"@en .
+
+gtfs:language a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Language"@en ;
+            rdfs:comment "The main language used by this, such as a feed or an agency."@en ;
+            gtfs:comment "This is the feed_lang field in feed_info.txt, or the agency_lang field in agency.txt"@en .
+
+gtfs:date a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Date"@en ;
+            rdfs:comment "The date on which this applies (xsd:date)."@en ;
+            gtfs:comment "This is the date field in calendar_dates.txt"@en .
+
+gtfs:price a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Price"@en ;
+            rdfs:comment "The price of the fare, in the currency given by gtfs:currency."@en ;
+            gtfs:comment "This is the price field in fare_attributes.txt"@en .
+
+gtfs:currency a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Currency"@en ;
+            rdfs:comment "The currency used to pay the fare."@en ;
+            gtfs:comment "This is the currency_type field in fare_attributes.txt"@en .
+
+gtfs:title a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Title"@en ;
+            rdfs:comment "A short title."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:issued a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Issued"@en ;
+            rdfs:comment "The date when this was issued (xsd:date)."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:modified a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Modified"@en ;
+            rdfs:comment "The date when this was last modified (xsd:date)."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:contactPoint a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Contact Point"@en ;
+            rdfs:comment "Who to contact in case of an error."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:spatial a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Spatial Coverage"@en ;
+            rdfs:comment "The region this applies to."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:publisher a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Publisher"@en ;
+            rdfs:comment "Links to the publisher of the data."@en ;
+            gtfs:comment "feed_info.txt describes the publisher with feed_publisher_name and feed_publisher_url"@en .
+
+gtfs:accrualPeriodicity a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Accrual Periodicity"@en ;
+            rdfs:comment "How frequently the data changes."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:distribution a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Distribution"@en ;
+            rdfs:comment "Links to a distribution of the feed, such as the ZIP file or a Linked Data interface."@en ;
+            gtfs:comment "This has no corresponding field in the CSV specification"@en .
+
+gtfs:version a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Version"@en ;
+            rdfs:comment "The version number of the feed."@en ;
+            gtfs:comment "This is the feed_version field in feed_info.txt"@en .
