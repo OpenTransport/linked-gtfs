@@ -590,8 +590,8 @@ gtfs:Service a rdfs:Class ;
              rdfs:label "Servicio"@es ;
              rdfs:comment "Identifies a set of dates when a service is available for one or more routes. The dates are specified using a weekly schedule with a start and end date, using exceptions for specific dates, or using both."@en ;
              rdfs:comment "Indica el conjunto de fechas en el que el servicio está disponible para una o más rutas. Las fechas se especifican mediante un horario semanal con fecha de inicio y de fin, mediante excepciones para fechas concretas, o mediante ambos."@es ;
-             gtfs:comment "A row from calendar.txt maps to the weekday properties and dct:temporal of a gtfs:Service. Each row from calendar_dates.txt with the same service_id maps to a gtfs:CalendarDateRule, linked using gtfs:serviceRule."@en ;
-             gtfs:comment "Una línea de calendar.txt corresponde a las propiedades de los días de la semana y a dct:temporal de un gtfs:Service. Cada línea de calendar_dates.txt con el mismo service_id corresponde a un gtfs:CalendarDateRule, enlazado mediante gtfs:serviceRule."@es .
+             gtfs:comment "A row from calendar.txt maps to the weekday properties, gtfs:startDate and gtfs:endDate of a gtfs:Service. Each row from calendar_dates.txt with the same service_id maps to a gtfs:CalendarDateRule, linked using gtfs:serviceRule."@en ;
+             gtfs:comment "Una línea de calendar.txt corresponde a las propiedades de los días de la semana, gtfs:startDate y gtfs:endDate de un gtfs:Service. Cada línea de calendar_dates.txt con el mismo service_id corresponde a un gtfs:CalendarDateRule, enlazado mediante gtfs:serviceRule."@es .
 
 gtfs:serviceRule a rdf:Property ;
                  status:term_status "unstable"@en ;
@@ -624,7 +624,7 @@ gtfs:CalendarRule a rdfs:Class ;
                   gtfs:comment "una línea de calendar.txt"@es ;
                   owl:deprecated true ;
                   dct:isReplacedBy gtfs:Service ;
-                  adms:versionNotes "A service_id can only appear once in calendar.txt, so the weekday properties and dct:temporal must now be used directly on gtfs:Service."@en .
+                  adms:versionNotes "A service_id can only appear once in calendar.txt, so the weekday properties, gtfs:startDate and gtfs:endDate must now be used directly on gtfs:Service."@en .
 
 gtfs:monday a rdf:Property ;
             status:term_status "unstable"@en ;
@@ -688,6 +688,31 @@ gtfs:sunday a rdf:Property ;
             rdfs:comment "Service is available on all Sundays in the duration of the service calendar."@en ;
             rdfs:comment "Servicio disponible los domingos"@es ;
             rdfs:range xsd:boolean .
+
+#domain left open: alignments.ttl also derives these for other resources with a dct:temporal, such as a gtfs:Feed
+gtfs:startDate a rdf:Property ;
+             status:term_status "unstable"@en ;
+             status:term_status "inestable"@es ;
+             rdfs:label "Start Date"@en ;
+             rdfs:label "fecha de inicio"@es ;
+             rdfs:comment "The first date of the period in which this applies. This date is included in the period."@en ;
+             rdfs:comment "La primera fecha del periodo en el que se aplica. Esta fecha está incluida en el periodo."@es ;
+             gtfs:comment "This is the start_date field in calendar.txt"@en ;
+             gtfs:comment "Este es el campo start_date en calendar.txt"@es ;
+             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> ;
+             rdfs:range xsd:date .
+
+gtfs:endDate a rdf:Property ;
+             status:term_status "unstable"@en ;
+             status:term_status "inestable"@es ;
+             rdfs:label "End Date"@en ;
+             rdfs:label "fecha de fin"@es ;
+             rdfs:comment "The last date of the period in which this applies. This date is included in the period."@en ;
+             rdfs:comment "La última fecha del periodo en el que se aplica. Esta fecha está incluida en el periodo."@es ;
+             gtfs:comment "This is the end_date field in calendar.txt"@en ;
+             gtfs:comment "Este es el campo end_date en calendar.txt"@es ;
+             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> ;
+             rdfs:range xsd:date .
 
 gtfs:CalendarDateRule a rdfs:Class ;
                       status:term_status "unstable"@en ;

@@ -266,7 +266,10 @@ A [gtfs:Service](http://vocab.gtfs.org/terms#Service) identifies a set of dates 
 
 _Properties for a weekly schedule (use all of them together)_:
  * [gtfs:monday](http://vocab.gtfs.org/terms#monday), [gtfs:tuesday](http://vocab.gtfs.org/terms#tuesday), [gtfs:wednesday](http://vocab.gtfs.org/terms#wednesday), [gtfs:thursday](http://vocab.gtfs.org/terms#thursday), [gtfs:friday](http://vocab.gtfs.org/terms#friday), [gtfs:saturday](http://vocab.gtfs.org/terms#saturday), [gtfs:sunday](http://vocab.gtfs.org/terms#sunday) - whether the service is available on all of these weekdays within the time period (xsd:boolean)
- * [dct:temporal](http://purl.org/dc/terms/temporal) - time period in which a startDate and an endDate are given (e.g., using [schema:startDate](http://schema.org/startDate) and [schema:endDate](http://schema.org/endDate))
+ * [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) - the first date of the weekly schedule (xsd:date)
+ * [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) - the last date of the weekly schedule, which is included (xsd:date)
+
+Older data describes this period using dct:temporal with a schema:startDate and a schema:endDate. With the property chains in [alignments.ttl](alignments.ttl), an OWL 2 RL reasoner derives gtfs:startDate and gtfs:endDate from it. It also derives the weekday properties of a gtfs:Service from its deprecated gtfs:CalendarRule.
 
 _Optional properties (mandatory when there is no weekly schedule)_:
  * [gtfs:serviceRule](http://vocab.gtfs.org/terms#serviceRule) - links to a [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule). Can be used multiple times.
@@ -367,7 +370,7 @@ Translated information of a transit agency. Any entity can be linked to its tran
 
 ### Deprecated classes
 
- * [gtfs:CalendarRule](http://vocab.gtfs.org/terms#CalendarRule) - use the weekday properties and dct:temporal directly on [gtfs:Service](http://vocab.gtfs.org/terms#Service)
+ * [gtfs:CalendarRule](http://vocab.gtfs.org/terms#CalendarRule) - use the weekday properties, [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) and [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) directly on [gtfs:Service](http://vocab.gtfs.org/terms#Service)
  * [gtfs:ServiceRule](http://vocab.gtfs.org/terms#ServiceRule) - use [gtfs:Service](http://vocab.gtfs.org/terms#Service) for a weekly schedule, and [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule) for exceptions on specific dates
 
 ### Deprecated properties

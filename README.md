@@ -6,6 +6,7 @@ See also:
  * The introduction at http://vocab.gtfs.org
  * The [public CSV specification](https://developers.google.com/transit/gtfs/reference) where all semantics are derived from
  * The [spec](spec.md)
+ * The [alignments](alignments.ttl), which let an OWL 2 RL reasoner derive current terms from older data
 
 ### Editors
 
