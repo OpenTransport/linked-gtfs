@@ -62,6 +62,7 @@ gtfs:publisher owl:equivalentProperty dct:publisher .
 gtfs:accrualPeriodicity owl:equivalentProperty dct:accrualPeriodicity .
 gtfs:distribution owl:equivalentProperty dcat:distribution .
 gtfs:version owl:equivalentProperty schema:version .
+gtfs:license owl:equivalentProperty dct:license .
 
 # Relations to classes of other vocabularies. Each gtfs:Feed also gets the EuroVoc theme Transport.
 

@@ -3,10 +3,28 @@
 The Linked General Transit Feed Specification (Linked GTFS) is a mapping of the GTFS in CSV reference towards RDF. It stays as close as possible to the CSV reference, including small additions to enhance usability.
 
 See also:
+ * The [website](https://opentransport.github.io/linked-gtfs/), with the spec and a page that describes each term
  * The [vocabulary](gtfs.ttl) in Turtle, with the namespace `http://vocab.gtfs.org/terms#`
  * The [public CSV specification](https://gtfs.org/documentation/schedule/reference/) where all semantics are derived from
  * The [spec](spec.md)
  * The [backwards compatible alignments](alignments-backwards-compatible.ttl), which let an OWL 2 RL reasoner derive current terms from older data, and link to vocabularies such as DCAT, DCTERMS and FOAF
+
+### Keeping up with GTFS
+
+[mapping.csv](mapping.csv) maps each file, field and enum value of the CSV specification to a term of this vocabulary. The `term` column contains one of these:
+ * one or more `gtfs:` terms
+ * a literal, such as `"true"`
+ * `uri`, when an identifier is used for the URI of the resource
+ * `none`, when there is no term for it. The note explains why.
+
+Every week, a GitHub Action compares the mapping with the [latest CSV specification](https://github.com/MobilityData/gtfs/blob/master/gtfs/spec/en/reference.md), and opens an issue when something changed. To process such a change:
+ 1. Run `python3 scripts/gtfs_sync.py update`. This adds the new fields to `mapping.csv` with an empty term.
+ 2. Add the terms to [gtfs.ttl](gtfs.ttl) and [spec.md](spec.md), and fill them in in `mapping.csv`.
+ 3. Run `pip install -r requirements.txt` and `python3 scripts/check.py`. This verifies that all files are consistent, and also runs on each pull request.
+
+### Website
+
+A GitHub Action publishes the [website](https://opentransport.github.io/linked-gtfs/) on each push to `master`. To see it locally, run `pip install -r requirements.txt` and `python3 scripts/build_site.py`, and open `_site/index.html`. The links to the vocabulary page need a server that can serve `terms.html` as `terms`, like GitHub Pages does.
 
 ### Editors
 

@@ -23,13 +23,25 @@ _Recommended properties_:
  * [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) - the first date the feed applies to (xsd:date)
  * [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) - the last date the feed applies to, which is included (xsd:date)
  * [gtfs:spatial](http://vocab.gtfs.org/terms#spatial) - what region does it apply to. E.g., <http://www.geonames.org/6695072>
- * [gtfs:publisher](http://vocab.gtfs.org/terms#publisher) - a link to the data publisher
+ * [gtfs:publisher](http://vocab.gtfs.org/terms#publisher) - a link to the data publisher, which has a [gtfs:name](http://vocab.gtfs.org/terms#name) and a [gtfs:url](http://vocab.gtfs.org/terms#url)
  * [gtfs:accrualPeriodicity](http://vocab.gtfs.org/terms#accrualPeriodicity) - how fast does the data change
  * [gtfs:language](http://vocab.gtfs.org/terms#language) - the main language used by the feed
  * [gtfs:distribution](http://vocab.gtfs.org/terms#distribution) - e.g., link to the zip or link to the Linked Data interface
  * [gtfs:version](http://vocab.gtfs.org/terms#version) - the version number
  * [gtfs:contactUrl](http://vocab.gtfs.org/terms#contactUrl) - a URL for technical contact about the dataset and its publishing practices, such as a web-form or support desk. This is not a customer service contact. (xsd:string)
  * [gtfs:defaultLanguage](http://vocab.gtfs.org/terms#defaultLanguage) - the language to use when the data consumer doesn't know the language of the rider, often English (en) (xsd:string)
+ * [gtfs:contactEmail](http://vocab.gtfs.org/terms#contactEmail) - an email address for technical contact about the dataset. This is not a customer service contact. (xsd:string)
+ * [gtfs:attribution](http://vocab.gtfs.org/terms#attribution) - links to an [gtfs:Attribution](http://vocab.gtfs.org/terms#Attribution) that applies to the feed, or to a part of it
+ * [gtfs:license](http://vocab.gtfs.org/terms#license) - the license that applies to the feed. For a license in the [SPDX License List](https://spdx.org/licenses/), use its URL, such as `https://spdx.org/licenses/CC-BY-4.0`.
+ * [gtfs:licenseRule](http://vocab.gtfs.org/terms#licenseRule) - links to a [gtfs:LicenseRule](http://vocab.gtfs.org/terms#LicenseRule), when a different license applies to a part of the feed
+
+### [gtfs:LicenseRule](http://vocab.gtfs.org/terms#LicenseRule)
+
+States which license applies to the data from a specific GTFS file. This takes precedence over the [gtfs:license](http://vocab.gtfs.org/terms#license) of the feed.
+
+_Mandatory properties_:
+ * [gtfs:licensedTable](http://vocab.gtfs.org/terms#licensedTable) - the name of the GTFS file without its extension, such as "shapes" (xsd:string)
+ * [gtfs:license](http://vocab.gtfs.org/terms#license) - the license that applies
 
 ### [gtfs:Agency](http://vocab.gtfs.org/terms#Agency)
 
@@ -44,6 +56,8 @@ _Recommended properties_:
  * [gtfs:language](http://vocab.gtfs.org/terms#language) - the main language of the agency
  * [gtfs:phone](http://vocab.gtfs.org/terms#phone) - a single voice telephone number for the specified agency
  * [gtfs:fareUrl](http://vocab.gtfs.org/terms#fareUrl) - the URL of a web page that allows a rider to purchase tickets or other fare instruments for that agency online.
+ * [gtfs:email](http://vocab.gtfs.org/terms#email) - the email address of the customer service department
+ * [gtfs:cemvSupport](http://vocab.gtfs.org/terms#cemvSupport) - whether riders can use a contactless EMV (Europay, Mastercard and Visa) card or mobile device as fare media on all services of this agency. Leave this out when there is no information. (xsd:boolean)
 
 ### [gtfs:Location](http://vocab.gtfs.org/terms#Location)
 
@@ -53,6 +67,8 @@ _Optional properties_:
  * [gtfs:code](http://vocab.gtfs.org/terms#code) - short text or a number that identifies the location for riders, as used in phone-based transit information systems or printed on signage. Leave this out for locations without a code presented to riders. (xsd:string)
  * [gtfs:level](http://vocab.gtfs.org/terms#level) - the [gtfs:Level](http://vocab.gtfs.org/terms#Level) the location is on
  * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - timezone of the location
+ * [gtfs:textToSpeechName](http://vocab.gtfs.org/terms#textToSpeechName) - readable version of the gtfs:name, for use in text-to-speech (xsd:string)
+ * [gtfs:area](http://vocab.gtfs.org/terms#area) - links a stop, platform or station to an [gtfs:Area](http://vocab.gtfs.org/terms#Area). Can be used multiple times.
 
 ### [gtfs:Stop](http://vocab.gtfs.org/terms#Stop)
 
@@ -71,6 +87,7 @@ _Optional properties_:
  * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - timezone the stop is in (if different from the [gtfs:Agency](http://vocab.gtfs.org/terms#Agency))
  * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - If this stop is part of a station, add a link to the station
  * [gtfs:wheelchairAccessible](http://vocab.gtfs.org/terms#wheelchairAccessible) - a wheelchair accessibility type
+ * [gtfs:directStreetAccess](http://vocab.gtfs.org/terms#directStreetAccess) - when this is part of a station: whether it can be accessed directly from the street (true), or only through the station and its entrances and pathways (false). Leave this out when the access is undefined. (xsd:boolean)
 
 ### [gtfs:Station](http://vocab.gtfs.org/terms#Station)
 
@@ -99,6 +116,7 @@ A stop existing inside a station.
 _Optional properties_:
  * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - the [gtfs:Station](http://vocab.gtfs.org/terms#Station) this location belongs to
  * [gtfs:platformCode](http://vocab.gtfs.org/terms#platformCode) - only the platform identifier (e.g., "G" or "3"), without words like "platform" or "track", so that it can be localized more easily (xsd:string)
+ * [gtfs:directStreetAccess](http://vocab.gtfs.org/terms#directStreetAccess) - when this is part of a station: whether it can be accessed directly from the street (true), or only through the station and its entrances and pathways (false). Leave this out when the access is undefined. (xsd:boolean)
 
 #### [gtfs:StationEntrance](http://vocab.gtfs.org/terms#StationEntrance)
 
@@ -127,6 +145,9 @@ A level of a station, such as the mezzanine or the platform level. It is mostly 
 
 _Mandatory properties_:
  * [gtfs:index](http://vocab.gtfs.org/terms#index) - the position of this level relative to other levels: levels with a higher index are located above levels with a lower index. Ground level has index 0, levels below ground have a negative index. (xsd:float)
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - name of the level as seen by riders, such as "Mezzanine"
 
 ### [gtfs:Pathway](http://vocab.gtfs.org/terms#Pathway)
 
@@ -158,8 +179,9 @@ _Optional properties_:
 
 ### Wheelchair accessibility
 
-3 URIs are defined:
+4 URIs are defined:
  * [gtfs:WheelchairBoardingStatus](http://vocab.gtfs.org/terms#WheelchairBoardingStatus) - a type for accessibility statuses
+ * [gtfs:CheckParentStation](http://vocab.gtfs.org/terms#CheckParentStation) - the accessibility is that of the parent station. Not for trips: leave gtfs:wheelchairAccessible out when there is no information.
  * [gtfs:WheelchairAccessible](http://vocab.gtfs.org/terms#WheelchairAccessible)
  * [gtfs:NotWheelchairAccessible](http://vocab.gtfs.org/terms#NotWheelchairAccessible)
 
@@ -181,6 +203,8 @@ _Optional properties_:
  * [gtfs:sortOrder](http://vocab.gtfs.org/terms#sortOrder) - orders the routes in a way which is ideal for presentation to customers (xsd:nonNegativeInteger)
  * [gtfs:continuousPickupType](http://vocab.gtfs.org/terms#continuousPickupType) - whether a rider can board the vehicle at any point along its travel path. Links to a [gtfs:ContinuousPickup](http://vocab.gtfs.org/terms#ContinuousPickup).
  * [gtfs:continuousDropOffType](http://vocab.gtfs.org/terms#continuousDropOffType) - whether a rider can alight from the vehicle at any point along its travel path. Links to a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff).
+ * [gtfs:network](http://vocab.gtfs.org/terms#network) - links to the [gtfs:Network](http://vocab.gtfs.org/terms#Network) the route belongs to
+ * [gtfs:cemvSupport](http://vocab.gtfs.org/terms#cemvSupport) - whether riders can use a contactless EMV (Europay, Mastercard and Visa) card or mobile device as fare media on all services of this route. Leave this out when there is no information. This takes precedence over the value of the agency. (xsd:boolean)
 
 ### gtfs:RouteType
 
@@ -204,7 +228,7 @@ _Changed and deprecated route types_:
 
 ### gtfs:Trip
 
-A collection of [gtfs:StopTimes](http://vocab.gtfs.org/terms#StopTimes) followed by a transit vehicle.
+A collection of [gtfs:StopTime](http://vocab.gtfs.org/terms#StopTime)s followed by a transit vehicle.
 
 _Mandatory properties_:
  * [gtfs:route](http://vocab.gtfs.org/terms#route) - the trip follows a certain route
@@ -218,6 +242,9 @@ _Optional properties_:
  * [gtfs:shape](http://vocab.gtfs.org/terms#shape) - a link to a shape
  * [gtfs:wheelchairAccessible](http://vocab.gtfs.org/terms#wheelchairAccessible) - whether the trip can be accessed by 1 or more wheelchairs.
  * [gtfs:bikesAllowed](http://vocab.gtfs.org/terms#bikesAllowed) - bikes allowed or not (xsd:boolean)
+ * [gtfs:carsAllowed](http://vocab.gtfs.org/terms#carsAllowed) - cars allowed or not. Leave this out when there is no information. (xsd:boolean)
+ * [gtfs:safeDurationFactor](http://vocab.gtfs.org/terms#safeDurationFactor) - multiplier applied to travel time estimates calculated for on-demand trips (xsd:decimal)
+ * [gtfs:safeDurationOffset](http://vocab.gtfs.org/terms#safeDurationOffset) - fixed offset in seconds applied to travel time estimates calculated for on-demand trips (xsd:decimal)
 
 ### [gtfs:Block](http://vocab.gtfs.org/terms#Block)
 
@@ -225,7 +252,7 @@ A block consists of a single trip or many sequential trips made using the same v
 
 ### [gtfs:StopTime](http://vocab.gtfs.org/terms#StopTime)
 
-_Mandatory properties_:
+_Mandatory properties_ (except for [on-demand transport](#on-demand-transport), where the times and the stop can be replaced):
 
  * [gtfs:trip](http://vocab.gtfs.org/terms#trip) - link to a trip it is part of
  * [gtfs:arrivalTime](http://vocab.gtfs.org/terms#arrivalTime) - arrival time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm"
@@ -241,6 +268,12 @@ _Optional properties_:
  * [gtfs:continuousDropOffType](http://vocab.gtfs.org/terms#continuousDropOffType) - whether a rider can alight from the vehicle at any point along its travel path. Links to a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff).
  * [gtfs:timepoint](http://vocab.gtfs.org/terms#timepoint) - 1: the arrival and departure times are exact. 0: they are approximate and/or interpolated. Times are considered exact when this property is missing. (xsd:integer)
  * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route. The value is a non-negative number, such as 5.25. (xsd:decimal)
+
+_Properties for on-demand transport_:
+ * [gtfs:locationGroup](http://vocab.gtfs.org/terms#locationGroup) - the [gtfs:LocationGroup](http://vocab.gtfs.org/terms#LocationGroup) that is serviced, instead of a gtfs:stop
+ * [gtfs:onDemandZone](http://vocab.gtfs.org/terms#onDemandZone) - the [gtfs:OnDemandZone](http://vocab.gtfs.org/terms#OnDemandZone) that is serviced, instead of a gtfs:stop
+ * [gtfs:startPickupDropOffWindow](http://vocab.gtfs.org/terms#startPickupDropOffWindow), [gtfs:endPickupDropOffWindow](http://vocab.gtfs.org/terms#endPickupDropOffWindow) - the time that on-demand service becomes available and ends, given as a __duration__ like gtfs:arrivalTime. Use both together, and instead of gtfs:arrivalTime and gtfs:departureTime. They are mandatory with a gtfs:locationGroup or gtfs:onDemandZone. (xsd:duration)
+ * [gtfs:pickupBookingRule](http://vocab.gtfs.org/terms#pickupBookingRule), [gtfs:dropOffBookingRule](http://vocab.gtfs.org/terms#dropOffBookingRule) - the [gtfs:BookingRule](http://vocab.gtfs.org/terms#BookingRule) for boarding and for alighting. Recommended when the rider must phone the agency.
 
 ### [gtfs:PickupType](http://vocab.gtfs.org/terms#PickupType) and [gtfs:DropOffType](http://vocab.gtfs.org/terms#DropOffType)
 
@@ -282,15 +315,17 @@ _Mandatory properties_:
 
 ### gtfs:FareClass
 
-A fare class defines a class of pricing.
+A fare class defines a class of pricing. A newer and more expressive way to describe fares is given in [Fares v2](#fares-v2). When a feed contains both, consumers should use only one of them, preferably Fares v2.
 
 _Mandatory properties_
  * [gtfs:price](http://vocab.gtfs.org/terms#price) - the price of the fare
  * [gtfs:currency](http://vocab.gtfs.org/terms#currency) - the currency of the price
- * gtfs:paymentMethod: is gtfs:OnBoard or gtfs:BeforeBoarding
- * gtfs:transfers - one of these: gtfs:NoTransfersAllowed, gtfs:OneTransfersAllowed, gtfs:TwoTransfersAllowed, gtfs:UnlimitedTransfersAllowed
+ * gtfs:paymentMethod - a [gtfs:PaymentMethod](http://vocab.gtfs.org/terms#PaymentMethod): gtfs:OnBoard or gtfs:BeforeBoarding
+ * gtfs:transfers - a [gtfs:TransfersAllowedType](http://vocab.gtfs.org/terms#TransfersAllowedType): gtfs:NoTransfersAllowed, gtfs:OneTransfersAllowed, gtfs:TwoTransfersAllowed, gtfs:UnlimitedTransfersAllowed
+
 _Optional properties_
  * gtfs:transferExpiryTime - time until a transfer expires (in seconds)
+ * [gtfs:agency](http://vocab.gtfs.org/terms#agency) - the agency this fare belongs to. Mandatory when the feed has multiple agencies.
 
 ### gtfs:FareRule
 
@@ -317,7 +352,7 @@ _Optional properties_
 
 > Discussion: wouldn't it be better to reuse GML?
 
-A shape exists out of different gtfs:ShapePoints.
+A shape exists out of different instances of gtfs:ShapePoint.
 
 _Mandatory properties_:
  * [gtfs:shapePoint](http://vocab.gtfs.org/terms#shapePoint) - links more than  1 [gtfs:ShapePoint](http://vocab.gtfs.org/terms#ShapePoint)s to a Shape.
@@ -329,7 +364,7 @@ _Mandatory properties_:
  * [gtfs:pointSequence](http://vocab.gtfs.org/terms#pointSequence) - The gtfs:pointSequence field associates the latitude and longitude of a shape point with its sequence order along the shape. The values must increase along the trip.
 
 _Optional properties_:
- * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - positions a gtfs:shapepoint as a distance traveled along a shape from the first gtfs:ShapePoint. The value is a non-negative number in the same unit as for the gtfs:StopTimes. (xsd:decimal)
+ * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - positions a gtfs:ShapePoint as a distance traveled along a shape from the first gtfs:ShapePoint. The value is a non-negative number in the same unit as for each gtfs:StopTime. (xsd:decimal)
 
 ### gtfs:Frequency
 
@@ -347,24 +382,245 @@ _Mandatory properties_
 Define additional rules for making connections between routes.
 
 _Mandatory properties_:
- * gtfs:originStop & gtfs:destinationStop: indicate the this transfer rule applies only when going from this origin to this destination.
- * gtfs:transferType: links to a gtfs:TransferType, when can be: gtfs:RecommendedTransfer, gtfs:EnsuredTransfer, gtfs:MinimumTimeTransfer, or gtfs:NoTransfer
- * gtfs:minimumTransferTime: a non negative number in seconds: This transfer requires a minimum amount of time between arrival and departure to ensure a connection. The time required to transfer is specified by gtfs:minimumTransferTime.
+ * [gtfs:transferType](http://vocab.gtfs.org/terms#transferType) - links to one of the instances of [gtfs:TransferType](http://vocab.gtfs.org/terms#TransferType) below
+
+_Properties that define when the rule applies_:
+ * [gtfs:originStop](http://vocab.gtfs.org/terms#originStop), [gtfs:destinationStop](http://vocab.gtfs.org/terms#destinationStop) - the rule applies only when going from this origin to this destination. Optional for a gtfs:InSeatTransfer and a gtfs:NoInSeatTransfer, and mandatory for all other types.
+ * [gtfs:originRoute](http://vocab.gtfs.org/terms#originRoute), [gtfs:destinationRoute](http://vocab.gtfs.org/terms#destinationRoute) - the rule applies only when going from this route to this route
+ * [gtfs:originTrip](http://vocab.gtfs.org/terms#originTrip), [gtfs:destinationTrip](http://vocab.gtfs.org/terms#destinationTrip) - the rule applies only when going from this trip to this trip. Takes precedence over the routes. Mandatory for a gtfs:InSeatTransfer and a gtfs:NoInSeatTransfer.
+
+_Optional properties (mandatory for a gtfs:MinimumTimeTransfer)_:
+ * [gtfs:minimumTransferTime](http://vocab.gtfs.org/terms#minimumTransferTime) - the minimum amount of time in seconds between arrival and departure that is needed to ensure a connection (xsd:nonNegativeInteger)
+
+6 instances of gtfs:TransferType are defined:
+ * [gtfs:RecommendedTransfer](http://vocab.gtfs.org/terms#RecommendedTransfer) - a recommended transfer point between routes
+ * [gtfs:EnsuredTransfer](http://vocab.gtfs.org/terms#EnsuredTransfer) - the departing vehicle is expected to wait for the arriving one
+ * [gtfs:MinimumTimeTransfer](http://vocab.gtfs.org/terms#MinimumTimeTransfer) - the transfer requires the gtfs:minimumTransferTime
+ * [gtfs:NoTransfer](http://vocab.gtfs.org/terms#NoTransfer) - transfers are not possible at this location
+ * [gtfs:InSeatTransfer](http://vocab.gtfs.org/terms#InSeatTransfer) - passengers can transfer from one trip to another by staying onboard the same vehicle
+ * [gtfs:NoInSeatTransfer](http://vocab.gtfs.org/terms#NoInSeatTransfer) - passengers must alight from the vehicle and re-board between sequential trips
+
+### Fares v2
+
+The classes below describe fares in more detail than [gtfs:FareClass](http://vocab.gtfs.org/terms#FareClass) and [gtfs:FareRule](http://vocab.gtfs.org/terms#FareRule). A [gtfs:FareLegRule](http://vocab.gtfs.org/terms#FareLegRule) defines which [gtfs:FareProduct](http://vocab.gtfs.org/terms#FareProduct) is needed for a leg of travel, and a [gtfs:FareTransferRule](http://vocab.gtfs.org/terms#FareTransferRule) defines what happens to the cost when transferring.
+
+#### [gtfs:Network](http://vocab.gtfs.org/terms#Network)
+
+A group of routes. A [gtfs:Route](http://vocab.gtfs.org/terms#Route) is linked to it with [gtfs:network](http://vocab.gtfs.org/terms#network), and can belong to only one network.
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name of the network
+
+#### [gtfs:Area](http://vocab.gtfs.org/terms#Area)
+
+A group of stops. A stop, platform or station is linked to it with [gtfs:area](http://vocab.gtfs.org/terms#area). The platforms of a station belong to the same areas as the station, unless they are assigned to other areas.
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name of the area as displayed to the rider
+
+#### [gtfs:TimeframeGroup](http://vocab.gtfs.org/terms#TimeframeGroup)
+
+A set of timeframes, such as all peak hours.
+
+_Mandatory properties_:
+ * [gtfs:timeframe](http://vocab.gtfs.org/terms#timeframe) - links to a [gtfs:Timeframe](http://vocab.gtfs.org/terms#Timeframe). Can be used multiple times.
+
+#### [gtfs:Timeframe](http://vocab.gtfs.org/terms#Timeframe)
+
+An interval of local time on certain days. Timeframes in the same group that have the same gtfs:Service must not overlap.
+
+_Mandatory properties_:
+ * [gtfs:service](http://vocab.gtfs.org/terms#service) - the [gtfs:Service](http://vocab.gtfs.org/terms#Service) with the days on which this applies
+
+_Optional properties_:
+ * [gtfs:startTime](http://vocab.gtfs.org/terms#startTime), [gtfs:endTime](http://vocab.gtfs.org/terms#endTime) - the interval, which includes the start time and excludes the end time. Use both together. When left out, the timeframe is the entire day.
+
+#### [gtfs:RiderCategory](http://vocab.gtfs.org/terms#RiderCategory)
+
+A category of riders, such as elderly people or students.
+
+_Mandatory properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name as displayed to the rider
+ * [gtfs:isDefaultFareCategory](http://vocab.gtfs.org/terms#isDefaultFareCategory) - whether this is the main category to display to riders (xsd:boolean)
+
+_Optional properties_:
+ * [gtfs:eligibilityUrl](http://vocab.gtfs.org/terms#eligibilityUrl) - a web page that describes who is eligible for the category
+
+#### [gtfs:FareMedia](http://vocab.gtfs.org/terms#FareMedia)
+
+A physical or virtual holder used for the representation or validation of a fare product.
+
+_Mandatory properties_:
+ * [gtfs:fareMediaType](http://vocab.gtfs.org/terms#fareMediaType) - links to a [gtfs:FareMediaType](http://vocab.gtfs.org/terms#FareMediaType): [gtfs:NoFareMedia](http://vocab.gtfs.org/terms#NoFareMedia), [gtfs:PaperTicket](http://vocab.gtfs.org/terms#PaperTicket), [gtfs:TransitCard](http://vocab.gtfs.org/terms#TransitCard), [gtfs:ContactlessEMV](http://vocab.gtfs.org/terms#ContactlessEMV) or [gtfs:MobileApp](http://vocab.gtfs.org/terms#MobileApp)
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name of the fare media, recommended for transit cards and mobile apps
+
+#### [gtfs:FareProduct](http://vocab.gtfs.org/terms#FareProduct)
+
+A fare that riders can purchase, or that is taken into account when computing the total fare of a journey with multiple legs. In the CSV specification, multiple rows can have the same fare_product_id. These rows become one gtfs:FareProduct, with a gtfs:FareProductOption for each row.
+
+_Mandatory properties_:
+ * [gtfs:fareProductOption](http://vocab.gtfs.org/terms#fareProductOption) - links to a [gtfs:FareProductOption](http://vocab.gtfs.org/terms#FareProductOption). Can be used multiple times.
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name as displayed to the rider
+
+#### [gtfs:FareProductOption](http://vocab.gtfs.org/terms#FareProductOption)
+
+The price of a fare product for a certain rider category and fare media.
+
+_Mandatory properties_:
+ * [gtfs:price](http://vocab.gtfs.org/terms#price) - the cost, which can be negative for a transfer discount
+ * [gtfs:currency](http://vocab.gtfs.org/terms#currency) - the currency of the price
+
+_Optional properties_:
+ * [gtfs:riderCategory](http://vocab.gtfs.org/terms#riderCategory) - the [gtfs:RiderCategory](http://vocab.gtfs.org/terms#RiderCategory) that is eligible for this price. When left out, the price is for any category.
+ * [gtfs:fareMedia](http://vocab.gtfs.org/terms#fareMedia) - the [gtfs:FareMedia](http://vocab.gtfs.org/terms#FareMedia) that can be used for this price. When left out, the fare media is unknown.
+
+#### [gtfs:FareLegRule](http://vocab.gtfs.org/terms#FareLegRule)
+
+Defines which fare product is required to travel a leg with certain characteristics.
+
+_Mandatory properties_:
+ * [gtfs:fareProduct](http://vocab.gtfs.org/terms#fareProduct) - the [gtfs:FareProduct](http://vocab.gtfs.org/terms#FareProduct) that is required
+
+_Properties that define to which legs the rule applies_:
+ * [gtfs:network](http://vocab.gtfs.org/terms#network) - the [gtfs:Network](http://vocab.gtfs.org/terms#Network) of the leg
+ * [gtfs:originArea](http://vocab.gtfs.org/terms#originArea), [gtfs:destinationArea](http://vocab.gtfs.org/terms#destinationArea) - the [gtfs:Area](http://vocab.gtfs.org/terms#Area) where the leg starts and ends
+ * [gtfs:originTimeframeGroup](http://vocab.gtfs.org/terms#originTimeframeGroup), [gtfs:destinationTimeframeGroup](http://vocab.gtfs.org/terms#destinationTimeframeGroup) - the [gtfs:TimeframeGroup](http://vocab.gtfs.org/terms#TimeframeGroup) for the start and the end of the leg
+
+_Optional properties_:
+ * [gtfs:fareLegGroup](http://vocab.gtfs.org/terms#fareLegGroup) - the [gtfs:FareLegGroup](http://vocab.gtfs.org/terms#FareLegGroup) the rule belongs to
+ * [gtfs:rulePriority](http://vocab.gtfs.org/terms#rulePriority) - the rules with the highest value are selected when multiple rules match (xsd:nonNegativeInteger)
+
+When the rule_priority field exists in the GTFS feed, use gtfs:rulePriority for every rule, with 0 for an empty value. This is needed because it changes the meaning of a network or area that is left out. With a priority, it means that it does not matter for this rule. Without one, it means all networks or areas that are not used by any other rule.
+
+#### [gtfs:FareLegGroup](http://vocab.gtfs.org/terms#FareLegGroup)
+
+A group of fare leg rules, to which fare transfer rules can apply. It has no properties of its own.
+
+#### [gtfs:FareLegJoinRule](http://vocab.gtfs.org/terms#FareLegJoinRule)
+
+Defines when two consecutive legs with a transfer must be considered as a single effective fare leg.
+
+_Mandatory properties_:
+ * [gtfs:originNetwork](http://vocab.gtfs.org/terms#originNetwork), [gtfs:destinationNetwork](http://vocab.gtfs.org/terms#destinationNetwork) - the [gtfs:Network](http://vocab.gtfs.org/terms#Network) of the leg before and after the transfer
+
+_Optional properties_:
+ * [gtfs:originStop](http://vocab.gtfs.org/terms#originStop), [gtfs:destinationStop](http://vocab.gtfs.org/terms#destinationStop) - the stop or station where the first leg ends and the second leg starts. Use both together. When left out, both legs must use the same station.
+
+#### [gtfs:FareTransferRule](http://vocab.gtfs.org/terms#FareTransferRule)
+
+Defines the cost of a transfer between two legs. It does not apply in the reverse direction.
+
+_Mandatory properties_:
+ * [gtfs:fareTransferType](http://vocab.gtfs.org/terms#fareTransferType) - links to a [gtfs:FareTransferType](http://vocab.gtfs.org/terms#FareTransferType), see below
+
+_Optional properties_:
+ * [gtfs:originLegGroup](http://vocab.gtfs.org/terms#originLegGroup), [gtfs:destinationLegGroup](http://vocab.gtfs.org/terms#destinationLegGroup) - the [gtfs:FareLegGroup](http://vocab.gtfs.org/terms#FareLegGroup) of the leg before and after the transfer. When left out, the rule applies to all groups that are not used by any other rule.
+ * [gtfs:fareProduct](http://vocab.gtfs.org/terms#fareProduct) - the [gtfs:FareProduct](http://vocab.gtfs.org/terms#FareProduct) required to transfer. When left out, the transfer itself costs nothing.
+ * [gtfs:transferCount](http://vocab.gtfs.org/terms#transferCount) - the number of consecutive transfers the rule may be applied to, or -1 when there is no limit. Mandatory when both leg groups are the same, and not allowed otherwise. (xsd:integer)
+ * [gtfs:durationLimit](http://vocab.gtfs.org/terms#durationLimit) - the duration limit in seconds (xsd:positiveInteger)
+ * [gtfs:durationLimitType](http://vocab.gtfs.org/terms#durationLimitType) - links to a [gtfs:DurationLimitType](http://vocab.gtfs.org/terms#DurationLimitType). Mandatory with a gtfs:durationLimit.
+
+3 instances of gtfs:FareTransferType are defined:
+ * [gtfs:FirstLegPlusTransfer](http://vocab.gtfs.org/terms#FirstLegPlusTransfer) - the cost is that of the first leg and the transfer
+ * [gtfs:BothLegsPlusTransfer](http://vocab.gtfs.org/terms#BothLegsPlusTransfer) - the cost is that of the first leg, the transfer and the second leg
+ * [gtfs:TransferOnly](http://vocab.gtfs.org/terms#TransferOnly) - the cost is only that of the transfer
+
+4 instances of gtfs:DurationLimitType are defined. They state between which fare validations of the first and the last leg the limit applies:
+ * [gtfs:DepartureToArrival](http://vocab.gtfs.org/terms#DepartureToArrival)
+ * [gtfs:DepartureToDeparture](http://vocab.gtfs.org/terms#DepartureToDeparture)
+ * [gtfs:ArrivalToDeparture](http://vocab.gtfs.org/terms#ArrivalToDeparture)
+ * [gtfs:ArrivalToArrival](http://vocab.gtfs.org/terms#ArrivalToArrival)
+
+### On-demand transport
+
+The classes below describe services that riders must request, also known as GTFS-Flex. They are used by a [gtfs:StopTime](http://vocab.gtfs.org/terms#StopTime).
+
+#### [gtfs:LocationGroup](http://vocab.gtfs.org/terms#LocationGroup)
+
+A group of stops where a rider may request pickup or drop off.
+
+_Mandatory properties_:
+ * [gtfs:stop](http://vocab.gtfs.org/terms#stop) - links to a stop in the group. Can be used multiple times.
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name as displayed to the rider
+
+#### [gtfs:OnDemandZone](http://vocab.gtfs.org/terms#OnDemandZone)
+
+A zone where riders can request pickup or drop off. This is not a fare zone, for which [gtfs:Zone](http://vocab.gtfs.org/terms#Zone) is used.
+
+_Mandatory properties_:
+ * [gtfs:geometry](http://vocab.gtfs.org/terms#geometry) - the Polygon or MultiPolygon, as a GeoJSON literal with the datatype `http://www.opengis.net/ont/geosparql#geoJSONLiteral`
+
+_Optional properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name as displayed to the rider
+ * [gtfs:description](http://vocab.gtfs.org/terms#description) - a description that helps to orient riders
+
+#### [gtfs:BookingRule](http://vocab.gtfs.org/terms#BookingRule)
+
+Defines how riders can book an on-demand service.
+
+_Mandatory properties_:
+ * [gtfs:bookingType](http://vocab.gtfs.org/terms#bookingType) - links to a [gtfs:BookingType](http://vocab.gtfs.org/terms#BookingType): [gtfs:RealTimeBooking](http://vocab.gtfs.org/terms#RealTimeBooking), [gtfs:SameDayBooking](http://vocab.gtfs.org/terms#SameDayBooking) or [gtfs:PriorDayBooking](http://vocab.gtfs.org/terms#PriorDayBooking)
+
+_Properties for a gtfs:SameDayBooking_:
+ * [gtfs:priorNoticeDurationMin](http://vocab.gtfs.org/terms#priorNoticeDurationMin) - minimum number of minutes before travel to make the request. Mandatory. (xsd:integer)
+ * [gtfs:priorNoticeDurationMax](http://vocab.gtfs.org/terms#priorNoticeDurationMax) - maximum number of minutes before travel to make the request (xsd:integer)
+
+_Properties for a gtfs:PriorDayBooking_:
+ * [gtfs:priorNoticeLastDay](http://vocab.gtfs.org/terms#priorNoticeLastDay), [gtfs:priorNoticeLastTime](http://vocab.gtfs.org/terms#priorNoticeLastTime) - the last day, as a number of days before travel (xsd:integer), and the last time on that day (xsd:duration). Mandatory.
+ * [gtfs:priorNoticeService](http://vocab.gtfs.org/terms#priorNoticeService) - the [gtfs:Service](http://vocab.gtfs.org/terms#Service) with the days that are counted, such as business days. When left out, calendar days are counted.
+
+_Optional properties_:
+ * [gtfs:priorNoticeStartDay](http://vocab.gtfs.org/terms#priorNoticeStartDay), [gtfs:priorNoticeStartTime](http://vocab.gtfs.org/terms#priorNoticeStartTime) - the earliest day, as a number of days before travel (xsd:integer), and the earliest time on that day (xsd:duration). Use both together. Not for a gtfs:RealTimeBooking, nor together with gtfs:priorNoticeDurationMax.
+ * [gtfs:message](http://vocab.gtfs.org/terms#message) - message to riders that book both pickup and drop off
+ * [gtfs:pickupMessage](http://vocab.gtfs.org/terms#pickupMessage) - message to riders that have on-demand pickup only
+ * [gtfs:dropOffMessage](http://vocab.gtfs.org/terms#dropOffMessage) - message to riders that have on-demand drop off only
+ * [gtfs:phone](http://vocab.gtfs.org/terms#phone) - the phone number to call to make the booking request
+ * [gtfs:url](http://vocab.gtfs.org/terms#url) - a page with information about the booking rule
+ * [gtfs:bookingUrl](http://vocab.gtfs.org/terms#bookingUrl) - an online interface or app where the booking request can be made
 
 ### [gtfs:Attribution](http://vocab.gtfs.org/terms#Attribution)
 
-Identifies an attribution for the dataset, or a subset of it.
+Identifies an attribution for the dataset, or a subset of it. A [gtfs:Feed](http://vocab.gtfs.org/terms#Feed) is linked to it with [gtfs:attribution](http://vocab.gtfs.org/terms#attribution).
+
+_Mandatory properties_:
+ * [gtfs:name](http://vocab.gtfs.org/terms#name) - the name of the organization
 
 _Optional properties_:
+ * [gtfs:agency](http://vocab.gtfs.org/terms#agency), [gtfs:route](http://vocab.gtfs.org/terms#route) or [gtfs:trip](http://vocab.gtfs.org/terms#trip) - the only agency, route or trip the attribution applies to. Use at most one of these. When left out, the attribution applies to the whole dataset.
+ * [gtfs:url](http://vocab.gtfs.org/terms#url) - the URL of the organization
+ * [gtfs:email](http://vocab.gtfs.org/terms#email) - the email address of the organization
+ * [gtfs:phone](http://vocab.gtfs.org/terms#phone) - the phone number of the organization
  * [gtfs:isProducer](http://vocab.gtfs.org/terms#isProducer) - whether the organization is a producer (xsd:boolean)
  * [gtfs:isOperator](http://vocab.gtfs.org/terms#isOperator) - whether the organization is an operator (xsd:boolean)
  * [gtfs:isAuthority](http://vocab.gtfs.org/terms#isAuthority) - whether the organization is an authority (xsd:boolean)
 
-When one of these properties is missing, the organization doesn't have that role.
+At least one of these roles should be true. When one is missing, the organization doesn't have that role.
 
-### [gtfs:Translation](http://vocab.gtfs.org/terms#Translation)
+### Translations and [gtfs:Translation](http://vocab.gtfs.org/terms#Translation)
 
-Translated information of a transit agency. Any entity can be linked to its translation using [gtfs:translation](http://vocab.gtfs.org/terms#translation).
+To translate a text, repeat the property with a language tag for each language:
+
+```turtle
+<#stop> gtfs:name "Biel/Bienne" , "Bienne"@fr , "Biel"@de .
+```
+
+URLs, email addresses and phone numbers can't have a language tag. To give a different one for each language, link to a [gtfs:Translation](http://vocab.gtfs.org/terms#Translation) with [gtfs:translation](http://vocab.gtfs.org/terms#translation).
+
+_Mandatory properties_:
+ * [gtfs:language](http://vocab.gtfs.org/terms#language) - the language of the translation
+
+The translated values use the same properties as the original:
+
+```turtle
+<#agency> gtfs:url <https://example.org/> ;
+          gtfs:translation [ a gtfs:Translation ; gtfs:language "fr" ; gtfs:url <https://example.org/fr> ] .
+```
 
 ### Deprecated classes
 
@@ -406,6 +662,7 @@ This specification used to reuse properties from other vocabularies. Each of the
 | [gtfs:accrualPeriodicity](http://vocab.gtfs.org/terms#accrualPeriodicity) | dct:accrualPeriodicity |
 | [gtfs:distribution](http://vocab.gtfs.org/terms#distribution) | dcat:distribution |
 | [gtfs:version](http://vocab.gtfs.org/terms#version) | schema:version |
+| [gtfs:license](http://vocab.gtfs.org/terms#license) | dct:license |
 
 The same file also states that:
  * a [gtfs:Feed](http://vocab.gtfs.org/terms#Feed) is a [dcat:Dataset](http://www.w3.org/ns/dcat#Dataset) with the theme [Transport](http://eurovoc.europa.eu/2015) from the EuroVoc taxonomy
