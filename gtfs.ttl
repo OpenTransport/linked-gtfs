@@ -19,7 +19,7 @@
 <http://vocab.gtfs.org/terms> a foaf:Document ;
                               foaf:primaryTopic <http://vocab.gtfs.org/terms#> ;
                               dct:issued "2014-10-23"^^xsd:date ;
-                              dct:modified "2014-10-27"^^xsd:date ;
+                              dct:modified "2026-12-16"^^xsd:date ;
                               dct:hasFormat <https://raw.githubusercontent.com/OpenTransport/vocabulary/master/gtfs/gtfs.ttl> ;
                               cc:license <http://creativecommons.org/licenses/by/3.0/> ;
                               dct:rights "Copyright 2014 - Open Transport contributors" .
@@ -110,9 +110,9 @@ gtfs:parentStation a rdf:Property ;
                    status:term_status "inestable"@es ;
                    rdfs:label "Parent Station"@en ;
                    rdfs:label "estación matriz"@es ;
-                   rdfs:comment "gtfs:parentStation defines hierarchy between the different locations"@en ;
-                   rdfs:comment "gtfs:parentStation identifica la estación asociada a la parada"@es ;
-                   rdfs:range gtfs:Station ;
+                   rdfs:comment "Defines the hierarchy between the different locations. Links a stop, platform, station entrance or generic node to its gtfs:Station, and a gtfs:BoardingArea to its gtfs:Platform."@en ;
+                   rdfs:comment "Define la jerarquía entre las distintas ubicaciones. Enlaza una parada, andén, entrada de estación o nodo genérico con su gtfs:Station, y un gtfs:BoardingArea con su gtfs:Platform."@es ;
+                   rdfs:range gtfs:Location ;
                    rdfs:domain gtfs:Location .
 
 gtfs:Zone a rdfs:Class ;
@@ -381,8 +381,8 @@ gtfs:block a rdf:Property ;
            status:term_status "inestable"@es ;
            rdfs:label "Block"@en ;
            rdfs:label "Bloque"@es ;
-           rdfs:comment "Identifies the block to which the trip within this feed belongs. A block consists of two or more sequential trips made using the same vehicle, where a passenger can transfer from one trip to the next just by staying in the vehicle."@en ;
-           rdfs:comment "Identifica el bloque al que pertenece el viaje. Un bloque consta de dos o más viajes secuenciales realizados en el mismo vehículo, en los que un pasajero puede cambiar de viaje si simplemente permanece en el vehículo."@es ;
+           rdfs:comment "Identifies the block to which the trip within this feed belongs. A block consists of a single trip or many sequential trips made using the same vehicle. When it has multiple trips, a passenger can transfer from one trip to the next just by staying in the vehicle."@en ;
+           rdfs:comment "Identifica el bloque al que pertenece el viaje. Un bloque consta de un solo viaje o de varios viajes secuenciales realizados en el mismo vehículo. Si tiene varios viajes, un pasajero puede cambiar de viaje si simplemente permanece en el vehículo."@es ;
            rdfs:range gtfs:Block ;
            rdfs:domain gtfs:Trip .
 
@@ -588,20 +588,43 @@ gtfs:Service a rdfs:Class ;
              rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#calendar_fields> , <https://developers.google.com/transit/gtfs/reference#calendar_dates_fields> ;
              rdfs:label "Service"@en ;
              rdfs:label "Servicio"@es ;
-             rdfs:comment "Service dates specified using a weekly schedule with start and end dates."@en ;
-             rdfs:comment "Un gtfs:Service indica el conjunto de fechas en el que el servicio está disponible para una o más rutas"@es ;
-             gtfs:comment "A gtfs:Service is a set of gtfs:ServiceRules which can be found in both calendar.txt as calendar_dates.txt"@en ;
-             gtfs:comment "Un gtfs:Service es un conjunto de gtfs:ServiceRules que pueden ser encontradas en calendar.txt y calendar_dates.txt"@es .
+             rdfs:comment "Identifies a set of dates when a service is available for one or more routes. The dates are specified using a weekly schedule with a start and end date, using exceptions for specific dates, or using both."@en ;
+             rdfs:comment "Indica el conjunto de fechas en el que el servicio está disponible para una o más rutas. Las fechas se especifican mediante un horario semanal con fecha de inicio y de fin, mediante excepciones para fechas concretas, o mediante ambos."@es ;
+             gtfs:comment "A row from calendar.txt maps to the weekday properties and dct:temporal of a gtfs:Service. Each row from calendar_dates.txt with the same service_id maps to a gtfs:CalendarDateRule, linked using gtfs:serviceRule."@en ;
+             gtfs:comment "Una línea de calendar.txt corresponde a las propiedades de los días de la semana y a dct:temporal de un gtfs:Service. Cada línea de calendar_dates.txt con el mismo service_id corresponde a un gtfs:CalendarDateRule, enlazado mediante gtfs:serviceRule."@es .
 
 gtfs:serviceRule a rdf:Property ;
                  status:term_status "unstable"@en ;
 					  status:term_status "inestable"@es ;
                  rdfs:label "Service rule"@en ;
                  rdfs:label "regla de servicio"@es ;
-                 rdfs:comment "Service rules which define together a set of dates"@en ;
-                 rdfs:comment "Reglas de servicio que definen un conjunto de fechas"@es ;
-               #   rdfs:range gtfs:ServiceRule ;
+                 rdfs:comment "Links a gtfs:Service to a gtfs:CalendarDateRule, which adds or removes a specific date."@en ;
+                 rdfs:comment "Enlaza un gtfs:Service con un gtfs:CalendarDateRule, que agrega o suprime una fecha concreta."@es ;
                  rdfs:domain gtfs:Service .
+
+gtfs:ServiceRule a rdfs:Class ;
+                 status:term_status "unstable"@en ;
+                 status:term_status "inestable"@es ;
+                 rdfs:label "Service rule"@en ;
+                 rdfs:label "Regla de servicio"@es ;
+                 rdfs:comment "One or more service rules define a set of dates"@en ;
+                 rdfs:comment "Una o más reglas de servicio definen un conjunto de fechas"@es ;
+                 owl:deprecated true ;
+                 adms:versionNotes "A service_id can only appear once in calendar.txt, so a weekly schedule is now described directly on gtfs:Service. Use gtfs:CalendarDateRule for exceptions on specific dates."@en .
+
+gtfs:CalendarRule a rdfs:Class ;
+                  status:term_status "unstable"@en ;
+                  status:term_status "inestable"@es ;
+                  rdfs:subClassOf gtfs:ServiceRule ;
+                  rdfs:label "Calendar rule"@en ;
+                  rdfs:label "Regla de calendario"@es ;
+                  rdfs:comment "Defines on which days of the week for a certain period the service is available."@en ;
+                  rdfs:comment "Define en qué días de la semana el servicio está disponible para un periodo concreto."@es ;
+                  gtfs:comment "a row from calendar.txt"@en ;
+                  gtfs:comment "una línea de calendar.txt"@es ;
+                  owl:deprecated true ;
+                  dct:isReplacedBy gtfs:Service ;
+                  adms:versionNotes "A service_id can only appear once in calendar.txt, so the weekday properties and dct:temporal must now be used directly on gtfs:Service."@en .
 
 gtfs:monday a rdf:Property ;
             status:term_status "unstable"@en ;
@@ -673,7 +696,7 @@ gtfs:CalendarDateRule a rdfs:Class ;
                       rdfs:label "Calendar date rule"@en ;
                       rdfs:label "Regla de fecha de calendario"@es ;
                       rdfs:comment "Defines exceptions for the services defined in gtfs:Service."@en ;
-                      rdfs:comment "Indica la disponibilidad de servicio para una fecha concreta"@es ;
+                      rdfs:comment "Define excepciones para los servicios definidos en gtfs:Service."@es ;
                       gtfs:comment "a row from calendar_dates.txt"@en ;
                       gtfs:comment "una línea en calendar_dates.txt"@es .
 
@@ -925,29 +948,29 @@ gtfs:originStop a rdf:Property ;
 					 status:term_status "inestable"@es ;
                 rdfs:label "Origin Stop"@en ;
                 rdfs:label "parada de origen"@es ;
-                rdfs:comment "Link to gtfs:Stop to start from"@en ;
-                rdfs:comment "Enlace al gtfs:Stop desde el que empieza el viaje"@es ;
-                gtfs:comment "Map from from_stop_id in transfers.txt"@en;
-                gtfs:comment "Conectado a from_stop_id en transfers.txt"@es;
-                rdfs:range gtfs:Stop .
+                rdfs:comment "Link to the gtfs:Location where a transfer or a gtfs:Pathway starts. For a transfer, this is a gtfs:Stop, gtfs:Platform or gtfs:Station."@en ;
+                rdfs:comment "Enlace al gtfs:Location donde empieza un transbordo o un gtfs:Pathway. Para un transbordo, es un gtfs:Stop, gtfs:Platform o gtfs:Station."@es ;
+                gtfs:comment "Map from from_stop_id in transfers.txt or pathways.txt"@en;
+                gtfs:comment "Conectado a from_stop_id en transfers.txt o pathways.txt"@es;
+                rdfs:range gtfs:Location .
 
 gtfs:destinationStop a rdf:Property ;
                      status:term_status "unstable"@en ;
                      status:term_status "inestable"@es ;
                      rdfs:label "Destination Stop"@en ;
                      rdfs:label "parada de destino"@es ;
-                     rdfs:comment "Link to gtfs:Stop to go to"@en ;
-							rdfs:comment "Enlace al gtfs:Stop hacia el que va el viaje"@es ;
-                     gtfs:comment "Map from to_stop_id in transfers.txt"@en;
-                     gtfs:comment "Conectado a to_stop_id en transfers.txt"@es;
-                     rdfs:range gtfs:Stop .
+                     rdfs:comment "Link to the gtfs:Location where a transfer or a gtfs:Pathway ends. For a transfer, this is a gtfs:Stop, gtfs:Platform or gtfs:Station."@en ;
+							rdfs:comment "Enlace al gtfs:Location donde termina un transbordo o un gtfs:Pathway. Para un transbordo, es un gtfs:Stop, gtfs:Platform o gtfs:Station."@es ;
+                     gtfs:comment "Map from to_stop_id in transfers.txt or pathways.txt"@en;
+                     gtfs:comment "Conectado a to_stop_id en transfers.txt o pathways.txt"@es;
+                     rdfs:range gtfs:Location .
 
 gtfs:transferType a rdf:Property ;
                   status:term_status "unstable"@en ;
 						status:term_status "inestable"@es ;
                   rdfs:label "Transfer Type"@en ;
                   rdfs:label "tipo de transbordo"@es ;
-                  rdfs:domain gtfs:Transfer ;
+                  rdfs:domain gtfs:TransferRule ;
                   rdfs:range gtfs:TransferType ;
                   rdfs:comment "Indicates the type of connection between the specified gtfs:originStop and gtfs:destinationStop pair."@en .
 

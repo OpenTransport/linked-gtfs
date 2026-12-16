@@ -31,6 +31,8 @@ _Recommended properties_:
  * [dct:language](http://purl.org/dc/terms/language) - the main language used by the feed
  * [dcat:distribution](http://www.w3.org/ns/dcat#distribution) - e.g., link to the zip or link to the Linked Data interface
  * [schema:version](http://schema.org/version) - the version number
+ * [gtfs:contactUrl](http://vocab.gtfs.org/terms#contactUrl) - a URL for technical contact about the dataset and its publishing practices, such as a web-form or support desk. This is not a customer service contact. (xsd:string)
+ * [gtfs:defaultLanguage](http://vocab.gtfs.org/terms#defaultLanguage) - the language to use when the data consumer doesn't know the language of the rider, often English (en) (xsd:string)
 
 ### [gtfs:Agency](http://vocab.gtfs.org/terms#Agency)
 
@@ -46,9 +48,18 @@ _Recommended properties_:
  * [foaf:phone](http://xmlns.com/foaf/0.1/phone) - a single voice telephone number for the specified agency
  * [gtfs:fareUrl](http://vocab.gtfs.org/terms#fareUrl) - the URL of a web page that allows a rider to purchase tickets or other fare instruments for that agency online.
 
+### [gtfs:Location](http://vocab.gtfs.org/terms#Location)
+
+A [gtfs:Location](http://vocab.gtfs.org/terms#Location) is a geographical point that has a latitude and a longitude. It is the superclass of [gtfs:Stop](http://vocab.gtfs.org/terms#Stop), [gtfs:Station](http://vocab.gtfs.org/terms#Station), [gtfs:Platform](http://vocab.gtfs.org/terms#Platform), [gtfs:StationEntrance](http://vocab.gtfs.org/terms#StationEntrance), [gtfs:GenericNode](http://vocab.gtfs.org/terms#GenericNode), [gtfs:BoardingArea](http://vocab.gtfs.org/terms#BoardingArea) and [gtfs:Zone](http://vocab.gtfs.org/terms#Zone).
+
+_Optional properties_:
+ * [gtfs:code](http://vocab.gtfs.org/terms#code) - short text or a number that identifies the location for riders, as used in phone-based transit information systems or printed on signage. Leave this out for locations without a code presented to riders. (xsd:string)
+ * [gtfs:level](http://vocab.gtfs.org/terms#level) - the [gtfs:Level](http://vocab.gtfs.org/terms#Level) the location is on
+ * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - timezone of the location
+
 ### [gtfs:Stop](http://vocab.gtfs.org/terms#Stop)
 
-A [gtfs:Stop](http://vocab.gtfs.org/terms#Stop) is a physical location where a vehicle stops or leaves. Multiple routes may use the same stop.
+A [gtfs:Stop](http://vocab.gtfs.org/terms#Stop) is a physical location where a vehicle stops or leaves. Multiple routes may use the same stop. It is a subclass of [gtfs:Location](http://vocab.gtfs.org/terms#Location).
 
 _Mandatory properties_:
  * [foaf:name](http://xmlns.com/foaf/0.1/name) - The name of the stop
@@ -66,7 +77,7 @@ _Optional properties_:
 
 ### [gtfs:Station](http://vocab.gtfs.org/terms#Station)
 
-A [gtfs:Station](http://vocab.gtfs.org/terms#Station) contains 1 or more instances of [gtfs:Stop](http://vocab.gtfs.org/terms#Stop).
+A [gtfs:Station](http://vocab.gtfs.org/terms#Station) is a physical structure or area that contains 1 or more instances of [gtfs:Stop](http://vocab.gtfs.org/terms#Stop) or [gtfs:Platform](http://vocab.gtfs.org/terms#Platform). It is a subclass of [gtfs:Location](http://vocab.gtfs.org/terms#Location).
 
 _Mandatory properties_:
  * [foaf:name](http://xmlns.com/foaf/0.1/name) - The name of the station
@@ -78,6 +89,74 @@ _Optional properties_:
  * [foaf:page](http://xmlns.com/foaf/0.1/page) - a page of the station with more information
  * [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone) - timezone the stop is in (if different from the [gtfs:Agency](http://vocab.gtfs.org/terms#Agency))
  * [gtfs:wheelchairAccessible](http://vocab.gtfs.org/terms#wheelchairAccessible) - a wheelchair accessibility type
+
+### Locations within a station
+
+These classes are all subclasses of [gtfs:Location](http://vocab.gtfs.org/terms#Location).
+
+#### [gtfs:Platform](http://vocab.gtfs.org/terms#Platform)
+
+A stop existing inside a station.
+
+_Optional properties_:
+ * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - the [gtfs:Station](http://vocab.gtfs.org/terms#Station) this location belongs to
+ * [gtfs:platformCode](http://vocab.gtfs.org/terms#platformCode) - only the platform identifier (e.g., "G" or "3"), without words like "platform" or "track", so that it can be localized more easily (xsd:string)
+
+#### [gtfs:StationEntrance](http://vocab.gtfs.org/terms#StationEntrance)
+
+A location where passengers can enter or exit a station from the street. If an entrance belongs to multiple stations, pathways can link it to each of them, but the data provider must pick one of them as parent.
+
+_Mandatory properties_:
+ * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - the [gtfs:Station](http://vocab.gtfs.org/terms#Station) this location belongs to
+
+#### [gtfs:GenericNode](http://vocab.gtfs.org/terms#GenericNode)
+
+A location within a station, not matching any other location type, which can be used to link together pathways.
+
+_Mandatory properties_:
+ * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - the [gtfs:Station](http://vocab.gtfs.org/terms#Station) this location belongs to
+
+#### [gtfs:BoardingArea](http://vocab.gtfs.org/terms#BoardingArea)
+
+A specific location on a platform, where passengers can board and/or alight vehicles.
+
+_Mandatory properties_:
+ * [gtfs:parentStation](http://vocab.gtfs.org/terms#parentStation) - the [gtfs:Platform](http://vocab.gtfs.org/terms#Platform) this boarding area belongs to
+
+### [gtfs:Level](http://vocab.gtfs.org/terms#Level)
+
+A level of a station, such as the mezzanine or the platform level. It is mostly useful in conjunction with [gtfs:Pathway](http://vocab.gtfs.org/terms#Pathway).
+
+_Mandatory properties_:
+ * [gtfs:index](http://vocab.gtfs.org/terms#index) - the position of this level relative to other levels: levels with a higher index are located above levels with a lower index. Ground level has index 0, levels below ground have a negative index. (xsd:float)
+
+### [gtfs:Pathway](http://vocab.gtfs.org/terms#Pathway)
+
+A [gtfs:Pathway](http://vocab.gtfs.org/terms#Pathway) links together locations within stations.
+
+_Mandatory properties_:
+ * [gtfs:originStop](http://vocab.gtfs.org/terms#originStop) - the [gtfs:Location](http://vocab.gtfs.org/terms#Location) where the pathway starts
+ * [gtfs:destinationStop](http://vocab.gtfs.org/terms#destinationStop) - the [gtfs:Location](http://vocab.gtfs.org/terms#Location) where the pathway ends
+ * [gtfs:pathwayMode](http://vocab.gtfs.org/terms#pathwayMode) - the type of pathway, see below
+ * [gtfs:bidirectional](http://vocab.gtfs.org/terms#bidirectional) - true: the pathway can be used in both directions. false: it can only be used from the gtfs:originStop to the gtfs:destinationStop. (xsd:boolean)
+
+_Optional properties_:
+ * [gtfs:length](http://vocab.gtfs.org/terms#length) - horizontal length of the pathway in meters (xsd:float)
+ * [gtfs:traversalTime](http://vocab.gtfs.org/terms#traversalTime) - average time in seconds needed to walk through the pathway from origin to destination (xsd:positiveInteger)
+ * [gtfs:stairCount](http://vocab.gtfs.org/terms#stairCount) - number of stairs of the pathway. When unknown, 1 floor can be approximated as 15 stairs. (xsd:integer)
+ * [gtfs:maxSlope](http://vocab.gtfs.org/terms#maxSlope) - maximum slope ratio of the pathway: positive for upwards, negative for downwards, 0 for no slope (xsd:float)
+ * [gtfs:minWidth](http://vocab.gtfs.org/terms#minWidth) - minimum width of the pathway in meters. Highly recommended if the minimum width is less than 1 meter. (xsd:float)
+ * [gtfs:signpostedAs](http://vocab.gtfs.org/terms#signpostedAs) - text from physical signage visible to riders, exactly as printed on the signs and not translated (xsd:string)
+ * [gtfs:reversedSignpostedAs](http://vocab.gtfs.org/terms#reversedSignpostedAs) - same as gtfs:signpostedAs, but when the pathway is used from destination to origin (xsd:string)
+
+7 instances of [gtfs:PathwayMode](http://vocab.gtfs.org/terms#PathwayMode) are defined:
+ * [gtfs:Walkway](http://vocab.gtfs.org/terms#Walkway)
+ * [gtfs:Stairs](http://vocab.gtfs.org/terms#Stairs)
+ * [gtfs:MovingSidewalk](http://vocab.gtfs.org/terms#MovingSidewalk) - moving sidewalk or travelator
+ * [gtfs:Escalator](http://vocab.gtfs.org/terms#Escalator)
+ * [gtfs:Elevator](http://vocab.gtfs.org/terms#Elevator)
+ * [gtfs:FareGate](http://vocab.gtfs.org/terms#FareGate) - crosses into an area of the station where proof of payment is required, or separates different payment areas within the same station
+ * [gtfs:ExitGate](http://vocab.gtfs.org/terms#ExitGate) - exits an area where proof of payment is required into an area where it is no longer required
 
 ### Wheelchair accessibility
 
@@ -101,20 +180,29 @@ _Optional properties_:
  * [gtfs:routeUrl](http://vocab.gtfs.org/terms#routeUrl) - The route_url field contains the URL of a web page about that particular route. This should be different from the agency_url.
  * [gtfs:color](http://vocab.gtfs.org/terms#color) - In systems that have colors assigned to routes, the gtfs:color field defines a color that corresponds to a route. The color must be provided as a six-character hexadecimal number, for example, 00FFFF. If no color is specified, the default route:color is white (FFFFFF).
  * [gtfs:textColor](http://vocab.gtfs.org/terms#textColor) - The textColor property can be used to specify a legible color to use for text drawn against a background of route_color. The color must be provided as a six-character hexadecimal number, for example, FFD700. If no color is specified, the default text color is black (000000).
+ * [gtfs:sortOrder](http://vocab.gtfs.org/terms#sortOrder) - orders the routes in a way which is ideal for presentation to customers (xsd:nonNegativeInteger)
+ * [gtfs:continuousPickupType](http://vocab.gtfs.org/terms#continuousPickupType) - whether a rider can board the vehicle at any point along its travel path. Links to a [gtfs:ContinuousPickup](http://vocab.gtfs.org/terms#ContinuousPickup).
+ * [gtfs:continuousDropOffType](http://vocab.gtfs.org/terms#continuousDropOffType) - whether a rider can alight from the vehicle at any point along its travel path. Links to a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff).
 
 ### gtfs:RouteType
 
 [gtfs:RouteType](http://vocab.gtfs.org/terms#RouteType) is a class to describe the type of transportation used on a route.
 
-Currently, 8 route types are available:
+Currently, 10 route types are available:
  1. [gtfs:LightRail](http://vocab.gtfs.org/terms#LightRail) - Tram, Streetcar, Light rail. Any light rail or street level system within a metropolitan area.
  2. [gtfs:Subway](http://vocab.gtfs.org/terms#Subway) - Subway, Metro. Any underground rail system within a metropolitan area.
  3. [gtfs:Rail](http://vocab.gtfs.org/terms#Rail) - Rail. Used for intercity or long-distance travel.
  4. [gtfs:Bus](http://vocab.gtfs.org/terms#Bus) - Bus. Used for short- and long-distance bus routes.
  5. [gtfs:Ferry](http://vocab.gtfs.org/terms#Ferry) - Ferry. Used for short- and long-distance boat service.
- 6. [gtfs:CableCar](http://vocab.gtfs.org/terms#CableCar) - Cable car. Used for street-level cable cars where the cable runs beneath the car.
- 7. [gtfs:Gondola](http://vocab.gtfs.org/terms#Gondola) - Gondola, Suspended cable car. Typically used for aerial cable cars where the car is suspended from the cable.
+ 6. [gtfs:CableTram](http://vocab.gtfs.org/terms#CableTram) - Cable tram. Used for street-level rail cars where the cable runs beneath the vehicle.
+ 7. [gtfs:CableCar](http://vocab.gtfs.org/terms#CableCar) - Aerial lift, suspended cable car (e.g., gondola lift, aerial tramway). Cable transport where cabins, cars, gondolas or open chairs are suspended by means of one or more cables.
  8. [gtfs:Funicular](http://vocab.gtfs.org/terms#Funicular) - Funicular. Any rail system designed for steep inclines.
+ 9. [gtfs:Trolleybus](http://vocab.gtfs.org/terms#Trolleybus) - Trolleybus. Electric buses that draw power from overhead wires using poles.
+ 10. [gtfs:Monorail](http://vocab.gtfs.org/terms#Monorail) - Monorail. Railway in which the track consists of a single rail or a beam.
+
+_Changed and deprecated route types_:
+ * The meaning of [gtfs:CableCar](http://vocab.gtfs.org/terms#CableCar) has changed. It used to describe street-level cable cars, for which [gtfs:CableTram](http://vocab.gtfs.org/terms#CableTram) must now be used.
+ * [gtfs:Gondola](http://vocab.gtfs.org/terms#Gondola) is deprecated. Use [gtfs:CableCar](http://vocab.gtfs.org/terms#CableCar) instead.
 
 ### gtfs:Trip
 
@@ -128,10 +216,14 @@ _Optional properties_:
  * [gtfs:headsign](http://vocab.gtfs.org/terms#headsign) - The trip_headsign field contains the text that appears on a sign that identifies the trip's destination to passengers. Use this field to distinguish between different patterns of service in the same route. If the headsign changes during a trip, you can override the trip_headsign by specifying values for the the stop_headsign field in stop_times.txt.
  * [gtfs:shortName](http://vocab.gtfs.org/terms#shortName) - The trip_short_name field contains the text that appears in schedules and sign boards to identify the trip to passengers, for example, to identify train numbers for commuter rail trips. If riders do not commonly rely on trip names, please leave this field blank. A trip_short_name value, if provided, should uniquely identify a trip within a service day; it should not be used for destination names or limited/express designations.
  * [gtfs:direction](http://vocab.gtfs.org/terms#direction) - binary value that indicates the direction of travel for a trip. Use this field to distinguish between bi-directional trips with the same route. (xsd:boolean)
- * [gtfs:block](http://vocab.gtfs.org/terms#block) - identifies the block to which the trip belongs. A block consists of two or more sequential trips made using the same vehicle, where a passenger can transfer from one trip to the next just by staying in the vehicle
+ * [gtfs:block](http://vocab.gtfs.org/terms#block) - links to the [gtfs:Block](http://vocab.gtfs.org/terms#Block) to which the trip belongs
  * [gtfs:shape](http://vocab.gtfs.org/terms#shape) - a link to a shape
  * [gtfs:wheelchairAccessible](http://vocab.gtfs.org/terms#wheelchairAccessible) - whether the trip can be accessed by 1 or more wheelchairs.
  * [gtfs:bikesAllowed](http://vocab.gtfs.org/terms#bikesAllowed) - bikes allowed or not (xsd:boolean)
+
+### [gtfs:Block](http://vocab.gtfs.org/terms#Block)
+
+A block consists of a single trip or many sequential trips made using the same vehicle, defined by shared service days and block ID. When a block has multiple trips, a passenger can transfer from one trip to the next just by staying in the vehicle.
 
 ### [gtfs:StopTime](http://vocab.gtfs.org/terms#StopTime)
 
@@ -145,34 +237,43 @@ _Mandatory properties_:
 
 _Optional properties_:
  * [gtfs:headsign](http://vocab.gtfs.org/terms#headsign) - override gtfs:trip's headsign
- * [gtfs:pickupType](http://vocab.gtfs.org/terms#pickupType) - how to get on a transit vehicle at a certain time & location
- * [gtfs:dropOffType](http://vocab.gtfs.org/terms#dropOffType) - how to get off a transit vehicle at a certain time & location
+ * [gtfs:pickupType](http://vocab.gtfs.org/terms#pickupType) - how to get on a transit vehicle at a certain time & location. Links to a [gtfs:SinglePickup](http://vocab.gtfs.org/terms#SinglePickup).
+ * [gtfs:dropOffType](http://vocab.gtfs.org/terms#dropOffType) - how to get off a transit vehicle at a certain time & location. Links to a [gtfs:SingleDropOff](http://vocab.gtfs.org/terms#SingleDropOff).
+ * [gtfs:continuousPickupType](http://vocab.gtfs.org/terms#continuousPickupType) - whether a rider can board the vehicle at any point along its travel path. Links to a [gtfs:ContinuousPickup](http://vocab.gtfs.org/terms#ContinuousPickup).
+ * [gtfs:continuousDropOffType](http://vocab.gtfs.org/terms#continuousDropOffType) - whether a rider can alight from the vehicle at any point along its travel path. Links to a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff).
+ * [gtfs:timepoint](http://vocab.gtfs.org/terms#timepoint) - 1: the arrival and departure times are exact. 0: they are approximate and/or interpolated. Times are considered exact when this property is missing. (xsd:integer)
  * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route.
 
 ### [gtfs:PickupType](http://vocab.gtfs.org/terms#PickupType) and [gtfs:DropOffType](http://vocab.gtfs.org/terms#DropOffType)
 
-4 types are defined which are both a [gtfs:PickupType](http://vocab.gtfs.org/terms#PickupType) and a gtfs:DropOffType
+Both classes have 2 subclasses: one for pickup or drop off at a stop ([gtfs:SinglePickup](http://vocab.gtfs.org/terms#SinglePickup) and [gtfs:SingleDropOff](http://vocab.gtfs.org/terms#SingleDropOff)), and one for pickup or drop off anywhere along the vehicle's travel path ([gtfs:ContinuousPickup](http://vocab.gtfs.org/terms#ContinuousPickup) and [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff)).
+
+4 types are defined which are both a [gtfs:SinglePickup](http://vocab.gtfs.org/terms#SinglePickup) and a [gtfs:SingleDropOff](http://vocab.gtfs.org/terms#SingleDropOff)
  * gtfs:Regular
  * gtfs:NotAvailable
  * gtfs:MustPhone
  * gtfs:MustCoordinateWithDriver
 
+4 types are defined which are both a [gtfs:ContinuousPickup](http://vocab.gtfs.org/terms#ContinuousPickup) and a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff)
+ * [gtfs:ContinuousAvailable](http://vocab.gtfs.org/terms#ContinuousAvailable)
+ * [gtfs:ContinuousNotAvailable](http://vocab.gtfs.org/terms#ContinuousNotAvailable)
+ * [gtfs:MustPhoneForContinuous](http://vocab.gtfs.org/terms#MustPhoneForContinuous)
+ * [gtfs:MustCoordinateWithDriverForContinuous](http://vocab.gtfs.org/terms#MustCoordinateWithDriverForContinuous)
+
 ### gtfs:Service
 
-A [gtfs:Service](http://vocab.gtfs.org/terms#Service) identifies a set of dates when a service is available for one or more routes
+A [gtfs:Service](http://vocab.gtfs.org/terms#Service) identifies a set of dates when a service is available for one or more routes. The dates are specified using a weekly schedule with a start and end date, using exceptions for specific dates, or using both.
 
-_Mandatory properties_:
- * [gtfs:serviceRule](http://vocab.gtfs.org/terms#serviceRule) - links to a certain gtfs:ServiceRule
+_Properties for a weekly schedule (use all of them together)_:
+ * [gtfs:monday](http://vocab.gtfs.org/terms#monday), [gtfs:tuesday](http://vocab.gtfs.org/terms#tuesday), [gtfs:wednesday](http://vocab.gtfs.org/terms#wednesday), [gtfs:thursday](http://vocab.gtfs.org/terms#thursday), [gtfs:friday](http://vocab.gtfs.org/terms#friday), [gtfs:saturday](http://vocab.gtfs.org/terms#saturday), [gtfs:sunday](http://vocab.gtfs.org/terms#sunday) - whether the service is available on all of these weekdays within the time period (xsd:boolean)
+ * [dct:temporal](http://purl.org/dc/terms/temporal) - time period in which a startDate and an endDate are given (e.g., using [schema:startDate](http://schema.org/startDate) and [schema:endDate](http://schema.org/endDate))
 
-### gtfs:ServiceRule, [gtfs:CalendarRule](http://vocab.gtfs.org/terms#CalendarRule) and gtfs:CalendarDateRule
+_Optional properties (mandatory when there is no weekly schedule)_:
+ * [gtfs:serviceRule](http://vocab.gtfs.org/terms#serviceRule) - links to a [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule). Can be used multiple times.
 
-#### gtfs:CalendarRule
+### gtfs:CalendarDateRule
 
-_Mandatory properties_:
- * gtfs:monday, gtfs:tuesday, gtfs:wednesday, gtfs:thursday, gtfs:friday, gtfs:saturday, [gtfs:sunday](http://vocab.gtfs.org/terms#sunday) - booleans whether on
- * [dct:temportal](http://purl.org/dc/terms/temportal) - time period in which a startDate and an endDate are given (e.g., using [schema:startDate](http://schema.org/startDate) and schema:endDate)
-
-#### gtfs:CalendarDateRule
+A [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule) defines an exception to a [gtfs:Service](http://vocab.gtfs.org/terms#Service): it adds or removes one date.
 
 _Mandatory properties_:
  * [dct:date](http://purl.org/dc/terms/date) - the date the CalendarDateRule applies
@@ -195,17 +296,18 @@ _Optional properties_
 A rule which binds a gtfs:FareClass to a part of the network.
 
 _Mandatory properties_
-* gtfs:fareClass - links to one gtfs:FareClass
+ * [gtfs:fare](http://vocab.gtfs.org/terms#fare) - links to one gtfs:FareClass
 
 _Optional properties (yet mandatory to use at least 1)_
  * gtfs:route - the fare class is applicable to this route
  * gtfs:originZone - the fare class is applicable to this originZone
  * gtfs:destinationZone - An optional destinationZone can be given as well
  * gtfs:zone - is applicable only within this gtfs:Zone
+ * [gtfs:containsZone](http://vocab.gtfs.org/terms#containsZone) - identifies the zones that a rider will enter while using the fare class
 
 ### gtfs:Zone
 
-A class to describe a zone
+A class to describe a fare zone. It is a subclass of [gtfs:Location](http://vocab.gtfs.org/terms#Location).
 
 _Optional properties_
  * rdfs:label - a label to give to the specific zone
@@ -237,7 +339,7 @@ _Mandatory properties_
  * gtfs:startTime - specifies the time at which service begins with the specified frequency.
  * gtfs:endTime - indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip.
  * gtfs:headwaySeconds - indicates the time between departures from the same stop (headway) for this trip type, during the time interval specified by start_time and end_time.
- * gtfs:exactTimes: false: Frequency-based trips are not exactly scheduled. true: Frequency-based trips are exactly scheduled.
+ * [gtfs:usesExactTimes](http://vocab.gtfs.org/terms#usesExactTimes): false: Frequency-based trips are not exactly scheduled. true: Frequency-based trips are exactly scheduled.
 
 ### gtfs:TransferRule
 
@@ -247,3 +349,32 @@ _Mandatory properties_:
  * gtfs:originStop & gtfs:destinationStop: indicate the this transfer rule applies only when going from this origin to this destination.
  * gtfs:transferType: links to a gtfs:TransferType, when can be: gtfs:RecommendedTransfer, gtfs:EnsuredTransfer, gtfs:MinimumTimeTransfer, or gtfs:NoTransfer
  * gtfs:minimumTransferTime: a non negative number in seconds: This transfer requires a minimum amount of time between arrival and departure to ensure a connection. The time required to transfer is specified by gtfs:minimumTransferTime.
+
+### [gtfs:Attribution](http://vocab.gtfs.org/terms#Attribution)
+
+Identifies an attribution for the dataset, or a subset of it.
+
+_Optional properties_:
+ * [gtfs:isProducer](http://vocab.gtfs.org/terms#isProducer) - whether the organization is a producer (xsd:boolean)
+ * [gtfs:isOperator](http://vocab.gtfs.org/terms#isOperator) - whether the organization is an operator (xsd:boolean)
+ * [gtfs:isAuthority](http://vocab.gtfs.org/terms#isAuthority) - whether the organization is an authority (xsd:boolean)
+
+When one of these properties is missing, the organization doesn't have that role.
+
+### [gtfs:Translation](http://vocab.gtfs.org/terms#Translation)
+
+Translated information of a transit agency. Any entity can be linked to its translation using [gtfs:translation](http://vocab.gtfs.org/terms#translation).
+
+### Deprecated classes
+
+ * [gtfs:CalendarRule](http://vocab.gtfs.org/terms#CalendarRule) - use the weekday properties and dct:temporal directly on [gtfs:Service](http://vocab.gtfs.org/terms#Service)
+ * [gtfs:ServiceRule](http://vocab.gtfs.org/terms#ServiceRule) - use [gtfs:Service](http://vocab.gtfs.org/terms#Service) for a weekly schedule, and [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule) for exceptions on specific dates
+
+### Deprecated properties
+
+These properties duplicate an older property, which must be used instead:
+ * [gtfs:timezone](http://vocab.gtfs.org/terms#timezone) - use [gtfs:timeZone](http://vocab.gtfs.org/terms#timeZone)
+ * [gtfs:locationCode](http://vocab.gtfs.org/terms#locationCode) - use [gtfs:code](http://vocab.gtfs.org/terms#code)
+ * [gtfs:origin](http://vocab.gtfs.org/terms#origin) - use [gtfs:originZone](http://vocab.gtfs.org/terms#originZone)
+ * [gtfs:destination](http://vocab.gtfs.org/terms#destination) - use [gtfs:destinationZone](http://vocab.gtfs.org/terms#destinationZone)
+ * [gtfs:transferDuration](http://vocab.gtfs.org/terms#transferDuration) - use [gtfs:transferExpiryTime](http://vocab.gtfs.org/terms#transferExpiryTime)
