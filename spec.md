@@ -240,7 +240,7 @@ _Optional properties_:
  * [gtfs:continuousPickupType](http://vocab.gtfs.org/terms#continuousPickupType) - whether a rider can board the vehicle at any point along its travel path. Links to a [gtfs:ContinuousPickup](http://vocab.gtfs.org/terms#ContinuousPickup).
  * [gtfs:continuousDropOffType](http://vocab.gtfs.org/terms#continuousDropOffType) - whether a rider can alight from the vehicle at any point along its travel path. Links to a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff).
  * [gtfs:timepoint](http://vocab.gtfs.org/terms#timepoint) - 1: the arrival and departure times are exact. 0: they are approximate and/or interpolated. Times are considered exact when this property is missing. (xsd:integer)
- * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route.
+ * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route. The value is a non-negative number, such as 5.25. (xsd:decimal)
 
 ### [gtfs:PickupType](http://vocab.gtfs.org/terms#PickupType) and [gtfs:DropOffType](http://vocab.gtfs.org/terms#DropOffType)
 
@@ -329,7 +329,7 @@ _Mandatory properties_:
  * [gtfs:pointSequence](http://vocab.gtfs.org/terms#pointSequence) - The gtfs:pointSequence field associates the latitude and longitude of a shape point with its sequence order along the shape. The values must increase along the trip.
 
 _Optional properties_:
- * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - positions a gtfs:shapepoint as a distance traveled along a shape from the first gtfs:ShapePoint.
+ * [gtfs:distanceTraveled](http://vocab.gtfs.org/terms#distanceTraveled) - positions a gtfs:shapepoint as a distance traveled along a shape from the first gtfs:ShapePoint. The value is a non-negative number in the same unit as for the gtfs:StopTimes. (xsd:decimal)
 
 ### gtfs:Frequency
 
