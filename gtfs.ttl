@@ -62,7 +62,7 @@ gtfs:timeZone a rdf:Property ;
               owl:equivalentProperty transit:timezone ;
               rdfs:label "Time zone"@en ;
               rdfs:label "zona horaria"@es ;
-              rdfs:comment "The timezone where a person or organisation is located."@en ;
+              rdfs:comment "The timezone where a person, organisation or gtfs:Location is located."@en ;
               rdfs:comment "La zona horaria donde una persona u organización está situada."@es ;
               rdfs:seeAlso <http://en.wikipedia.org/wiki/List_of_tz_database_time_zones> .
 
@@ -90,7 +90,7 @@ gtfs:Stop a rdfs:Class;
 gtfs:code a rdf:Property ;
             status:term_status "unstable"@en ;
             rdfs:label "Stop Code"@en ;
-            rdfs:comment "A gtfs:code predicate defines the stop code for a stop."@en ;
+            rdfs:comment "A gtfs:code predicate defines the code that identifies a stop, or another gtfs:Location, for riders."@en ;
             gtfs:comment "This is the stop_code field"@en ;
             rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#stops_fields> .
 
@@ -113,7 +113,7 @@ gtfs:parentStation a rdf:Property ;
                    rdfs:comment "gtfs:parentStation defines hierarchy between the different locations"@en ;
                    rdfs:comment "gtfs:parentStation identifica la estación asociada a la parada"@es ;
                    rdfs:range gtfs:Station ;
-                   rdfs:domain gtfs:Stop .
+                   rdfs:domain gtfs:Location .
 
 gtfs:Zone a rdfs:Class ;
           rdfs:subClassOf gtfs:Location ;
@@ -205,6 +205,15 @@ gtfs:color a rdf:Property ;
            rdfs:comment "A 6 character hexidecimal color (without #) that matches the route color in public facing material"@en ;
            rdfs:comment "Un color expresado con 6 caracteres hexadecimales (sin #)"@es ;
            rdfs:range xsd:string .
+
+gtfs:routeUrl a rdf:Property ;
+              status:term_status "unstable"@en ;
+              rdfs:subPropertyOf foaf:page ;
+              rdfs:label "Route URL"@en ;
+              rdfs:comment "The URL of a web page about a particular route. This should be different from the URL of the agency."@en ;
+              gtfs:comment "This is the route_url field in routes.txt"@en ;
+              rdfs:seeAlso <https://developers.google.com/transit/gtfs/reference#routes_fields> ;
+              rdfs:domain gtfs:Route .
 
 gtfs:textColor a rdf:Property ;
                status:term_status "unstable"@en ;
@@ -1045,27 +1054,31 @@ gtfs:Pathway a rdfs:Class ;
             rdfs:label "Pathway"@en;
             rdfs:comment "A pathway links together locations within stations."@en .
 
-gtfs:Elevator a gtfs:Pathway ;
+gtfs:PathwayMode a rdfs:Class ;
+                 rdfs:label "Pathway Mode"@en ;
+                 rdfs:comment "Describes the type of a gtfs:Pathway. Instances of this class can be used by gtfs:pathwayMode."@en .
+
+gtfs:Elevator a gtfs:PathwayMode ;
                 rdfs:label "Elevator"@en .
 
-gtfs:Escalator a gtfs:Pathway ;
+gtfs:Escalator a gtfs:PathwayMode ;
                 rdfs:label "Escalator"@en .
 
-gtfs:ExitGate a gtfs:Pathway ;
+gtfs:ExitGate a gtfs:PathwayMode ;
                 rdfs:label "Exit Gate"@en ;
                 rdfs:comment "Indicates a pathway exiting an area where proof-of-payment is required into an area where proof-of-payment is no longer required."@en .
 
-gtfs:FareGate a gtfs:Pathway ;
+gtfs:FareGate a gtfs:PathwayMode ;
                 rdfs:label "Fare Gate"@en ;
                 rdfs:comment "A pathway that crosses into an area of the station where a proof of payment is required (usually via a physical payment gate). Fare gates may either separate paid areas of the station from unpaid ones, or separate different payment areas within the same station from each other. This information can be used to avoid routing passengers through stations using shortcuts that would require passengers to make unnecessary payments, like directing a passenger to walk through a subway platform to reach a busway."@en .
 
-gtfs:MovingSidewalk a gtfs:Pathway ;
+gtfs:MovingSidewalk a gtfs:PathwayMode ;
                       rdfs:label "Moving Sidewalk or Travelator"@en .
 
-gtfs:Stairs a gtfs:Pathway ;
+gtfs:Stairs a gtfs:PathwayMode ;
                 rdfs:label "Stairs"@en .
                
-gtfs:Walkway a gtfs:Pathway ;
+gtfs:Walkway a gtfs:PathwayMode ;
                 rdfs:label "Walkway"@en .
 
 gtfs:Monorail a gtfs:RouteType ;
@@ -1100,13 +1113,19 @@ gtfs:origin a rdf:Property ;
                   rdfs:label "Origin"@en ;
                   rdfs:comment "Identifies an origin zone."@en ;
                   rdfs:domain gtfs:FareRule ;
-                  rdfs:range gtfs:Zone . 
+                  rdfs:range gtfs:Zone ;
+                  owl:deprecated true ;
+                  dct:isReplacedBy gtfs:originZone ;
+                  adms:versionNotes "Duplicate of gtfs:originZone, which must be used instead."@en .
 
 gtfs:destination a rdf:Property ; 
                   rdfs:label "Destination"@en ;
                   rdfs:comment "Identifies a destination zone."@en ;
                   rdfs:domain gtfs:FareRule ;
-                  rdfs:range gtfs:Zone . 
+                  rdfs:range gtfs:Zone ;
+                  owl:deprecated true ;
+                  dct:isReplacedBy gtfs:destinationZone ;
+                  adms:versionNotes "Duplicate of gtfs:destinationZone, which must be used instead."@en .
 
 gtfs:fare a rdf:Property ; 
                   rdfs:label "Fare"@en ;
@@ -1124,7 +1143,7 @@ gtfs:pathwayMode a rdf:Property ;
                   rdfs:label "Pathway Mode"@en ;
                   rdfs:comment "Type of pathway between the specified gtfs:originStop and gtfs:destinationStop pair."@en ;
                   rdfs:domain gtfs:Pathway ;
-                  rdfs:range gtfs:Elevator, gtfs:ExitGate, gtfs:Escalator, gtfs:Walkway, gtfs:FareGate, gtfs:MovingSidewalk, gtfs:Stairs .
+                  rdfs:range gtfs:PathwayMode .
 
 gtfs:translation a rdf:Property ; 
                   rdfs:label "Translation"@en ;
@@ -1134,11 +1153,14 @@ gtfs:locationCode a rdf:Property ;
                   rdfs:label "Location Code"@en ;
                   rdfs:comment "Short text or a number that identifies the location for riders. These codes are often used in phone-based transit information systems or printed on signage to make it easier for riders to get information for a particular location. This field should be left empty for locations without a code presented to riders."@en ;
                   rdfs:domain gtfs:Location ;
-                  rdfs:range xsd:string .
+                  rdfs:range xsd:string ;
+                  owl:deprecated true ;
+                  dct:isReplacedBy gtfs:code ;
+                  adms:versionNotes "Duplicate of gtfs:code, which must be used instead."@en .
 
 gtfs:platformCode a rdf:Property ;
                   rdfs:label "Platform Code"@en ;
-                  rdfs:comment "Platform identifier for a platform stop (a stop belonging to a station). This should be just the platform identifier (eg. G or 3). Words like "platform" or "track" (or the feed’s language-specific equivalent) should not be included. This allows feed consumers to more easily internationalize and localize the platform identifier into other languages."@en ;
+                  rdfs:comment "Platform identifier for a platform stop (a stop belonging to a station). This should be just the platform identifier (eg. G or 3). Words like \"platform\" or \"track\" (or the feed’s language-specific equivalent) should not be included. This allows feed consumers to more easily internationalize and localize the platform identifier into other languages."@en ;
                   rdfs:domain gtfs:Platform ;
                   rdfs:range xsd:string .
 
@@ -1167,7 +1189,7 @@ gtfs:isAuthority a rdf:Property ;
                   rdfs:range xsd:boolean .
 
 gtfs:bidirectional a rdf:Property ;
-                  rdfs:label "Index"@en ;
+                  rdfs:label "Bidirectional"@en ;
                   rdfs:comment "Indicates in which direction the pathway can be used: [0: Unidirectional pathway, it can only be used from gtfs:originStop to gtfs:destinationStop,  1: Bidirectional pathway, it can be used in the two directions]"@en ;
                   rdfs:domain gtfs:Pathway ;
                   rdfs:range xsd:boolean .
@@ -1236,13 +1258,19 @@ gtfs:timezone a rdf:Property ;
                   rdfs:label "Timezone"@en ;
                   rdfs:comment "Timezone of the agency or the location."@en ;
                   rdfs:domain gtfs:Agency, gtfs:Location ;
-                  rdfs:range xsd:string .
+                  rdfs:range xsd:string ;
+                  owl:deprecated true ;
+                  dct:isReplacedBy gtfs:timeZone ;
+                  adms:versionNotes "Duplicate of gtfs:timeZone, which must be used instead."@en .
 
 gtfs:transferDuration a rdf:Property ;
                   rdfs:label "Transfer Duration"@en ;
                   rdfs:comment "Length of time in seconds before a transfer expires. When transfers=0 this field can be used to indicate how long a ticket is valid for or it can can be left empty."@en ;
                   rdfs:domain gtfs:FareClass ;
-                  rdfs:range xsd:nonNegativeInteger .
+                  rdfs:range xsd:nonNegativeInteger ;
+                  owl:deprecated true ;
+                  dct:isReplacedBy gtfs:transferExpiryTime ;
+                  adms:versionNotes "Duplicate of gtfs:transferExpiryTime, which must be used instead."@en .
 
 gtfs:traversalTime a rdf:Property ;
                   rdfs:label "Traversal Time"@en ;
