@@ -269,7 +269,7 @@ _Properties for a weekly schedule (use all of them together)_:
  * [gtfs:startDate](http://vocab.gtfs.org/terms#startDate) - the first date of the weekly schedule (xsd:date)
  * [gtfs:endDate](http://vocab.gtfs.org/terms#endDate) - the last date of the weekly schedule, which is included (xsd:date)
 
-Older data describes this period using dct:temporal with a schema:startDate and a schema:endDate. With the property chains in [alignments.ttl](alignments.ttl), an OWL 2 RL reasoner derives gtfs:startDate and gtfs:endDate from it. It also derives the weekday properties of a gtfs:Service from its deprecated gtfs:CalendarRule.
+Older data describes this period using dct:temporal with a schema:startDate and a schema:endDate. With the property chains in [alignments-backwards-compatible.ttl](alignments-backwards-compatible.ttl), an OWL 2 RL reasoner derives gtfs:startDate and gtfs:endDate from it. It also derives the weekday properties of a gtfs:Service from its deprecated gtfs:CalendarRule.
 
 _Optional properties (mandatory when there is no weekly schedule)_:
  * [gtfs:serviceRule](http://vocab.gtfs.org/terms#serviceRule) - links to a [gtfs:CalendarDateRule](http://vocab.gtfs.org/terms#CalendarDateRule). Can be used multiple times.

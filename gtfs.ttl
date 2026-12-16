@@ -689,7 +689,7 @@ gtfs:sunday a rdf:Property ;
             rdfs:comment "Servicio disponible los domingos"@es ;
             rdfs:range xsd:boolean .
 
-#domain left open: alignments.ttl also derives these for other resources with a dct:temporal, such as a gtfs:Feed
+#domain left open: alignments-backwards-compatible.ttl also derives these for other resources with a dct:temporal, such as a gtfs:Feed
 gtfs:startDate a rdf:Property ;
              status:term_status "unstable"@en ;
              status:term_status "inestable"@es ;

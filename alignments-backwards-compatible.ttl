@@ -1,0 +1,33 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <http://schema.org/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+
+# Backwards compatible alignments: these derive current Linked GTFS terms from older ways of describing the same data.
+# Load this file together with your data in a reasoner that supports the OWL 2 RL/RDF rules.
+# The property chains below rely on rule prp-spo2. They end in a literal, which the RDF-based
+# rules allow, but OWL 2 DL tools may reject or ignore.
+
+# gtfs:startDate and gtfs:endDate replace dct:temporal with a schema:startDate and schema:endDate.
+# See https://github.com/OpenTransport/linked-gtfs/issues/2
+#  * 1st chain: the dates become available on the resource that has the dct:temporal.
+#  * 2nd chain: the dates of a deprecated gtfs:CalendarRule become available on its gtfs:Service.
+
+gtfs:startDate owl:propertyChainAxiom ( dct:temporal schema:startDate ) ,
+                                      ( gtfs:serviceRule gtfs:startDate ) .
+
+gtfs:endDate owl:propertyChainAxiom ( dct:temporal schema:endDate ) ,
+                                    ( gtfs:serviceRule gtfs:endDate ) .
+
+# The weekday properties are now used directly on gtfs:Service.
+# These chains make the weekdays of a deprecated gtfs:CalendarRule available on its gtfs:Service.
+# Caution: when a gtfs:Service has multiple gtfs:CalendarRules, their dates and weekdays are merged
+# on that gtfs:Service, and can no longer be told apart. Such data needs to be converted differently.
+
+gtfs:monday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:monday ) .
+gtfs:tuesday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:tuesday ) .
+gtfs:wednesday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:wednesday ) .
+gtfs:thursday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:thursday ) .
+gtfs:friday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:friday ) .
+gtfs:saturday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:saturday ) .
+gtfs:sunday owl:propertyChainAxiom ( gtfs:serviceRule gtfs:sunday ) .
