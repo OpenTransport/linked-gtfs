@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Check that the vocabulary, the spec, the alignments and mapping.csv are consistent. Needs rdflib."""
+import csv
+import re
+import sys
+from pathlib import Path
+
+from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
+
+ROOT = Path(__file__).resolve().parent.parent
+NS = 'http://vocab.gtfs.org/terms#'
+NOT_IN_SPEC = {'comment'}  # only used inside gtfs.ttl
+
+errors = []
+
+
+def local(term):
+    return str(term)[len(NS):]
+
+
+def is_term(node):
+    return isinstance(node, URIRef) and str(node).startswith(NS) and str(node) != NS
+
+
+graphs = {}
+for path in sorted(ROOT.glob('*.ttl')):
+    try:
+        graphs[path.name] = Graph().parse(path, format='turtle')
+    except Exception as e:
+        line = f' near line {e.lines + 1}' if hasattr(e, 'lines') else ''
+        errors.append(f'{path.name} is not valid Turtle{line}: ' + getattr(e, '_why', str(e))[:200])
+if 'gtfs.ttl' not in graphs:
+    sys.exit('\n'.join(errors))
+
+vocabulary = graphs['gtfs.ttl']
+terms = {local(s) for s in vocabulary.subjects(RDF.type) if is_term(s)}
+deprecated = {local(s) for s in vocabulary.subjects(OWL.deprecated) if is_term(s)}
+
+for name, graph in graphs.items():
+    undefined = {local(n) for triple in graph for n in triple if is_term(n)} - terms
+    errors += [f'{name} uses gtfs:{t}, which is not defined' for t in sorted(undefined)]
+
+for term in sorted(terms):
+    uri = URIRef(NS + term)
+    if not any(o.language == 'en' for o in vocabulary.objects(uri, RDFS.label)):
+        errors.append(f'gtfs:{term} has no English label')
+    if any('TODO' in str(o) for o in vocabulary.objects(uri) if isinstance(o, Literal)):
+        errors.append(f'gtfs:{term} still contains a TODO')
+    for predicate, name in ((RDFS.domain, 'domain'), (RDFS.range, 'range')):
+        if len(set(vocabulary.objects(uri, predicate))) > 1:
+            errors.append(f'gtfs:{term} has more than one {name}. In RDFS, this means that all of them apply at once.')
+
+spec = (ROOT / 'spec.md').read_text(encoding='utf-8')
+in_spec = set(re.findall(r'gtfs:([A-Za-z]+)', spec)) | set(re.findall(re.escape(NS) + r'([A-Za-z]+)', spec))
+errors += [f'spec.md uses gtfs:{t}, which is not defined' for t in sorted(in_spec - terms)]
+errors += [f'gtfs:{t} is not described in spec.md' for t in sorted(terms - in_spec - NOT_IN_SPEC)]
+errors += [f'spec.md links gtfs:{a} to {b}' for a, b in re.findall(r'\[gtfs:(\w+)\]\(([^)]*)\)', spec) if b != NS + a]
+
+with (ROOT / 'mapping.csv').open(newline='', encoding='utf-8') as f:
+    for row in csv.DictReader(f):
+        where = ' '.join(filter(None, (row['file'], row['field'], row['value'])))
+        term = row['term']
+        if not term:
+            errors.append(f'mapping.csv: {where} has no term yet')
+        elif term == 'none':
+            if not row['note']:
+                errors.append(f'mapping.csv: {where} is not mapped, but has no note that explains why')
+        elif term != 'uri' and not re.fullmatch(r'"[^"]+"', term):
+            for t in term.split():
+                if not t.startswith('gtfs:') or t[5:] not in terms:
+                    errors.append(f'mapping.csv: {where} uses {t}, which is not defined')
+                elif t[5:] in deprecated:
+                    errors.append(f'mapping.csv: {where} uses {t}, which is deprecated')
+
+if errors:
+    sys.exit('\n'.join(errors) + f'\n\n{len(errors)} problem(s) found')
+print(f'OK: {len(terms)} terms')

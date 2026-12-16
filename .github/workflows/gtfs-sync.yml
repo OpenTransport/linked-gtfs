@@ -1,0 +1,36 @@
+name: Check for GTFS changes
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: Update to the latest GTFS specification
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare the GTFS reference with mapping.csv
+        run: python3 scripts/gtfs_sync.py report > report.md
+      - name: Open or update the issue
+        run: |
+          if [ ! -s report.md ]; then
+            echo 'In sync with GTFS'
+            exit 0
+          fi
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          number=$(gh issue list --state open --author 'app/github-actions' --limit 100 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi
