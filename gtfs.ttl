@@ -914,9 +914,8 @@ gtfs:startTime a rdf:Property ;
 					status:term_status "inestable"@es ;
                rdfs:label "Start Time"@en ;
                rdfs:label "hora de inicio"@es ;
-               rdfs:comment "Specifies the time at which service begins with the specified frequency"@en ;
+               rdfs:comment "Specifies the time at which service begins with the specified frequency. For a gtfs:Timeframe, this is the beginning of the timeframe in local time. The interval includes this time."@en ;
                rdfs:comment "Define la hora a la que empieza el servicio con la frecuencia especificada"@es ;
-               rdfs:domain gtfs:Frequency ;
                rdfs:range xsd:string .
 
 gtfs:endTime a rdf:Property ;
@@ -924,9 +923,8 @@ gtfs:endTime a rdf:Property ;
              status:term_status "inestable"@es ;
              rdfs:label "End Time"@en ;
              rdfs:label "hora final"@es ;
-             rdfs:comment "Indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip."@en ;
+             rdfs:comment "Indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip. For a gtfs:Timeframe, this is the end of the timeframe in local time. The interval does not include this time."@en ;
 				 rdfs:comment "Define la hora a la que el servicio cambia de frecuencia (o bien finaliza) en la primera parada del viaje."@es ;
-             rdfs:domain gtfs:Frequency ;
              rdfs:range xsd:string .
 
 gtfs:headwaySeconds a rdf:Property ;
@@ -996,7 +994,7 @@ gtfs:TransferType a rdfs:Class ;
                   rdfs:label "Tipo de transbordo"@es ;
                   rdfs:comment "Instances of this class can be used to describe how to handle a transfer rule"@en ;
                   rdfs:comment "Instancias de esta clase pueden ser usadas para describir cómo gestionar las reglas de transbordo"@es ;
-                  gtfs:comment "When transfer_type in transfers.txt is 0 or empty, map to gtfs:RecommendedTransfer, when 1, map to gtfs:EnsuredTransfer, when 2, gtfs:MinimumTimeTransfer, when 3: gtfs:NoTransfer."@en ;
+                  gtfs:comment "When transfer_type in transfers.txt is 0 or empty, map to gtfs:RecommendedTransfer, when 1, map to gtfs:EnsuredTransfer, when 2, gtfs:MinimumTimeTransfer, when 3: gtfs:NoTransfer, when 4: gtfs:InSeatTransfer, when 5: gtfs:NoInSeatTransfer."@en ;
                   gtfs:comment "Si transfer_type en transfers.txt es 0 o vacío, mapee a gtfs:RecommendedTransfer; si es 1, mapee to gtfs:EnsuredTransfer; si es 2, a gtfs:MinimumTimeTransfer; si es 3, a gtfs:NoTransfer"@es .
                   
 
@@ -1437,3 +1435,776 @@ gtfs:version a rdf:Property ;
             rdfs:label "Version"@en ;
             rdfs:comment "The version number of the feed."@en ;
             gtfs:comment "This is the feed_version field in feed_info.txt"@en .
+
+# Additional terms for agencies, stops, routes, trips, feeds and attributions
+
+gtfs:email a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Email"@en ;
+            rdfs:comment "The email address to contact this, such as the customer service of an agency."@en ;
+            gtfs:comment "This is the agency_email field in agency.txt, or the attribution_email field in attributions.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#agencytxt> , <https://gtfs.org/documentation/schedule/reference/#attributionstxt> .
+
+gtfs:contactEmail a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Contact Email"@en ;
+            rdfs:comment "Email address for communication regarding the GTFS dataset and data publishing practices. This is a technical contact for GTFS-consuming applications and not a customer service contact."@en ;
+            gtfs:comment "This is the feed_contact_email field in feed_info.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#feed_infotxt> ;
+            rdfs:domain gtfs:Feed ;
+            rdfs:range xsd:string .
+
+gtfs:cemvSupport a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Contactless EMV Support"@en ;
+            rdfs:comment "Whether riders can use a contactless EMV (Europay, Mastercard and Visa) card or mobile device as fare media at a fare validator, for all services of this gtfs:Agency or gtfs:Route. The value of a gtfs:Route takes precedence over that of its gtfs:Agency. Leave this out when there is no information."@en ;
+            gtfs:comment "This is the cemv_support field in agency.txt and routes.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#agencytxt> , <https://gtfs.org/documentation/schedule/reference/#routestxt> ;
+            rdfs:range xsd:boolean .
+
+gtfs:textToSpeechName a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Text-to-speech Name"@en ;
+            rdfs:comment "Readable version of the gtfs:name, for use in text-to-speech."@en ;
+            gtfs:comment "This is the tts_stop_name field in stops.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stopstxt> ;
+            rdfs:domain gtfs:Location ;
+            rdfs:range xsd:string .
+
+gtfs:directStreetAccess a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Direct Street Access"@en ;
+            rdfs:comment "Whether a gtfs:Stop or gtfs:Platform of a gtfs:Station can be accessed directly from the street. True: directions lead directly to the stop, independent of any entrances or pathways of the station. False: the stop must be accessed from a station entrance if there is one, otherwise from the station itself, using the pathways if there are any. Leave this out when the access is undefined."@en ;
+            gtfs:comment "This is the stop_access field in stops.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stopstxt> ;
+            rdfs:range xsd:boolean .
+
+gtfs:carsAllowed a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Cars allowed"@en ;
+            rdfs:comment "Whether the vehicle used on this trip can accommodate at least one car. Leave this out when there is no information."@en ;
+            gtfs:comment "This is the cars_allowed field in trips.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#tripstxt> ;
+            rdfs:domain gtfs:Trip ;
+            rdfs:range xsd:boolean .
+
+gtfs:safeDurationFactor a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Safe Duration Factor"@en ;
+            rdfs:comment "Multiplier applied to travel time estimates calculated for on-demand trips."@en ;
+            gtfs:comment "This is the safe_duration_factor field in trips.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#tripstxt> ;
+            rdfs:domain gtfs:Trip ;
+            rdfs:range xsd:decimal .
+
+gtfs:safeDurationOffset a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Safe Duration Offset"@en ;
+            rdfs:comment "Fixed offset in seconds applied to travel time estimates calculated for on-demand trips."@en ;
+            gtfs:comment "This is the safe_duration_offset field in trips.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#tripstxt> ;
+            rdfs:domain gtfs:Trip ;
+            rdfs:range xsd:decimal .
+
+gtfs:attribution a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Attribution"@en ;
+            rdfs:comment "Links a feed to an attribution that applies to it, or to a part of it."@en ;
+            gtfs:comment "The CSV specification has no field for this, as all rows in attributions.txt belong to the feed"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#attributionstxt> ;
+            rdfs:domain gtfs:Feed ;
+            rdfs:range gtfs:Attribution .
+
+# Transfers between routes and trips
+
+gtfs:originRoute a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Origin Route"@en ;
+            rdfs:comment "The route where a connection begins. If the gtfs:originTrip is given as well, that takes precedence."@en ;
+            gtfs:comment "This is the from_route_id field in transfers.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#transferstxt> ;
+            rdfs:domain gtfs:TransferRule ;
+            rdfs:range gtfs:Route .
+
+gtfs:originTrip a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Origin Trip"@en ;
+            rdfs:comment "The trip where a connection begins. Mandatory for a gtfs:InSeatTransfer and a gtfs:NoInSeatTransfer."@en ;
+            gtfs:comment "This is the from_trip_id field in transfers.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#transferstxt> ;
+            rdfs:domain gtfs:TransferRule ;
+            rdfs:range gtfs:Trip .
+
+gtfs:destinationRoute a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Destination Route"@en ;
+            rdfs:comment "The route where a connection ends. If the gtfs:destinationTrip is given as well, that takes precedence."@en ;
+            gtfs:comment "This is the to_route_id field in transfers.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#transferstxt> ;
+            rdfs:domain gtfs:TransferRule ;
+            rdfs:range gtfs:Route .
+
+gtfs:destinationTrip a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Destination Trip"@en ;
+            rdfs:comment "The trip where a connection ends. Mandatory for a gtfs:InSeatTransfer and a gtfs:NoInSeatTransfer."@en ;
+            gtfs:comment "This is the to_trip_id field in transfers.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#transferstxt> ;
+            rdfs:domain gtfs:TransferRule ;
+            rdfs:range gtfs:Trip .
+
+gtfs:InSeatTransfer a gtfs:TransferType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "In-seat Transfer"@en ;
+            rdfs:comment "Passengers can transfer from one trip to another by staying onboard the same vehicle."@en ;
+            gtfs:comment "Corresponds to transfer_type being 4"@en .
+
+gtfs:NoInSeatTransfer a gtfs:TransferType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "No In-seat Transfer"@en ;
+            rdfs:comment "In-seat transfers are not allowed between sequential trips. The passenger must alight from the vehicle and re-board."@en ;
+            gtfs:comment "Corresponds to transfer_type being 5"@en .
+
+# Fares v2: networks, areas and timeframes
+
+gtfs:Network a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Network"@en ;
+            rdfs:comment "A group of routes, to which fare leg rules can apply."@en ;
+            gtfs:comment "Corresponds to a row in networks.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#networkstxt> .
+
+gtfs:network a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Network"@en ;
+            rdfs:comment "The network a gtfs:Route belongs to, or the network a gtfs:FareLegRule applies to."@en ;
+            gtfs:comment "This is the network_id field in routes.txt, route_networks.txt and fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt> , <https://gtfs.org/documentation/schedule/reference/#route_networkstxt> , <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:range gtfs:Network .
+
+gtfs:Area a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Area"@en ;
+            rdfs:comment "A group of stops, to which fare leg rules can apply."@en ;
+            gtfs:comment "Corresponds to a row in areas.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#areastxt> .
+
+gtfs:area a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Area"@en ;
+            rdfs:comment "An area this gtfs:Stop, gtfs:Platform or gtfs:Station belongs to. When used for a gtfs:Station, all of its platforms are part of the same area, unless a platform is assigned to another area."@en ;
+            gtfs:comment "This is the area_id field in stop_areas.txt, where each row links a stop to an area"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_areastxt> ;
+            rdfs:range gtfs:Area .
+
+gtfs:TimeframeGroup a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Timeframe Group"@en ;
+            rdfs:comment "A set of one or more timeframes, to which fare leg rules can apply."@en ;
+            gtfs:comment "Corresponds to all rows in timeframes.txt with the same timeframe_group_id"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#timeframestxt> .
+
+gtfs:Timeframe a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Timeframe"@en ;
+            rdfs:comment "An interval of local time on the days of a gtfs:Service. Timeframes with the same gtfs:Service in the same gtfs:TimeframeGroup must not overlap."@en ;
+            gtfs:comment "Corresponds to a row in timeframes.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#timeframestxt> .
+
+gtfs:timeframe a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Timeframe"@en ;
+            rdfs:comment "Links a timeframe group to one of its timeframes."@en ;
+            gtfs:comment "Links all rows in timeframes.txt with the same timeframe_group_id"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#timeframestxt> ;
+            rdfs:domain gtfs:TimeframeGroup ;
+            rdfs:range gtfs:Timeframe .
+
+# Fares v2: rider categories, fare media and fare products
+
+gtfs:RiderCategory a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Rider Category"@en ;
+            rdfs:comment "A category of riders, such as elderly people or students."@en ;
+            gtfs:comment "Corresponds to a row in rider_categories.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#rider_categoriestxt> .
+
+gtfs:isDefaultFareCategory a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Is Default Fare Category?"@en ;
+            rdfs:comment "Whether this is the main rider category that should be displayed to riders, such as a regular or adult fare."@en ;
+            gtfs:comment "This is the is_default_fare_category field in rider_categories.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#rider_categoriestxt> ;
+            rdfs:domain gtfs:RiderCategory ;
+            rdfs:range xsd:boolean .
+
+gtfs:eligibilityUrl a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Eligibility URL"@en ;
+            rdfs:comment "The URL of a web page that provides detailed information about a rider category and its eligibility criteria."@en ;
+            gtfs:comment "This is the eligibility_url field in rider_categories.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#rider_categoriestxt> ;
+            rdfs:domain gtfs:RiderCategory .
+
+gtfs:FareMedia a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Media"@en ;
+            rdfs:comment "A physical or virtual holder used for the representation or validation of a fare product."@en ;
+            gtfs:comment "Corresponds to a row in fare_media.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_mediatxt> .
+
+gtfs:fareMediaType a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Media Type"@en ;
+            rdfs:comment "The type of fare media."@en ;
+            gtfs:comment "This is the fare_media_type field in fare_media.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_mediatxt> ;
+            rdfs:domain gtfs:FareMedia ;
+            rdfs:range gtfs:FareMediaType .
+
+gtfs:FareMediaType a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Media Type"@en ;
+            rdfs:comment "Instances of this class can be used by gtfs:fareMediaType."@en ;
+            gtfs:comment "Corresponds to the values of fare_media_type"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_mediatxt> .
+
+gtfs:NoFareMedia a gtfs:FareMediaType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "No Fare Media"@en ;
+            rdfs:comment "No fare media is involved in purchasing or validating a fare product, such as paying cash to a driver without getting a physical ticket."@en ;
+            gtfs:comment "Corresponds to fare_media_type being 0"@en .
+
+gtfs:PaperTicket a gtfs:FareMediaType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Paper Ticket"@en ;
+            rdfs:comment "A physical paper ticket that allows a passenger to take either a certain number of pre-purchased trips, or unlimited trips within a fixed period of time."@en ;
+            gtfs:comment "Corresponds to fare_media_type being 1"@en .
+
+gtfs:TransitCard a gtfs:FareMediaType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Transit Card"@en ;
+            rdfs:comment "A physical transit card that has stored tickets, passes or monetary value."@en ;
+            gtfs:comment "Corresponds to fare_media_type being 2"@en .
+
+gtfs:ContactlessEMV a gtfs:FareMediaType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Contactless EMV"@en ;
+            rdfs:comment "A contactless EMV (Europay, Mastercard and Visa) card or device, as an open-loop token container for account-based ticketing."@en ;
+            gtfs:comment "Corresponds to fare_media_type being 3"@en .
+
+gtfs:MobileApp a gtfs:FareMediaType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Mobile App"@en ;
+            rdfs:comment "A mobile app that has stored virtual transit cards, tickets, passes or monetary value."@en ;
+            gtfs:comment "Corresponds to fare_media_type being 4"@en .
+
+gtfs:FareProduct a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Product"@en ;
+            rdfs:comment "A fare that riders can purchase, or that is taken into account when computing the total fare of a journey with multiple legs. Its price is given by one or more instances of gtfs:FareProductOption."@en ;
+            gtfs:comment "Corresponds to all rows in fare_products.txt with the same fare_product_id"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_productstxt> .
+
+gtfs:FareProductOption a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Product Option"@en ;
+            rdfs:comment "The price of a fare product for a certain rider category and fare media."@en ;
+            gtfs:comment "Corresponds to a row in fare_products.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_productstxt> .
+
+gtfs:fareProductOption a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Product Option"@en ;
+            rdfs:comment "Links a fare product to one of its prices."@en ;
+            gtfs:comment "Links all rows in fare_products.txt with the same fare_product_id"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_productstxt> ;
+            rdfs:domain gtfs:FareProduct ;
+            rdfs:range gtfs:FareProductOption .
+
+gtfs:riderCategory a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Rider Category"@en ;
+            rdfs:comment "The rider category that is eligible for this price. When left out, the price is for any rider category."@en ;
+            gtfs:comment "This is the rider_category_id field in fare_products.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_productstxt> ;
+            rdfs:domain gtfs:FareProductOption ;
+            rdfs:range gtfs:RiderCategory .
+
+gtfs:fareMedia a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Media"@en ;
+            rdfs:comment "The fare media that can be used for this price. When left out, the fare media is unknown."@en ;
+            gtfs:comment "This is the fare_media_id field in fare_products.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_productstxt> ;
+            rdfs:domain gtfs:FareProductOption ;
+            rdfs:range gtfs:FareMedia .
+
+# Fares v2: rules
+
+gtfs:FareLegRule a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Leg Rule"@en ;
+            rdfs:comment "A rule that defines which fare product is required to travel a leg with certain characteristics."@en ;
+            gtfs:comment "Corresponds to a row in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> .
+
+gtfs:FareLegGroup a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Leg Group"@en ;
+            rdfs:comment "A group of fare leg rules, to which fare transfer rules can apply."@en ;
+            gtfs:comment "Corresponds to all rows in fare_leg_rules.txt with the same leg_group_id"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> .
+
+gtfs:fareLegGroup a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Leg Group"@en ;
+            rdfs:comment "The group this fare leg rule belongs to."@en ;
+            gtfs:comment "This is the leg_group_id field in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:domain gtfs:FareLegRule ;
+            rdfs:range gtfs:FareLegGroup .
+
+gtfs:fareProduct a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Product"@en ;
+            rdfs:comment "The fare product required to travel a leg, or to transfer between two legs."@en ;
+            gtfs:comment "This is the fare_product_id field in fare_leg_rules.txt and fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> , <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:range gtfs:FareProduct .
+
+gtfs:rulePriority a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Rule Priority"@en ;
+            rdfs:comment "The priority of a fare leg rule. When multiple rules match a leg, those with the highest value are selected. When the rule_priority field exists in the GTFS feed, use this property for every rule, with 0 for an empty value: its existence changes the meaning of characteristics that are left out."@en ;
+            gtfs:comment "This is the rule_priority field in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:domain gtfs:FareLegRule ;
+            rdfs:range xsd:nonNegativeInteger .
+
+gtfs:FareLegJoinRule a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Leg Join Rule"@en ;
+            rdfs:comment "A rule that defines when two consecutive legs with a transfer must be considered as a single effective fare leg."@en ;
+            gtfs:comment "Corresponds to a row in fare_leg_join_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_join_rulestxt> .
+
+gtfs:FareTransferRule a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Transfer Rule"@en ;
+            rdfs:comment "A rule that defines the cost of a transfer between two legs of travel. It does not apply in the reverse direction."@en ;
+            gtfs:comment "Corresponds to a row in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> .
+
+gtfs:originArea a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Origin Area"@en ;
+            rdfs:comment "The departure area of a leg."@en ;
+            gtfs:comment "This is the from_area_id field in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:domain gtfs:FareLegRule ;
+            rdfs:range gtfs:Area .
+
+gtfs:originTimeframeGroup a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Origin Timeframe Group"@en ;
+            rdfs:comment "The timeframes for the fare validation event at the start of a leg."@en ;
+            gtfs:comment "This is the from_timeframe_group_id field in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:domain gtfs:FareLegRule ;
+            rdfs:range gtfs:TimeframeGroup .
+
+gtfs:originNetwork a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Origin Network"@en ;
+            rdfs:comment "The network of the leg before the transfer."@en ;
+            gtfs:comment "This is the from_network_id field in fare_leg_join_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_join_rulestxt> ;
+            rdfs:domain gtfs:FareLegJoinRule ;
+            rdfs:range gtfs:Network .
+
+gtfs:originLegGroup a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Origin Leg Group"@en ;
+            rdfs:comment "The group of fare leg rules for the leg before the transfer."@en ;
+            gtfs:comment "This is the from_leg_group_id field in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:domain gtfs:FareTransferRule ;
+            rdfs:range gtfs:FareLegGroup .
+
+gtfs:destinationArea a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Destination Area"@en ;
+            rdfs:comment "The arrival area of a leg."@en ;
+            gtfs:comment "This is the to_area_id field in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:domain gtfs:FareLegRule ;
+            rdfs:range gtfs:Area .
+
+gtfs:destinationTimeframeGroup a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Destination Timeframe Group"@en ;
+            rdfs:comment "The timeframes for the fare validation event at the end of a leg."@en ;
+            gtfs:comment "This is the to_timeframe_group_id field in fare_leg_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_rulestxt> ;
+            rdfs:domain gtfs:FareLegRule ;
+            rdfs:range gtfs:TimeframeGroup .
+
+gtfs:destinationNetwork a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Destination Network"@en ;
+            rdfs:comment "The network of the leg after the transfer."@en ;
+            gtfs:comment "This is the to_network_id field in fare_leg_join_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_leg_join_rulestxt> ;
+            rdfs:domain gtfs:FareLegJoinRule ;
+            rdfs:range gtfs:Network .
+
+gtfs:destinationLegGroup a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Destination Leg Group"@en ;
+            rdfs:comment "The group of fare leg rules for the leg after the transfer."@en ;
+            gtfs:comment "This is the to_leg_group_id field in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:domain gtfs:FareTransferRule ;
+            rdfs:range gtfs:FareLegGroup .
+
+gtfs:transferCount a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Transfer Count"@en ;
+            rdfs:comment "The number of consecutive transfers the fare transfer rule may be applied to, or -1 when there is no limit."@en ;
+            gtfs:comment "This is the transfer_count field in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:domain gtfs:FareTransferRule ;
+            rdfs:range xsd:integer .
+
+gtfs:durationLimit a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Duration Limit"@en ;
+            rdfs:comment "The duration limit of the transfer in seconds. When left out, there is no limit."@en ;
+            gtfs:comment "This is the duration_limit field in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:domain gtfs:FareTransferRule ;
+            rdfs:range xsd:positiveInteger .
+
+gtfs:durationLimitType a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Duration Limit Type"@en ;
+            rdfs:comment "Defines when the gtfs:durationLimit starts and ends."@en ;
+            gtfs:comment "This is the duration_limit_type field in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:domain gtfs:FareTransferRule ;
+            rdfs:range gtfs:DurationLimitType .
+
+gtfs:DurationLimitType a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Duration Limit Type"@en ;
+            rdfs:comment "Instances of this class can be used by gtfs:durationLimitType."@en ;
+            gtfs:comment "Corresponds to the values of duration_limit_type"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> .
+
+gtfs:DepartureToArrival a gtfs:DurationLimitType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Departure to arrival"@en ;
+            rdfs:comment "Between the departure fare validation of the first leg and the arrival fare validation of the last leg."@en ;
+            gtfs:comment "Corresponds to duration_limit_type being 0"@en .
+
+gtfs:DepartureToDeparture a gtfs:DurationLimitType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Departure to departure"@en ;
+            rdfs:comment "Between the departure fare validation of the first leg and the departure fare validation of the last leg."@en ;
+            gtfs:comment "Corresponds to duration_limit_type being 1"@en .
+
+gtfs:ArrivalToDeparture a gtfs:DurationLimitType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Arrival to departure"@en ;
+            rdfs:comment "Between the arrival fare validation of the first leg and the departure fare validation of the last leg."@en ;
+            gtfs:comment "Corresponds to duration_limit_type being 2"@en .
+
+gtfs:ArrivalToArrival a gtfs:DurationLimitType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Arrival to arrival"@en ;
+            rdfs:comment "Between the arrival fare validation of the first leg and the arrival fare validation of the last leg."@en ;
+            gtfs:comment "Corresponds to duration_limit_type being 3"@en .
+
+gtfs:fareTransferType a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Transfer Type"@en ;
+            rdfs:comment "How the cost of transferring between two legs is calculated."@en ;
+            gtfs:comment "This is the fare_transfer_type field in fare_transfer_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> ;
+            rdfs:domain gtfs:FareTransferRule ;
+            rdfs:range gtfs:FareTransferType .
+
+gtfs:FareTransferType a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Fare Transfer Type"@en ;
+            rdfs:comment "Instances of this class can be used by gtfs:fareTransferType."@en ;
+            gtfs:comment "Corresponds to the values of fare_transfer_type"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#fare_transfer_rulestxt> .
+
+gtfs:FirstLegPlusTransfer a gtfs:FareTransferType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "First leg plus transfer"@en ;
+            rdfs:comment "The cost is the fare product of the first leg, plus the fare product of the transfer."@en ;
+            gtfs:comment "Corresponds to fare_transfer_type being 0"@en .
+
+gtfs:BothLegsPlusTransfer a gtfs:FareTransferType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Both legs plus transfer"@en ;
+            rdfs:comment "The cost is the fare product of the first leg, plus the fare product of the transfer, plus the fare product of the second leg."@en ;
+            gtfs:comment "Corresponds to fare_transfer_type being 1"@en .
+
+gtfs:TransferOnly a gtfs:FareTransferType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Transfer only"@en ;
+            rdfs:comment "The cost is only the fare product of the transfer."@en ;
+            gtfs:comment "Corresponds to fare_transfer_type being 2"@en .
+
+# On-demand transport
+
+gtfs:LocationGroup a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Location Group"@en ;
+            rdfs:comment "A group of stops where a rider may request pickup or drop off. Each of its stops is linked with gtfs:stop."@en ;
+            gtfs:comment "Corresponds to a row in location_groups.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#location_groupstxt> , <https://gtfs.org/documentation/schedule/reference/#location_group_stopstxt> .
+
+gtfs:locationGroup a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Location Group"@en ;
+            rdfs:comment "The location group that is serviced at this stop time."@en ;
+            gtfs:comment "This is the location_group_id field in stop_times.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
+            rdfs:domain gtfs:StopTime ;
+            rdfs:range gtfs:LocationGroup .
+
+gtfs:OnDemandZone a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "On-demand Zone"@en ;
+            rdfs:comment "A zone where riders can request pickup or drop off by on-demand services. This is not a fare zone, for which gtfs:Zone is used."@en ;
+            gtfs:comment "Corresponds to a Feature in locations.geojson"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#locationsgeojson> .
+
+gtfs:onDemandZone a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "On-demand Zone"@en ;
+            rdfs:comment "The zone that is serviced at this stop time."@en ;
+            gtfs:comment "This is the location_id field in stop_times.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
+            rdfs:domain gtfs:StopTime ;
+            rdfs:range gtfs:OnDemandZone .
+
+gtfs:geometry a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Geometry"@en ;
+            rdfs:comment "The polygon or multipolygon of a zone, as a GeoJSON literal."@en ;
+            gtfs:comment "This is the geometry object in locations.geojson"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#locationsgeojson> ;
+            rdfs:domain gtfs:OnDemandZone ;
+            rdfs:range <http://www.opengis.net/ont/geosparql#geoJSONLiteral> .
+
+gtfs:startPickupDropOffWindow a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Start of Pickup and Drop Off Window"@en ;
+            rdfs:comment "The time that on-demand service becomes available in a stop, location group or on-demand zone. Like gtfs:arrivalTime, this is a duration since noon minus 12 hours."@en ;
+            gtfs:comment "This is the start_pickup_drop_off_window field in stop_times.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
+            rdfs:domain gtfs:StopTime ;
+            rdfs:range xsd:duration .
+
+gtfs:endPickupDropOffWindow a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "End of Pickup and Drop Off Window"@en ;
+            rdfs:comment "The time that on-demand service ends in a stop, location group or on-demand zone. Like gtfs:arrivalTime, this is a duration since noon minus 12 hours."@en ;
+            gtfs:comment "This is the end_pickup_drop_off_window field in stop_times.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
+            rdfs:domain gtfs:StopTime ;
+            rdfs:range xsd:duration .
+
+gtfs:BookingRule a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Booking Rule"@en ;
+            rdfs:comment "A booking rule for rider-requested services."@en ;
+            gtfs:comment "Corresponds to a row in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> .
+
+gtfs:pickupBookingRule a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Pickup Booking Rule"@en ;
+            rdfs:comment "The booking rule for boarding at this stop time. Recommended when the gtfs:pickupType is gtfs:MustPhone."@en ;
+            gtfs:comment "This is the pickup_booking_rule_id field in stop_times.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
+            rdfs:domain gtfs:StopTime ;
+            rdfs:range gtfs:BookingRule .
+
+gtfs:dropOffBookingRule a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Drop Off Booking Rule"@en ;
+            rdfs:comment "The booking rule for alighting at this stop time. Recommended when the gtfs:dropOffType is gtfs:MustPhone."@en ;
+            gtfs:comment "This is the drop_off_booking_rule_id field in stop_times.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#stop_timestxt> ;
+            rdfs:domain gtfs:StopTime ;
+            rdfs:range gtfs:BookingRule .
+
+gtfs:bookingType a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Booking Type"@en ;
+            rdfs:comment "How far in advance booking can be made."@en ;
+            gtfs:comment "This is the booking_type field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range gtfs:BookingType .
+
+gtfs:BookingType a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Booking Type"@en ;
+            rdfs:comment "Instances of this class can be used by gtfs:bookingType."@en ;
+            gtfs:comment "Corresponds to the values of booking_type"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> .
+
+gtfs:RealTimeBooking a gtfs:BookingType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Real-time booking"@en ;
+            rdfs:comment "Booking is possible in real time."@en ;
+            gtfs:comment "Corresponds to booking_type being 0"@en .
+
+gtfs:SameDayBooking a gtfs:BookingType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Same-day booking"@en ;
+            rdfs:comment "Booking is possible up to the same day, with advance notice."@en ;
+            gtfs:comment "Corresponds to booking_type being 1"@en .
+
+gtfs:PriorDayBooking a gtfs:BookingType ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Prior day booking"@en ;
+            rdfs:comment "Booking is possible up to one or more days before."@en ;
+            gtfs:comment "Corresponds to booking_type being 2"@en .
+
+gtfs:priorNoticeDurationMin a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Minimum Prior Notice"@en ;
+            rdfs:comment "Minimum number of minutes before travel to make the booking request. Mandatory for gtfs:SameDayBooking."@en ;
+            gtfs:comment "This is the prior_notice_duration_min field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range xsd:integer .
+
+gtfs:priorNoticeDurationMax a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Maximum Prior Notice"@en ;
+            rdfs:comment "Maximum number of minutes before travel to make the booking request. Only for gtfs:SameDayBooking."@en ;
+            gtfs:comment "This is the prior_notice_duration_max field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range xsd:integer .
+
+gtfs:priorNoticeLastDay a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Prior Notice Last Day"@en ;
+            rdfs:comment "The last day to make the booking request, as a number of days before travel. Mandatory for gtfs:PriorDayBooking."@en ;
+            gtfs:comment "This is the prior_notice_last_day field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range xsd:integer .
+
+gtfs:priorNoticeLastTime a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Prior Notice Last Time"@en ;
+            rdfs:comment "The last time on the gtfs:priorNoticeLastDay to make the booking request. Like gtfs:arrivalTime, this is a duration since noon minus 12 hours."@en ;
+            gtfs:comment "This is the prior_notice_last_time field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range xsd:duration .
+
+gtfs:priorNoticeStartDay a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Prior Notice Start Day"@en ;
+            rdfs:comment "The earliest day to make the booking request, as a number of days before travel."@en ;
+            gtfs:comment "This is the prior_notice_start_day field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range xsd:integer .
+
+gtfs:priorNoticeStartTime a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Prior Notice Start Time"@en ;
+            rdfs:comment "The earliest time on the gtfs:priorNoticeStartDay to make the booking request. Like gtfs:arrivalTime, this is a duration since noon minus 12 hours."@en ;
+            gtfs:comment "This is the prior_notice_start_time field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range xsd:duration .
+
+gtfs:priorNoticeService a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Prior Notice Service"@en ;
+            rdfs:comment "The service days on which the gtfs:priorNoticeLastDay and gtfs:priorNoticeStartDay are counted, such as business days. When left out, calendar days are counted. Only for gtfs:PriorDayBooking."@en ;
+            gtfs:comment "This is the prior_notice_service_id field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule ;
+            rdfs:range gtfs:Service .
+
+gtfs:message a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Message"@en ;
+            rdfs:comment "Message to riders that book on-demand pickup and drop off, about the action they must take to use the service."@en ;
+            gtfs:comment "This is the message field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule .
+
+gtfs:pickupMessage a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Pickup Message"@en ;
+            rdfs:comment "Like gtfs:message, but for riders that have on-demand pickup only."@en ;
+            gtfs:comment "This is the pickup_message field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule .
+
+gtfs:dropOffMessage a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Drop Off Message"@en ;
+            rdfs:comment "Like gtfs:message, but for riders that have on-demand drop off only."@en ;
+            gtfs:comment "This is the drop_off_message field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule .
+
+gtfs:bookingUrl a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Booking URL"@en ;
+            rdfs:comment "The URL of an online interface or app where the booking request can be made."@en ;
+            gtfs:comment "This is the booking_url field in booking_rules.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#booking_rulestxt> ;
+            rdfs:domain gtfs:BookingRule .
+
+# Licenses
+
+gtfs:license a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "License"@en ;
+            rdfs:comment "The license that applies to a gtfs:Feed, or to the part of it that is described by a gtfs:LicenseRule. For a license in the SPDX License List, use its URL, such as https://spdx.org/licenses/CC-BY-4.0."@en ;
+            gtfs:comment "This is the license_spdx_id or the custom_license_url field in licenses.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#licensestxt> .
+
+gtfs:licenseRule a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "License Rule"@en ;
+            rdfs:comment "Links a feed to a license for a specific part of it. This takes precedence over the gtfs:license of the feed."@en ;
+            gtfs:comment "Links to a row in licenses.txt that has a licensed_table_name"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#licensestxt> ;
+            rdfs:domain gtfs:Feed ;
+            rdfs:range gtfs:LicenseRule .
+
+gtfs:LicenseRule a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "License Rule"@en ;
+            rdfs:comment "States which license applies to the data from a specific GTFS file."@en ;
+            gtfs:comment "Corresponds to a row in licenses.txt that has a licensed_table_name"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#licensestxt> .
+
+gtfs:licensedTable a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Licensed Table"@en ;
+            rdfs:comment "The name of the GTFS file the license applies to, without its extension."@en ;
+            gtfs:comment "This is the licensed_table_name field in licenses.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#licensestxt> ;
+            rdfs:domain gtfs:LicenseRule ;
+            rdfs:range xsd:string .
