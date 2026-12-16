@@ -19,7 +19,7 @@
 <http://vocab.gtfs.org/terms> a foaf:Document ;
                               foaf:primaryTopic <http://vocab.gtfs.org/terms#> ;
                               dct:issued "2014-10-23"^^xsd:date ;
-                              dct:modified "2026-12-16"^^xsd:date ;
+                              dct:modified "2026-12-17"^^xsd:date ;
                               dct:hasFormat <https://raw.githubusercontent.com/OpenTransport/linked-gtfs/master/gtfs.ttl> ;
                               cc:license <http://creativecommons.org/licenses/by/3.0/> ;
                               dct:rights "Copyright 2014 - Open Transport contributors" .
@@ -137,11 +137,10 @@ gtfs:wheelchairAccessible a rdf:Property ;
                           status:term_status "inestable"@es ;
                           rdfs:label "wheelchair boarding"@en ;
                           rdfs:label "accesible para silla de ruedas"@es ;
-                          rdfs:comment "Wheelchair boardings are possible from the specified stop or station. If this stop is part of a station, there is also a wheelchair accessible path from outside the station towards the stop."@en ;
+                          rdfs:comment "Wheelchair boardings are possible from the specified stop or station. If this stop is part of a station, there is also a wheelchair accessible path from outside the station towards the stop. Can be used for a gtfs:Stop, gtfs:Platform, gtfs:Station, gtfs:StationEntrance or gtfs:Trip."@en ;
                           rdfs:comment "La parada o estación específica es accesible para silla de ruedas. Si esta parada es parte de una estación, hay también una ruta accesible desde el exterior de la estación hasta la parada."@es ;
-                          gtfs:comment "When wheelchair_accessible is 0, map to gtfs:CheckParentStation; if 1 map to gtfs:WheelchairAccessible; if 2 map to gtfs:NotWheelchairAccessible."@en ;
+                          gtfs:comment "When wheelchair_boarding in stops.txt is 0, map to gtfs:CheckParentStation. When wheelchair_accessible in trips.txt is 0, leave this property out. For both, if 1 map to gtfs:WheelchairAccessible; if 2 map to gtfs:NotWheelchairAccessible."@en ;
                           gtfs:comment "Si wheelchair_accessible es 0, mapee a gtfs:CheckParentStation; si es 1, mapee a gtfs:WheelchairAccessible; si es 2, mapee a gtfs:NotWheelchairAccessible."@es ;
-                          rdfs:domain gtfs:Stop, gtfs:Station ;
                           rdfs:range gtfs:WheelchairBoardingStatus .
 
 gtfs:WheelchairBoardingStatus a rdfs:Class ;
@@ -227,8 +226,7 @@ gtfs:shortName a rdf:Property ;
                rdfs:comment "Short name given to a route or a trip"@en ;
                rdfs:comment "Nombre corto dado a una ruta o viaje"@es ;
                rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#routestxt> ;
-               rdfs:subPropertyOf gtfs:title ;
-               rdfs:domain gtfs:Trip, gtfs:Route .
+               rdfs:subPropertyOf gtfs:title .
 
 gtfs:longName a rdf:Property ;
               status:term_status "unstable"@en ;
@@ -397,8 +395,7 @@ gtfs:route a rdf:Property ;
            rdfs:label "ruta"@es ;
            rdfs:comment "This thing is applicable to this gtfs:Route"@en ;
            rdfs:comment "Este viaje forma parte de esta gtfs:Route"@es ;
-           rdfs:domain gtfs:Trip ;
-           rdfs:range gtfs:Route, gtfs:FareRule .
+           rdfs:range gtfs:Route .
 
 gtfs:bikesAllowed a rdf:Property ;
                   status:term_status "unstable"@en ;
@@ -482,9 +479,8 @@ gtfs:distanceTraveled a rdf:Property ;
                       status:term_status "inestable"@es ;
                       rdfs:label "Distance Traveled"@en ;
                       rdfs:label "distancia recorrida"@es ;
-                      rdfs:comment "Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route."@en ;
+                      rdfs:comment "Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route. Can be used for a gtfs:StopTime or a gtfs:ShapePoint."@en ;
                       rdfs:comment "Indica la distancia a una parada desde el primer punto del recorrido. Representa una distancia de viaje real durante la ruta en unidades expresadas como pies o kilómetros. Esta información permite que quien planifica el viaje determine la porción de la forma que se debe trazar al mostrar parte de un viaje en el mapa. Los valores utilizados para gtfs:distanceTraveled se deben incrementar junto con los de gtfs:stopSequence, es decir, no se pueden usar para mostrar el recorrido inverso a lo largo de una ruta."@es ;
-                      rdfs:domain gtfs:StopTime, gtfs:Shape ;
                       rdfs:range xsd:decimal .
 
 gtfs:pickupType a rdf:Property ;
@@ -789,8 +785,8 @@ gtfs:transfers a rdf:Property ;
                rdfs:label "transbordos"@es ;
                rdfs:comment "The validity of the ticket when transferring"@en ;
                rdfs:comment "Validez del ticket para transbordos"@es ;
-               gtfs:comment "Map to 0 to gtfs:NoTransfersAllowed, 1 to gtfs:OneTransferAllowed, 2 to gtfs:TwoTransfersAllowed and empty to gtfs:UnlimitedTransfersAllowed"@en ;
-               gtfs:comment "Valor 0 si no se permite ningún transbordo (gtfs:NoTransfersAllowed), 1 si se puede realizar un transbordo (gtfs:OneTransferAllowed), 2 si se pueden realizar dos transbordos (gtfs:TwoTransfersAllowed) y deje el campo vacío si se permite una cantidad ilimitada de transbordos (gtfs:UnlimitedTransfersAllowed)"@es ;
+               gtfs:comment "Map to 0 to gtfs:NoTransfersAllowed, 1 to gtfs:OneTransfersAllowed, 2 to gtfs:TwoTransfersAllowed and empty to gtfs:UnlimitedTransfersAllowed"@en ;
+               gtfs:comment "Valor 0 si no se permite ningún transbordo (gtfs:NoTransfersAllowed), 1 si se puede realizar un transbordo (gtfs:OneTransfersAllowed), 2 si se pueden realizar dos transbordos (gtfs:TwoTransfersAllowed) y deje el campo vacío si se permite una cantidad ilimitada de transbordos (gtfs:UnlimitedTransfersAllowed)"@es ;
                rdfs:range gtfs:TransfersAllowedType .
 
 gtfs:TransfersAllowedType a rdfs:Class ;
@@ -1299,7 +1295,6 @@ gtfs:timepoint a rdf:Property ;
 gtfs:timezone a rdf:Property ;
                   rdfs:label "Timezone"@en ;
                   rdfs:comment "Timezone of the agency or the location."@en ;
-                  rdfs:domain gtfs:Agency, gtfs:Location ;
                   rdfs:range xsd:string ;
                   owl:deprecated true ;
                   dct:isReplacedBy gtfs:timeZone ;
