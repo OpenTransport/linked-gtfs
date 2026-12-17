@@ -151,7 +151,7 @@ calendar.txt,sunday,,Enum,Required,,gtfs:sunday,
 calendar.txt,start_date,,Date,Required,,gtfs:startDate,
 calendar.txt,end_date,,Date,Required,,gtfs:endDate,
 calendar_dates.txt,,,,,,gtfs:CalendarDateRule,
-calendar_dates.txt,service_id,,Foreign ID referencing calendar.service_id or ID,Required,,gtfs:serviceRule,From the gtfs:Service to the gtfs:CalendarDateRule
+calendar_dates.txt,service_id,,Foreign ID referencing calendar.service_id or ID,Required,,gtfs:Service gtfs:serviceRule,From the gtfs:Service to the gtfs:CalendarDateRule
 calendar_dates.txt,date,,Date,Required,,gtfs:date,
 calendar_dates.txt,exception_type,,Enum,Required,,gtfs:dateAddition,
 calendar_dates.txt,exception_type,1,,,Service has been added for the specified date,"""true""",
@@ -198,7 +198,7 @@ fare_media.txt,fare_media_type,3,,,"cEMV (contactless Europay, Mastercard and Vi
 fare_media.txt,fare_media_type,4,,,"Mobile app that have stored virtual transit cards, tickets, passes, or monetary value",gtfs:MobileApp,
 fare_products.txt,,,,,,gtfs:FareProductOption,
 fare_products.txt,fare_product_id,,ID,Required,,gtfs:FareProduct gtfs:fareProductOption,"The URI of the product, which links to each option"
-fare_products.txt,fare_product_name,,Text,Optional,,gtfs:name,On the gtfs:FareProduct
+fare_products.txt,fare_product_name,,Text,Optional,,gtfs:FareProduct gtfs:name,On the gtfs:FareProduct
 fare_products.txt,rider_category_id,,Foreign ID referencing rider_categories.rider_category_id,Optional,,gtfs:riderCategory,
 fare_products.txt,fare_media_id,,Foreign ID referencing fare_media.fare_media_id,Optional,,gtfs:fareMedia,
 fare_products.txt,amount,,Currency amount,Required,,gtfs:price,

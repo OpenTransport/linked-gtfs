@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Check that the vocabulary, the spec, the alignments and mapping.csv are consistent. Needs rdflib."""
+"""Check that the vocabulary, the spec, the alignments and mapping.csv are consistent, and test the SHACL shapes.
+
+Needs rdflib and pyshacl.
+"""
 import csv
 import re
 import sys
 from pathlib import Path
 
-from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
+from pyshacl import validate
+from rdflib import OWL, RDF, RDFS, SH, Graph, Literal, URIRef
+
+from build_shacl import SHAPES, generate
 
 ROOT = Path(__file__).resolve().parent.parent
 NS = 'http://vocab.gtfs.org/terms#'
@@ -72,6 +78,30 @@ with (ROOT / 'mapping.csv').open(newline='', encoding='utf-8') as f:
                 elif t[5:] in deprecated:
                     errors.append(f'mapping.csv: {where} uses {t}, which is deprecated')
 
+if not errors:  # the shapes are generated from the files above
+    shapes = generate()
+    tests = {name: Graph().parse(ROOT / 'tests' / f'shacl-{name}.ttl', format='turtle') for name in ('valid', 'invalid')}
+
+    def results(name, **options):
+        """Return pairs of a resource and the shape that it violates."""
+        report = validate(tests[name], shacl_graph=shapes, **options)[1]
+        if not isinstance(report, Graph):
+            sys.exit(f'The SHACL shapes cannot be used: {report}')
+        for result in report.subjects(RDF.type, SH.ValidationResult):
+            shape = report.value(result, SH.sourceShape)
+            if not isinstance(shape, URIRef):  # a property shape without a name
+                shape = shapes.value(None, SH.property, shape)
+            yield report.value(result, SH.focusNode), shape
+
+    for node, shape in results('valid', meta_shacl=True):
+        errors.append(f'tests/shacl-valid.ttl: {node} violates {shape}, but it should be valid')
+    expected = set(tests['invalid'].subject_objects(SHAPES.violates))
+    for node, shape in sorted(expected - set(results('invalid'))):
+        errors.append(f'tests/shacl-invalid.ttl: {node} should violate {shape}')
+    rules = {s for s in Graph().parse(ROOT / 'shacl-conditions.ttl').subjects(SH.targetClass)}
+    for rule in sorted(rules - {shape for _, shape in expected}):
+        errors.append(f'tests/shacl-invalid.ttl has no test for {rule}')
+
 if errors:
     sys.exit('\n'.join(errors) + f'\n\n{len(errors)} problem(s) found')
-print(f'OK: {len(terms)} terms')
+print(f'OK: {len(terms)} terms, {len(set(shapes.subjects(RDF.type, SH.PropertyShape)))} property shapes')

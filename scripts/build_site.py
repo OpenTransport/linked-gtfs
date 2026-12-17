@@ -12,6 +12,8 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 from rdflib import DCTERMS, FOAF, OWL, RDF, RDFS, XSD, Graph, Namespace, URIRef
 
+from build_shacl import generate
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / '_site'
 NS = 'http://vocab.gtfs.org/terms#'
@@ -22,6 +24,7 @@ DESCRIPTION = ('Linked GTFS is a mapping of the General Transit Feed Specificati
                'It describes public transport timetables as Linked Data.')
 DOWNLOADS = [('gtfs.ttl', 'Download the vocabulary (Turtle)'),
              ('alignments-backwards-compatible.ttl', 'Download the alignments (Turtle)'),
+             ('shacl.ttl', 'Download the SHACL shapes (Turtle)'),
              ('mapping.csv', 'Download the GTFS mapping (CSV)')]
 
 PAGE = '''<!DOCTYPE html>
@@ -235,8 +238,10 @@ def check_links():
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir()
 shutil.copy(ROOT / 'site' / 'style.css', OUT)
+generate().serialize(OUT / 'shacl.ttl', format='turtle')
 for filename, _ in DOWNLOADS:
-    shutil.copy(ROOT / filename, OUT)
+    if filename != 'shacl.ttl':
+        shutil.copy(ROOT / filename, OUT)
 build_spec()
 build_terms()
 problems = check_links()

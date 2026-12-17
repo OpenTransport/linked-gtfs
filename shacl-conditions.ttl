@@ -1,0 +1,301 @@
+# Rules that depend on several properties. scripts/build_shacl.py adds these to the generated SHACL shapes.
+# GTFS only describes them in prose, so they are written by hand: update them when a field that is
+# "Conditionally Required" or "Conditionally Forbidden" changes.
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix shapes: <http://vocab.gtfs.org/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# --- Locations
+
+shapes:Platform-StationEntrance-name a sh:NodeShape ;
+    sh:targetClass gtfs:Platform , gtfs:StationEntrance ;
+    sh:property [
+        sh:path gtfs:name ; sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "GTFS requires gtfs:name for platforms and entrances"@en
+    ] .
+
+shapes:Platform-StationEntrance-latitude a sh:NodeShape ;
+    sh:targetClass gtfs:Platform , gtfs:StationEntrance ;
+    sh:property [
+        sh:path gtfs:latitude ; sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "GTFS requires gtfs:latitude for platforms and entrances"@en
+    ] .
+
+shapes:Platform-StationEntrance-longitude a sh:NodeShape ;
+    sh:targetClass gtfs:Platform , gtfs:StationEntrance ;
+    sh:property [
+        sh:path gtfs:longitude ; sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "GTFS requires gtfs:longitude for platforms and entrances"@en
+    ] .
+
+shapes:parentStation-Station a sh:NodeShape ;
+    sh:targetClass gtfs:Stop , gtfs:Platform , gtfs:StationEntrance , gtfs:GenericNode ;
+    sh:property [
+        sh:path gtfs:parentStation ; sh:node shapes:StationReference ;
+        sh:message "The gtfs:parentStation must be a gtfs:Station"@en
+    ] .
+
+shapes:parentStation-Platform a sh:NodeShape ;
+    sh:targetClass gtfs:BoardingArea ;
+    sh:property [
+        sh:path gtfs:parentStation ; sh:node shapes:PlatformReference ;
+        sh:message "The gtfs:parentStation of a gtfs:BoardingArea must be a gtfs:Platform"@en
+    ] .
+
+shapes:Station-no-parentStation a sh:NodeShape ;
+    sh:targetClass gtfs:Station ;
+    sh:property [
+        sh:path gtfs:parentStation ; sh:maxCount 0 ;
+        sh:message "A gtfs:Station cannot have a gtfs:parentStation"@en
+    ] .
+
+shapes:directStreetAccess-class a sh:NodeShape ;
+    sh:targetClass gtfs:Station , gtfs:StationEntrance , gtfs:GenericNode , gtfs:BoardingArea ;
+    sh:property [
+        sh:path gtfs:directStreetAccess ; sh:maxCount 0 ;
+        sh:message "gtfs:directStreetAccess is only for stops and platforms"@en
+    ] .
+
+shapes:directStreetAccess-parentStation a sh:NodeShape ;
+    sh:targetClass gtfs:Stop , gtfs:Platform ;
+    sh:message "gtfs:directStreetAccess needs a gtfs:parentStation"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:directStreetAccess ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path gtfs:parentStation ; sh:minCount 1 ] ]
+    ) .
+
+shapes:StationReference a sh:NodeShape ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:or ( [ sh:class gtfs:Station ] [ sh:property [ sh:path <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ; sh:maxCount 0 ] ] ) .
+
+shapes:PlatformReference a sh:NodeShape ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:or ( [ sh:class gtfs:Platform ] [ sh:property [ sh:path <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ; sh:maxCount 0 ] ] ) .
+
+shapes:Pathway-ExitGate a sh:NodeShape ;
+    sh:targetClass gtfs:Pathway ;
+    sh:message "A gtfs:ExitGate cannot be bidirectional"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path gtfs:pathwayMode ; sh:minCount 1 ; sh:in ( gtfs:ExitGate ) ] ] ]
+        [ sh:property [ sh:path gtfs:bidirectional ; sh:in ( false ) ] ]
+    ) .
+
+# --- Routes and trips
+
+shapes:Route-names a sh:NodeShape ;
+    sh:targetClass gtfs:Route ;
+    sh:message "A gtfs:Route needs a gtfs:shortName or a gtfs:longName"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:shortName ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:longName ; sh:minCount 1 ] ]
+    ) .
+
+shapes:StopTime-location a sh:NodeShape ;
+    sh:targetClass gtfs:StopTime ;
+    sh:message "Use exactly one of gtfs:stop, gtfs:locationGroup and gtfs:onDemandZone"@en ;
+    sh:xone (
+        [ sh:property [ sh:path gtfs:stop ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:locationGroup ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:onDemandZone ; sh:minCount 1 ] ]
+    ) .
+
+shapes:StopTime-times a sh:NodeShape ;
+    sh:targetClass gtfs:StopTime ;
+    sh:message "Use gtfs:startPickupDropOffWindow and gtfs:endPickupDropOffWindow together, and not together with gtfs:arrivalTime or gtfs:departureTime"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:startPickupDropOffWindow ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:endPickupDropOffWindow ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path gtfs:startPickupDropOffWindow ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:endPickupDropOffWindow ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:arrivalTime ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:departureTime ; sh:maxCount 0 ] ]
+    ) .
+
+# The times are also mandatory for the first and the last stop of a trip, which cannot be checked here
+shapes:StopTime-exact-times a sh:NodeShape ;
+    sh:targetClass gtfs:StopTime ;
+    sh:message "gtfs:arrivalTime and gtfs:departureTime are mandatory when gtfs:timepoint is 1"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path gtfs:timepoint ; sh:minCount 1 ; sh:in ( 1 ) ] ] ]
+        [ sh:property [ sh:path gtfs:arrivalTime ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:departureTime ; sh:minCount 1 ] ]
+    ) .
+
+shapes:StopTime-on-demand a sh:NodeShape ;
+    sh:targetClass gtfs:StopTime ;
+    sh:message "A gtfs:locationGroup or gtfs:onDemandZone needs a gtfs:startPickupDropOffWindow and a gtfs:endPickupDropOffWindow"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:locationGroup ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:onDemandZone ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path gtfs:startPickupDropOffWindow ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:endPickupDropOffWindow ; sh:minCount 1 ] ]
+    ) .
+
+shapes:StopTime-window-pickup a sh:NodeShape ;
+    sh:targetClass gtfs:StopTime ;
+    sh:message "These pickup and drop off types cannot be used together with a pickup/drop off window"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:startPickupDropOffWindow ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:endPickupDropOffWindow ; sh:maxCount 0 ] ]
+        [ sh:property
+            [ sh:path gtfs:pickupType ; sh:in ( gtfs:NotAvailable gtfs:MustPhone ) ] ,
+            [ sh:path gtfs:dropOffType ; sh:in ( gtfs:NotAvailable gtfs:MustPhone gtfs:MustCoordinateWithDriver ) ] ,
+            [ sh:path gtfs:continuousPickupType ; sh:in ( gtfs:ContinuousNotAvailable ) ] ,
+            [ sh:path gtfs:continuousDropOffType ; sh:in ( gtfs:ContinuousNotAvailable ) ] ]
+    ) .
+
+shapes:Service-schedule a sh:NodeShape ;
+    sh:targetClass gtfs:Service ;
+    sh:message "Use all weekday properties with gtfs:startDate and gtfs:endDate, or none of them together with a gtfs:serviceRule"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:monday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:tuesday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:wednesday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:thursday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:friday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:saturday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:sunday ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:startDate ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:endDate ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:serviceRule ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:monday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:tuesday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:wednesday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:thursday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:friday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:saturday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:sunday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:startDate ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:endDate ; sh:maxCount 0 ] ]
+    ) .
+
+# --- Changed datatypes
+
+shapes:startTime-old-notation a sh:NodeShape ;
+    sh:targetClass gtfs:Frequency , gtfs:Timeframe ;
+    sh:property [
+        sh:path gtfs:startTime ; sh:node shapes:Duration ;
+        sh:severity sh:Warning ;
+        sh:message "Use an xsd:duration for gtfs:startTime, such as \"PT6H\" instead of \"06:00:00\""@en
+    ] .
+
+shapes:endTime-old-notation a sh:NodeShape ;
+    sh:targetClass gtfs:Frequency , gtfs:Timeframe ;
+    sh:property [
+        sh:path gtfs:endTime ; sh:node shapes:Duration ;
+        sh:severity sh:Warning ;
+        sh:message "Use an xsd:duration for gtfs:endTime, such as \"PT6H\" instead of \"06:00:00\""@en
+    ] .
+
+# --- Fares
+
+shapes:FareRule-applies-to a sh:NodeShape ;
+    sh:targetClass gtfs:FareRule ;
+    sh:message "A gtfs:FareRule needs at least one route or zone"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:route ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:originZone ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:destinationZone ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:zone ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:containsZone ; sh:minCount 1 ] ]
+    ) .
+
+shapes:Timeframe-times a sh:NodeShape ;
+    sh:targetClass gtfs:Timeframe ;
+    sh:message "Use gtfs:startTime and gtfs:endTime together"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:startTime ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:endTime ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:startTime ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:endTime ; sh:maxCount 0 ] ]
+    ) .
+
+shapes:FareLegJoinRule-stops a sh:NodeShape ;
+    sh:targetClass gtfs:FareLegJoinRule ;
+    sh:message "Use gtfs:originStop and gtfs:destinationStop together"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:originStop ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:destinationStop ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:originStop ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:destinationStop ; sh:maxCount 0 ] ]
+    ) .
+
+shapes:FareTransferRule-transferCount-condition a sh:NodeShape ;
+    sh:targetClass gtfs:FareTransferRule ;
+    sh:message "gtfs:transferCount is mandatory when both leg groups are the same, and not allowed otherwise"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:originLegGroup ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:destinationLegGroup ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path gtfs:originLegGroup ; sh:equals gtfs:destinationLegGroup ] , [ sh:path gtfs:transferCount ; sh:minCount 1 ] ]
+        [ sh:not [ sh:property [ sh:path gtfs:originLegGroup ; sh:equals gtfs:destinationLegGroup ] ] ; sh:property [ sh:path gtfs:transferCount ; sh:maxCount 0 ] ]
+    ) .
+
+shapes:FareTransferRule-durationLimit-condition a sh:NodeShape ;
+    sh:targetClass gtfs:FareTransferRule ;
+    sh:message "Use gtfs:durationLimit and gtfs:durationLimitType together"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:durationLimit ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:durationLimitType ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path gtfs:durationLimit ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:durationLimitType ; sh:maxCount 0 ] ]
+    ) .
+
+# --- Transfers
+
+shapes:TransferRule-stops a sh:NodeShape ;
+    sh:targetClass gtfs:TransferRule ;
+    sh:message "gtfs:originStop and gtfs:destinationStop are mandatory for this gtfs:transferType"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:transferType ; sh:minCount 1 ; sh:in ( gtfs:InSeatTransfer gtfs:NoInSeatTransfer ) ] ]
+        [ sh:property [ sh:path gtfs:originStop ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:destinationStop ; sh:minCount 1 ] ]
+    ) .
+
+shapes:TransferRule-trips a sh:NodeShape ;
+    sh:targetClass gtfs:TransferRule ;
+    sh:message "gtfs:originTrip and gtfs:destinationTrip are mandatory for this gtfs:transferType"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path gtfs:transferType ; sh:minCount 1 ; sh:in ( gtfs:InSeatTransfer gtfs:NoInSeatTransfer ) ] ] ]
+        [ sh:property [ sh:path gtfs:originTrip ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:destinationTrip ; sh:minCount 1 ] ]
+    ) .
+
+shapes:TransferRule-time a sh:NodeShape ;
+    sh:targetClass gtfs:TransferRule ;
+    sh:message "A gtfs:MinimumTimeTransfer needs a gtfs:minimumTransferTime"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path gtfs:transferType ; sh:minCount 1 ; sh:in ( gtfs:MinimumTimeTransfer ) ] ] ]
+        [ sh:property [ sh:path gtfs:minimumTransferTime ; sh:minCount 1 ] ]
+    ) .
+
+# --- Booking rules
+
+shapes:BookingRule-SameDayBooking a sh:NodeShape ;
+    sh:targetClass gtfs:BookingRule ;
+    sh:message "gtfs:priorNoticeDurationMin is mandatory for a gtfs:SameDayBooking"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path gtfs:bookingType ; sh:minCount 1 ; sh:in ( gtfs:SameDayBooking ) ] ] ]
+        [ sh:property [ sh:path gtfs:priorNoticeDurationMin ; sh:minCount 1 ] ]
+    ) .
+
+shapes:BookingRule-duration a sh:NodeShape ;
+    sh:targetClass gtfs:BookingRule ;
+    sh:message "The prior notice duration is only for a gtfs:SameDayBooking"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:bookingType ; sh:minCount 1 ; sh:in ( gtfs:SameDayBooking ) ] ]
+        [ sh:property [ sh:path gtfs:priorNoticeDurationMin ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:priorNoticeDurationMax ; sh:maxCount 0 ] ]
+    ) .
+
+shapes:BookingRule-PriorDayBooking a sh:NodeShape ;
+    sh:targetClass gtfs:BookingRule ;
+    sh:message "gtfs:priorNoticeLastDay and gtfs:priorNoticeLastTime are mandatory for a gtfs:PriorDayBooking"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path gtfs:bookingType ; sh:minCount 1 ; sh:in ( gtfs:PriorDayBooking ) ] ] ]
+        [ sh:property [ sh:path gtfs:priorNoticeLastDay ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:priorNoticeLastTime ; sh:minCount 1 ] ]
+    ) .
+
+shapes:BookingRule-lastDay a sh:NodeShape ;
+    sh:targetClass gtfs:BookingRule ;
+    sh:message "gtfs:priorNoticeLastDay, gtfs:priorNoticeLastTime and gtfs:priorNoticeService are only for a gtfs:PriorDayBooking"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:bookingType ; sh:minCount 1 ; sh:in ( gtfs:PriorDayBooking ) ] ]
+        [ sh:property [ sh:path gtfs:priorNoticeLastDay ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:priorNoticeLastTime ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:priorNoticeService ; sh:maxCount 0 ] ]
+    ) .
+
+shapes:BookingRule-start a sh:NodeShape ;
+    sh:targetClass gtfs:BookingRule ;
+    sh:message "Use gtfs:priorNoticeStartDay and gtfs:priorNoticeStartTime together, and not together with gtfs:priorNoticeDurationMax or for a gtfs:RealTimeBooking"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:priorNoticeStartDay ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:priorNoticeStartTime ; sh:maxCount 0 ] ]
+        [ sh:not [ sh:property [ sh:path gtfs:bookingType ; sh:minCount 1 ; sh:in ( gtfs:RealTimeBooking ) ] ] ; sh:property [ sh:path gtfs:priorNoticeStartDay ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:priorNoticeStartTime ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:priorNoticeDurationMax ; sh:maxCount 0 ] ]
+    ) .
+
+# --- Attributions
+
+shapes:Attribution-applies-to a sh:NodeShape ;
+    sh:targetClass gtfs:Attribution ;
+    sh:message "Use at most one of gtfs:agency, gtfs:route and gtfs:trip"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:agency ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:route ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path gtfs:agency ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:trip ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path gtfs:route ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:trip ; sh:maxCount 0 ] ]
+    ) .
+
+shapes:Attribution-role a sh:NodeShape ;
+    sh:targetClass gtfs:Attribution ;
+    sh:severity sh:Warning ;
+    sh:message "At least one of gtfs:isProducer, gtfs:isOperator and gtfs:isAuthority should be true"@en ;
+    sh:or (
+        [ sh:property [ sh:path gtfs:isProducer ; sh:hasValue true ] ]
+        [ sh:property [ sh:path gtfs:isOperator ; sh:hasValue true ] ]
+        [ sh:property [ sh:path gtfs:isAuthority ; sh:hasValue true ] ]
+    ) .

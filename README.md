@@ -9,10 +9,21 @@ See also:
  * The [spec](spec.md)
  * The [backwards compatible alignments](alignments-backwards-compatible.ttl), which let an OWL 2 RL reasoner derive current terms from older data, and link to vocabularies such as DCAT, DCTERMS and FOAF
 
+### Validating data
+
+[SHACL shapes](https://opentransport.github.io/linked-gtfs/shacl.ttl) are published on the website. To validate a file, use for example [pySHACL](https://github.com/RDFLib/pySHACL):
+
+```
+pip install pyshacl
+pyshacl --allow-warnings -s shacl.ttl data.ttl
+```
+
+[scripts/build_shacl.py](scripts/build_shacl.py) generates the shapes from `mapping.csv`, `gtfs.ttl` and the lists of properties in `spec.md`. Only the rules for properties that depend on each other are written by hand, in [shacl-conditions.ttl](shacl-conditions.ttl). Each of these rules has a test in [tests/shacl-invalid.ttl](tests/shacl-invalid.ttl).
+
 ### Keeping up with GTFS
 
 [mapping.csv](mapping.csv) maps each file, field and enum value of the CSV specification to a term of this vocabulary. The `term` column contains one of these:
- * one or more `gtfs:` terms
+ * one or more `gtfs:` terms. When a class comes before a property, the property is used on that class instead of on the class of the file.
  * a literal, such as `"true"`
  * `uri`, when an identifier is used for the URI of the resource
  * `none`, when there is no term for it. The note explains why.
@@ -20,7 +31,8 @@ See also:
 Every week, a GitHub Action compares the mapping with the [latest CSV specification](https://github.com/MobilityData/gtfs/blob/master/gtfs/spec/en/reference.md), and opens an issue when something changed. To process such a change:
  1. Run `python3 scripts/gtfs_sync.py update`. This adds the new fields to `mapping.csv` with an empty term.
  2. Add the terms to [gtfs.ttl](gtfs.ttl) and [spec.md](spec.md), and fill them in in `mapping.csv`.
- 3. Run `pip install -r requirements.txt` and `python3 scripts/check.py`. This verifies that all files are consistent, and also runs on each pull request.
+ 3. When a field is conditionally required or forbidden, add the rule to `shacl-conditions.ttl`, with a test. The comparison does not detect when only the text of a condition changes.
+ 4. Run `pip install -r requirements.txt` and `python3 scripts/check.py`. This verifies that all files are consistent, and also runs on each pull request.
 
 ### Website
 
