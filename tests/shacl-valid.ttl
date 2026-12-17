@@ -1,0 +1,83 @@
+# Valid data: none of this may give a violation or a warning
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@base <http://example.org/valid> .
+
+<#feed> a gtfs:Feed ; gtfs:publisher [ gtfs:name "Example" ; gtfs:url <https://example.org/> ] ; gtfs:language "en" ;
+    gtfs:startDate "2026-01-01"^^xsd:date ; gtfs:endDate "2026-12-31"^^xsd:date ; gtfs:version "1" ;
+    gtfs:attribution <#attribution> ; gtfs:licenseRule <#license> ; gtfs:license <https://spdx.org/licenses/CC-BY-4.0> .
+<#license> a gtfs:LicenseRule ; gtfs:licensedTable "shapes" ; gtfs:license <https://spdx.org/licenses/CC0-1.0> .
+<#attribution> a gtfs:Attribution ; gtfs:name "Example" ; gtfs:isOperator true ; gtfs:route <#route> .
+<#agency> a gtfs:Agency ; gtfs:name "Example" , "Voorbeeld"@nl , "Exemple"@fr ; gtfs:url <https://example.org/> ; gtfs:timeZone "Europe/Brussels" ;
+    gtfs:translation [ a gtfs:Translation ; gtfs:language "fr" ; gtfs:url <https://example.org/fr> ] .
+
+# Locations
+<#stop> a gtfs:Stop ; gtfs:name "Stop" ; gtfs:latitude 51.05 ; gtfs:longitude 3 ; gtfs:zone <#zone> ; gtfs:area <#area> , <#area2> .
+<#station> a gtfs:Station ; gtfs:name "Station" ; gtfs:latitude "51.05"^^xsd:float ; gtfs:longitude "3.7"^^xsd:double .
+<#platform> a gtfs:Platform ; gtfs:name "Platform 1" ; gtfs:latitude 51.05 ; gtfs:longitude 3.7 ; gtfs:parentStation <#station> ;
+    gtfs:directStreetAccess false ; gtfs:wheelchairAccessible gtfs:CheckParentStation ; gtfs:level <#level> .
+<#entrance> a gtfs:StationEntrance ; gtfs:name "Entrance" ; gtfs:latitude 51.05 ; gtfs:longitude 3.7 ; gtfs:parentStation <#station> .
+<#node> a gtfs:GenericNode ; gtfs:parentStation <#station> .
+<#boarding> a gtfs:BoardingArea ; gtfs:parentStation <#platform> .
+<#zone> a gtfs:Zone . <#area> a gtfs:Area . <#area2> a gtfs:Area ; gtfs:name "Area" .
+<#level> a gtfs:Level ; gtfs:index -1 .
+<#pathway> a gtfs:Pathway ; gtfs:originStop <#entrance> ; gtfs:destinationStop <#platform> ; gtfs:pathwayMode gtfs:Stairs ;
+    gtfs:bidirectional true ; gtfs:stairCount -15 ; gtfs:length 10.5 ; gtfs:minWidth 2 .
+<#exit> a gtfs:Pathway ; gtfs:originStop <#platform> ; gtfs:destinationStop <#entrance> ; gtfs:pathwayMode gtfs:ExitGate ; gtfs:bidirectional false .
+
+# Routes and trips
+<#route> a gtfs:Route ; gtfs:longName "Long" ; gtfs:routeType gtfs:Bus ; gtfs:agency <#agency> ; gtfs:color "00FFff" ; gtfs:network <#network> .
+<#trip> a gtfs:Trip ; gtfs:route <#route> ; gtfs:service <#weekly> ; gtfs:shape <#shape> ; gtfs:headsign "Bern"@de , "Berne"@fr .
+<#st1> a gtfs:StopTime ; gtfs:trip <#trip> ; gtfs:stop <#stop> ; gtfs:stopSequence 0 ; gtfs:pickupType gtfs:Regular ; gtfs:timepoint 1 ;
+    gtfs:arrivalTime "PT25H"^^xsd:duration ; gtfs:departureTime "PT25H1M"^^xsd:dayTimeDuration ; gtfs:distanceTraveled 0 .
+# Described elsewhere, so the type of the stop is unknown
+<#st2> a gtfs:StopTime ; gtfs:trip <#trip> ; gtfs:stop <http://example.com/stop> ; gtfs:stopSequence "5"^^xsd:nonNegativeInteger ;
+    gtfs:arrivalTime "PT26H"^^xsd:duration ; gtfs:departureTime "PT26H"^^xsd:duration .
+<#st3> a gtfs:StopTime ; gtfs:trip <#trip> ; gtfs:stop <#platform> ; gtfs:stopSequence 6 ;
+    gtfs:arrivalTime "PT26H"^^xsd:duration ; gtfs:departureTime "PT26H"^^xsd:duration .
+<#st4> a gtfs:StopTime ; gtfs:trip <#trip> ; gtfs:onDemandZone <#onDemand> ; gtfs:stopSequence 7 ; gtfs:pickupType gtfs:MustPhone ;
+    gtfs:dropOffType gtfs:MustCoordinateWithDriver ; gtfs:pickupBookingRule <#booking1> ;
+    gtfs:startPickupDropOffWindow "PT8H"^^xsd:duration ; gtfs:endPickupDropOffWindow "PT18H"^^xsd:duration .
+# An intermediate stop without times
+<#st5> a gtfs:StopTime ; gtfs:trip <#trip> ; gtfs:stop <#stop> ; gtfs:stopSequence 8 ; gtfs:timepoint 0 .
+<#weekly> a gtfs:Service ; gtfs:monday true ; gtfs:tuesday true ; gtfs:wednesday true ; gtfs:thursday true ; gtfs:friday true ;
+    gtfs:saturday false ; gtfs:sunday false ; gtfs:startDate "2026-01-01"^^xsd:date ; gtfs:endDate "2026-12-31"^^xsd:date ; gtfs:serviceRule <#date1> , <#date2> .
+<#dates> a gtfs:Service ; gtfs:serviceRule <#date1> .
+<#date1> a gtfs:CalendarDateRule ; gtfs:date "2026-07-21"^^xsd:date ; gtfs:dateAddition false .
+<#date2> a gtfs:CalendarDateRule ; gtfs:date "2026-07-25"^^xsd:date ; gtfs:dateAddition true .
+<#shape> a gtfs:Shape ; gtfs:shapePoint <#p1> , <#p2> .
+<#p1> a gtfs:ShapePoint ; gtfs:latitude 51 ; gtfs:longitude 3.7 ; gtfs:pointSequence 1 .
+<#p2> a gtfs:ShapePoint ; gtfs:latitude 52 ; gtfs:longitude 3.7 ; gtfs:pointSequence 2 ; gtfs:distanceTraveled 1.5 .
+<#frequency> a gtfs:Frequency ; gtfs:trip <#trip> ; gtfs:startTime "6:00:00" ; gtfs:endTime "25:00:00" ; gtfs:headwaySeconds 600 ; gtfs:usesExactTimes false .
+<#frequency2> a gtfs:Frequency ; gtfs:trip <#trip> ; gtfs:startTime "06:00:00" ; gtfs:endTime "07:00:00" ; gtfs:headwaySeconds 600 .
+<#transfer> a gtfs:TransferRule ; gtfs:transferType gtfs:MinimumTimeTransfer ; gtfs:originStop <#stop> ; gtfs:destinationStop <#station> ; gtfs:minimumTransferTime 0 .
+<#inSeat> a gtfs:TransferRule ; gtfs:transferType gtfs:InSeatTransfer ; gtfs:originTrip <#trip> ; gtfs:destinationTrip <#trip> .
+
+# Fares
+<#fare> a gtfs:FareClass ; gtfs:price 2.5 ; gtfs:currency "EUR" ; gtfs:paymentMethod gtfs:OnBoard ; gtfs:transfers gtfs:UnlimitedTransfersAllowed .
+<#fareRule> a gtfs:FareRule ; gtfs:fare <#fare> ; gtfs:originZone <#zone> .
+<#network> a gtfs:Network .
+<#peak> a gtfs:TimeframeGroup ; gtfs:timeframe <#morning> , <#allDay> .
+<#morning> a gtfs:Timeframe ; gtfs:service <#weekly> ; gtfs:startTime "07:00:00" ; gtfs:endTime "09:00:00" .
+<#allDay> a gtfs:Timeframe ; gtfs:service <#dates> .
+<#rider> a gtfs:RiderCategory ; gtfs:name "Adult" ; gtfs:isDefaultFareCategory true .
+<#media> a gtfs:FareMedia ; gtfs:fareMediaType gtfs:MobileApp ; gtfs:name "App" .
+<#product> a gtfs:FareProduct ; gtfs:name "Single" ; gtfs:fareProductOption <#option1> , <#option2> .
+<#option1> a gtfs:FareProductOption ; gtfs:price 2 ; gtfs:currency "EUR" ; gtfs:riderCategory <#rider> ; gtfs:fareMedia <#media> .
+<#option2> a gtfs:FareProductOption ; gtfs:price -0.5 ; gtfs:currency "EUR" .
+<#leg> a gtfs:FareLegRule ; gtfs:fareProduct <#product> ; gtfs:fareLegGroup <#group> ; gtfs:originArea <#area> ; gtfs:originTimeframeGroup <#peak> ; gtfs:rulePriority 0 .
+<#group> a gtfs:FareLegGroup . <#group2> a gtfs:FareLegGroup .
+<#join> a gtfs:FareLegJoinRule ; gtfs:originNetwork <#network> ; gtfs:destinationNetwork <#network> .
+<#same> a gtfs:FareTransferRule ; gtfs:fareTransferType gtfs:TransferOnly ; gtfs:originLegGroup <#group> ; gtfs:destinationLegGroup <#group> ;
+    gtfs:transferCount -1 ; gtfs:durationLimit 3600 ; gtfs:durationLimitType gtfs:DepartureToArrival .
+<#different> a gtfs:FareTransferRule ; gtfs:fareTransferType gtfs:TransferOnly ; gtfs:originLegGroup <#group> ; gtfs:destinationLegGroup <#group2> .
+<#anyGroup> a gtfs:FareTransferRule ; gtfs:fareTransferType gtfs:TransferOnly .
+
+# On-demand transport
+<#locationGroup> a gtfs:LocationGroup ; gtfs:stop <#stop> , <#platform> .
+<#onDemand> a gtfs:OnDemandZone ; gtfs:geometry '{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]]]}'^^geosparql:geoJSONLiteral .
+<#booking0> a gtfs:BookingRule ; gtfs:bookingType gtfs:RealTimeBooking .
+<#booking1> a gtfs:BookingRule ; gtfs:bookingType gtfs:SameDayBooking ; gtfs:priorNoticeDurationMin 60 ; gtfs:priorNoticeDurationMax 600 .
+<#booking2> a gtfs:BookingRule ; gtfs:bookingType gtfs:PriorDayBooking ; gtfs:priorNoticeLastDay 1 ; gtfs:priorNoticeLastTime "PT17H"^^xsd:duration ;
+    gtfs:priorNoticeStartDay 7 ; gtfs:priorNoticeStartTime "PT8H"^^xsd:duration ; gtfs:priorNoticeService <#weekly> .

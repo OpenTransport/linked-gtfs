@@ -1,0 +1,55 @@
+# Each resource must violate the shape that shapes:violates gives. Other violations are ignored.
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix shapes: <http://vocab.gtfs.org/shapes#> .
+@base <http://example.org/invalid> .
+
+# Generated shapes: a mandatory property, types, values and cardinality
+<#g1> a gtfs:Agency ; shapes:violates shapes:Agency-name-mandatory .
+<#g2> a gtfs:Agency ; gtfs:name "One" , "Two" ; shapes:violates shapes:Agency-name .
+<#g3> a gtfs:Agency ; gtfs:name "Un"@fr , "Deux"@fr ; shapes:violates shapes:Agency-name .
+<#g4> a gtfs:Agency ; gtfs:url "example.org" ; shapes:violates shapes:Agency-url .
+<#g5> a gtfs:Route ; gtfs:routeType gtfs:Gondola ; shapes:violates shapes:Route-routeType .
+<#g6> a gtfs:Route ; gtfs:agency <#g5> ; shapes:violates shapes:Route-agency .
+<#g7> a gtfs:Route ; gtfs:agency "agency" ; shapes:violates shapes:Route-agency .
+<#g8> a gtfs:Route ; gtfs:color "#00FFFF" ; shapes:violates shapes:Route-color .
+<#g9> a gtfs:StopTime ; gtfs:stopSequence -1 ; shapes:violates shapes:StopTime-stopSequence .
+<#g10> a gtfs:StopTime ; gtfs:stopSequence 1 , 2 ; shapes:violates shapes:StopTime-stopSequence .
+<#g11> a gtfs:StopTime ; gtfs:arrivalTime "08:00:00" ; shapes:violates shapes:StopTime-arrivalTime .
+<#g12> a gtfs:Station ; gtfs:latitude 91 ; shapes:violates shapes:Location-latitude .
+<#g13> a gtfs:StopTime ; gtfs:stop <#g12> ; shapes:violates shapes:StopTime-stop .
+<#g14> a gtfs:Trip ; gtfs:bikesAllowed "yes" ; shapes:violates shapes:Trip-bikesAllowed .
+<#g15> a gtfs:Trip ; gtfs:wheelchairAccessible gtfs:CheckParentStation ; shapes:violates shapes:Trip-wheelchairAccessible .
+<#g16> a gtfs:FareTransferRule ; gtfs:transferCount 0 ; shapes:violates shapes:FareTransferRule-transferCount .
+<#g17> a gtfs:Feed ; shapes:violates shapes:Feed-publisher-name-recommended .
+<#g18> a gtfs:Pathway ; shapes:violates shapes:Pathway-pathwayMode-mandatory .
+<#g19> a gtfs:Frequency ; gtfs:startTime "6h" ; shapes:violates shapes:Frequency-startTime .
+
+# One resource for each rule in shacl-conditions.ttl
+<#l1> a gtfs:Platform ; shapes:violates shapes:Platform-StationEntrance-name , shapes:Platform-StationEntrance-latitude , shapes:Platform-StationEntrance-longitude .
+<#l2> a gtfs:GenericNode ; gtfs:parentStation <#l1> ; shapes:violates shapes:parentStation-Station .
+<#l3> a gtfs:BoardingArea ; gtfs:parentStation <#g12> ; shapes:violates shapes:parentStation-Platform .
+<#l4> a gtfs:Station ; gtfs:parentStation <#g12> ; gtfs:directStreetAccess true ; shapes:violates shapes:Station-no-parentStation , shapes:directStreetAccess-class .
+<#l5> a gtfs:Stop ; gtfs:directStreetAccess true ; shapes:violates shapes:directStreetAccess-parentStation .
+<#l6> a gtfs:Pathway ; gtfs:pathwayMode gtfs:ExitGate ; gtfs:bidirectional true ; shapes:violates shapes:Pathway-ExitGate .
+<#r1> a gtfs:Route ; shapes:violates shapes:Route-names .
+<#s1> a gtfs:StopTime ; gtfs:stop <#x> ; gtfs:locationGroup <#y> ; shapes:violates shapes:StopTime-location , shapes:StopTime-on-demand .
+<#s2> a gtfs:StopTime ; gtfs:arrivalTime "PT8H"^^xsd:duration ; gtfs:departureTime "PT8H"^^xsd:duration ;
+    gtfs:startPickupDropOffWindow "PT8H"^^xsd:duration ; shapes:violates shapes:StopTime-location , shapes:StopTime-times .
+<#s3> a gtfs:StopTime ; gtfs:startPickupDropOffWindow "PT8H"^^xsd:duration ; gtfs:pickupType gtfs:MustCoordinateWithDriver ; shapes:violates shapes:StopTime-window-pickup .
+<#s4> a gtfs:StopTime ; gtfs:stop <#x> ; gtfs:timepoint 1 ; gtfs:arrivalTime "PT8H"^^xsd:duration ; shapes:violates shapes:StopTime-exact-times .
+<#c1> a gtfs:Service ; shapes:violates shapes:Service-schedule .
+<#c2> a gtfs:Service ; gtfs:serviceRule <#x> ; gtfs:monday true ; shapes:violates shapes:Service-schedule .
+<#f1> a gtfs:FareRule ; shapes:violates shapes:FareRule-applies-to .
+<#f2> a gtfs:Timeframe ; gtfs:startTime "08:00:00" ; shapes:violates shapes:Timeframe-times .
+<#f3> a gtfs:FareLegJoinRule ; gtfs:originStop <#x> ; shapes:violates shapes:FareLegJoinRule-stops .
+<#f4> a gtfs:FareTransferRule ; gtfs:originLegGroup <#x> ; gtfs:destinationLegGroup <#x> ; gtfs:durationLimit 60 ;
+    shapes:violates shapes:FareTransferRule-transferCount-condition , shapes:FareTransferRule-durationLimit-condition .
+<#f5> a gtfs:FareTransferRule ; gtfs:originLegGroup <#x> ; gtfs:destinationLegGroup <#y> ; gtfs:transferCount 1 ; shapes:violates shapes:FareTransferRule-transferCount-condition .
+<#t1> a gtfs:TransferRule ; gtfs:transferType gtfs:MinimumTimeTransfer ; shapes:violates shapes:TransferRule-stops , shapes:TransferRule-time .
+<#t2> a gtfs:TransferRule ; gtfs:transferType gtfs:InSeatTransfer ; shapes:violates shapes:TransferRule-trips .
+<#b1> a gtfs:BookingRule ; gtfs:bookingType gtfs:SameDayBooking ; gtfs:priorNoticeLastDay 1 ; shapes:violates shapes:BookingRule-SameDayBooking , shapes:BookingRule-lastDay .
+<#b2> a gtfs:BookingRule ; gtfs:bookingType gtfs:PriorDayBooking ; gtfs:priorNoticeDurationMin 60 ; shapes:violates shapes:BookingRule-PriorDayBooking , shapes:BookingRule-duration .
+<#b3> a gtfs:BookingRule ; gtfs:bookingType gtfs:RealTimeBooking ; gtfs:priorNoticeStartDay 2 ; gtfs:priorNoticeStartTime "PT8H"^^xsd:duration ; shapes:violates shapes:BookingRule-start .
+<#a1> a gtfs:Attribution ; gtfs:route <#r1> ; gtfs:trip <#x> ; gtfs:isProducer false ; shapes:violates shapes:Attribution-applies-to , shapes:Attribution-role .

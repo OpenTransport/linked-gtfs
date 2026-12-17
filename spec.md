@@ -252,15 +252,15 @@ A block consists of a single trip or many sequential trips made using the same v
 
 ### [gtfs:StopTime](http://vocab.gtfs.org/terms#StopTime)
 
-_Mandatory properties_ (except for [on-demand transport](#on-demand-transport), where the times and the stop can be replaced):
+_Mandatory properties_ (except for [on-demand transport](#on-demand-transport), where the stop can be replaced):
 
  * [gtfs:trip](http://vocab.gtfs.org/terms#trip) - link to a trip it is part of
- * [gtfs:arrivalTime](http://vocab.gtfs.org/terms#arrivalTime) - arrival time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm"
- * [gtfs:departureTime](http://vocab.gtfs.org/terms#departureTime) - departure time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm"
  * [gtfs:stop](http://vocab.gtfs.org/terms#stop) - stop
  * [gtfs:stopSequence](http://vocab.gtfs.org/terms#stopSequence) - The [gtfs:stopSequence](http://vocab.gtfs.org/terms#stopSequence) property identifies the order of the stops for a particular trip. The values must increase along the [gtfs:Trip](http://vocab.gtfs.org/terms#Trip) referenced in the [gtfs:trip](http://vocab.gtfs.org/terms#trip) property.
 
 _Optional properties_:
+ * [gtfs:arrivalTime](http://vocab.gtfs.org/terms#arrivalTime) - arrival time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm". Mandatory for the first and the last stop of a trip, and when gtfs:timepoint is 1.
+ * [gtfs:departureTime](http://vocab.gtfs.org/terms#departureTime) - departure time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm". Mandatory in the same cases as gtfs:arrivalTime.
  * [gtfs:headsign](http://vocab.gtfs.org/terms#headsign) - override gtfs:trip's headsign
  * [gtfs:pickupType](http://vocab.gtfs.org/terms#pickupType) - how to get on a transit vehicle at a certain time & location. Links to a [gtfs:SinglePickup](http://vocab.gtfs.org/terms#SinglePickup).
  * [gtfs:dropOffType](http://vocab.gtfs.org/terms#dropOffType) - how to get off a transit vehicle at a certain time & location. Links to a [gtfs:SingleDropOff](http://vocab.gtfs.org/terms#SingleDropOff).
@@ -375,7 +375,9 @@ _Mandatory properties_
  * gtfs:startTime - specifies the time at which service begins with the specified frequency.
  * gtfs:endTime - indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip.
  * gtfs:headwaySeconds - indicates the time between departures from the same stop (headway) for this trip type, during the time interval specified by start_time and end_time.
- * [gtfs:usesExactTimes](http://vocab.gtfs.org/terms#usesExactTimes): false: Frequency-based trips are not exactly scheduled. true: Frequency-based trips are exactly scheduled.
+
+_Optional properties_
+ * [gtfs:usesExactTimes](http://vocab.gtfs.org/terms#usesExactTimes) - false: frequency-based trips are not exactly scheduled. true: frequency-based trips are exactly scheduled. Trips are not exactly scheduled when this property is missing. (xsd:boolean)
 
 ### gtfs:TransferRule
 
@@ -621,6 +623,12 @@ The translated values use the same properties as the original:
 <#agency> gtfs:url <https://example.org/> ;
           gtfs:translation [ a gtfs:Translation ; gtfs:language "fr" ; gtfs:url <https://example.org/fr> ] .
 ```
+
+### Validation
+
+[SHACL shapes](https://opentransport.github.io/linked-gtfs/shacl.ttl) are available to validate data. They check the mandatory properties, the type and format of the values, and the rules for properties that depend on each other. A property that GTFS requires, but that is not mandatory in this specification, gives a warning.
+
+The shapes only check the terms of this specification. Deprecated terms and terms from other vocabularies must be translated first, for example with [alignments-backwards-compatible.ttl](alignments-backwards-compatible.ttl). The type of a linked resource is only checked when the data contains it, so links to resources that are described elsewhere are valid. Rules that need an entire feed are not checked, such as the order of the stops in a trip.
 
 ### Deprecated classes
 
