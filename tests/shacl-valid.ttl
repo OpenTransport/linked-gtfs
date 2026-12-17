@@ -49,8 +49,8 @@
 <#shape> a gtfs:Shape ; gtfs:shapePoint <#p1> , <#p2> .
 <#p1> a gtfs:ShapePoint ; gtfs:latitude 51 ; gtfs:longitude 3.7 ; gtfs:pointSequence 1 .
 <#p2> a gtfs:ShapePoint ; gtfs:latitude 52 ; gtfs:longitude 3.7 ; gtfs:pointSequence 2 ; gtfs:distanceTraveled 1.5 .
-<#frequency> a gtfs:Frequency ; gtfs:trip <#trip> ; gtfs:startTime "6:00:00" ; gtfs:endTime "25:00:00" ; gtfs:headwaySeconds 600 ; gtfs:usesExactTimes false .
-<#frequency2> a gtfs:Frequency ; gtfs:trip <#trip> ; gtfs:startTime "06:00:00" ; gtfs:endTime "07:00:00" ; gtfs:headwaySeconds 600 .
+<#frequency> a gtfs:Frequency ; gtfs:trip <#trip> ; gtfs:startTime "PT6H"^^xsd:duration ; gtfs:endTime "PT25H"^^xsd:duration ; gtfs:headwaySeconds 600 ; gtfs:usesExactTimes false .
+<#frequency2> a gtfs:Frequency ; gtfs:trip <#trip> ; gtfs:startTime "PT6H"^^xsd:duration ; gtfs:endTime "PT7H"^^xsd:duration ; gtfs:headwaySeconds 600 .
 <#transfer> a gtfs:TransferRule ; gtfs:transferType gtfs:MinimumTimeTransfer ; gtfs:originStop <#stop> ; gtfs:destinationStop <#station> ; gtfs:minimumTransferTime 0 .
 <#inSeat> a gtfs:TransferRule ; gtfs:transferType gtfs:InSeatTransfer ; gtfs:originTrip <#trip> ; gtfs:destinationTrip <#trip> .
 
@@ -59,7 +59,7 @@
 <#fareRule> a gtfs:FareRule ; gtfs:fare <#fare> ; gtfs:originZone <#zone> .
 <#network> a gtfs:Network .
 <#peak> a gtfs:TimeframeGroup ; gtfs:timeframe <#morning> , <#allDay> .
-<#morning> a gtfs:Timeframe ; gtfs:service <#weekly> ; gtfs:startTime "07:00:00" ; gtfs:endTime "09:00:00" .
+<#morning> a gtfs:Timeframe ; gtfs:service <#weekly> ; gtfs:startTime "PT7H"^^xsd:duration ; gtfs:endTime "PT9H"^^xsd:duration .
 <#allDay> a gtfs:Timeframe ; gtfs:service <#dates> .
 <#rider> a gtfs:RiderCategory ; gtfs:name "Adult" ; gtfs:isDefaultFareCategory true .
 <#media> a gtfs:FareMedia ; gtfs:fareMediaType gtfs:MobileApp ; gtfs:name "App" .

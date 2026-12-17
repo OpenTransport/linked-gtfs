@@ -916,7 +916,8 @@ gtfs:startTime a rdf:Property ;
                rdfs:label "hora de inicio"@es ;
                rdfs:comment "Specifies the time at which service begins with the specified frequency. For a gtfs:Timeframe, this is the beginning of the timeframe in local time. The interval includes this time."@en ;
                rdfs:comment "Define la hora a la que empieza el servicio con la frecuencia especificada"@es ;
-               rdfs:range xsd:string .
+               adms:versionNotes "The range used to be xsd:string, with values such as \"06:00:00\". Use an xsd:duration instead, such as \"PT6H\"."@en ;
+               rdfs:range xsd:duration .
 
 gtfs:endTime a rdf:Property ;
              status:term_status "unstable"@en ;
@@ -925,7 +926,8 @@ gtfs:endTime a rdf:Property ;
              rdfs:label "hora final"@es ;
              rdfs:comment "Indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip. For a gtfs:Timeframe, this is the end of the timeframe in local time. The interval does not include this time."@en ;
 				 rdfs:comment "Define la hora a la que el servicio cambia de frecuencia (o bien finaliza) en la primera parada del viaje."@es ;
-             rdfs:range xsd:string .
+             adms:versionNotes "The range used to be xsd:string, with values such as \"06:00:00\". Use an xsd:duration instead, such as \"PT6H\"."@en ;
+             rdfs:range xsd:duration .
 
 gtfs:headwaySeconds a rdf:Property ;
                     status:term_status "unstable"@en ;

@@ -259,8 +259,8 @@ _Mandatory properties_ (except for [on-demand transport](#on-demand-transport), 
  * [gtfs:stopSequence](http://vocab.gtfs.org/terms#stopSequence) - The [gtfs:stopSequence](http://vocab.gtfs.org/terms#stopSequence) property identifies the order of the stops for a particular trip. The values must increase along the [gtfs:Trip](http://vocab.gtfs.org/terms#Trip) referenced in the [gtfs:trip](http://vocab.gtfs.org/terms#trip) property.
 
 _Optional properties_:
- * [gtfs:arrivalTime](http://vocab.gtfs.org/terms#arrivalTime) - arrival time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm". Mandatory for the first and the last stop of a trip, and when gtfs:timepoint is 1.
- * [gtfs:departureTime](http://vocab.gtfs.org/terms#departureTime) - departure time given as a __duration__ calculated starting at noon minus 12h in this format "hh:mm". Mandatory in the same cases as gtfs:arrivalTime.
+ * [gtfs:arrivalTime](http://vocab.gtfs.org/terms#arrivalTime) - arrival time given as a __duration__ calculated starting at noon minus 12h, such as `"PT8H30M"^^xsd:duration` for 8:30, or `"PT25H10M"^^xsd:duration` for 1:10 on the next day. Mandatory for the first and the last stop of a trip, and when gtfs:timepoint is 1.
+ * [gtfs:departureTime](http://vocab.gtfs.org/terms#departureTime) - departure time given as a __duration__ calculated starting at noon minus 12h, such as `"PT8H31M"^^xsd:duration`. Mandatory in the same cases as gtfs:arrivalTime.
  * [gtfs:headsign](http://vocab.gtfs.org/terms#headsign) - override gtfs:trip's headsign
  * [gtfs:pickupType](http://vocab.gtfs.org/terms#pickupType) - how to get on a transit vehicle at a certain time & location. Links to a [gtfs:SinglePickup](http://vocab.gtfs.org/terms#SinglePickup).
  * [gtfs:dropOffType](http://vocab.gtfs.org/terms#dropOffType) - how to get off a transit vehicle at a certain time & location. Links to a [gtfs:SingleDropOff](http://vocab.gtfs.org/terms#SingleDropOff).
@@ -372,8 +372,8 @@ Describes a frequency of a stop instead of absolute stop times. If a certain gtf
 
 _Mandatory properties_
  * gtfs:trip - links to the trip which it applies to
- * gtfs:startTime - specifies the time at which service begins with the specified frequency.
- * gtfs:endTime - indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip.
+ * gtfs:startTime - specifies the time at which service begins with the specified frequency, given as a __duration__ like gtfs:arrivalTime. (xsd:duration)
+ * gtfs:endTime - indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip, given in the same way. (xsd:duration)
  * gtfs:headwaySeconds - indicates the time between departures from the same stop (headway) for this trip type, during the time interval specified by start_time and end_time.
 
 _Optional properties_
@@ -435,7 +435,7 @@ _Mandatory properties_:
  * [gtfs:service](http://vocab.gtfs.org/terms#service) - the [gtfs:Service](http://vocab.gtfs.org/terms#Service) with the days on which this applies
 
 _Optional properties_:
- * [gtfs:startTime](http://vocab.gtfs.org/terms#startTime), [gtfs:endTime](http://vocab.gtfs.org/terms#endTime) - the interval, which includes the start time and excludes the end time. Use both together. When left out, the timeframe is the entire day.
+ * [gtfs:startTime](http://vocab.gtfs.org/terms#startTime), [gtfs:endTime](http://vocab.gtfs.org/terms#endTime) - the interval, which includes the start time and excludes the end time. Use both together. The local clock time is given as a duration since midnight, such as `"PT7H"` for 07:00 and `"PT24H"` for the end of the day. When left out, the timeframe is the entire day. (xsd:duration)
 
 #### [gtfs:RiderCategory](http://vocab.gtfs.org/terms#RiderCategory)
 
@@ -643,6 +643,10 @@ These properties duplicate an older property, which must be used instead:
  * [gtfs:origin](http://vocab.gtfs.org/terms#origin) - use [gtfs:originZone](http://vocab.gtfs.org/terms#originZone)
  * [gtfs:destination](http://vocab.gtfs.org/terms#destination) - use [gtfs:destinationZone](http://vocab.gtfs.org/terms#destinationZone)
  * [gtfs:transferDuration](http://vocab.gtfs.org/terms#transferDuration) - use [gtfs:transferExpiryTime](http://vocab.gtfs.org/terms#transferExpiryTime)
+
+### Changed datatypes
+
+The range of [gtfs:startTime](http://vocab.gtfs.org/terms#startTime) and [gtfs:endTime](http://vocab.gtfs.org/terms#endTime) used to be xsd:string, with values such as `"06:00:00"`. It is now xsd:duration, like all other times: `"PT6H"^^xsd:duration`. The SHACL shapes give a warning for the old notation.
 
 ### Alignments with other vocabularies
 

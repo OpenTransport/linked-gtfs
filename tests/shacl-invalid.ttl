@@ -41,6 +41,7 @@
 <#s4> a gtfs:StopTime ; gtfs:stop <#x> ; gtfs:timepoint 1 ; gtfs:arrivalTime "PT8H"^^xsd:duration ; shapes:violates shapes:StopTime-exact-times .
 <#c1> a gtfs:Service ; shapes:violates shapes:Service-schedule .
 <#c2> a gtfs:Service ; gtfs:serviceRule <#x> ; gtfs:monday true ; shapes:violates shapes:Service-schedule .
+<#o1> a gtfs:Frequency ; gtfs:startTime "06:00:00" ; gtfs:endTime "25:00:00" ; shapes:violates shapes:startTime-old-notation , shapes:endTime-old-notation .
 <#f1> a gtfs:FareRule ; shapes:violates shapes:FareRule-applies-to .
 <#f2> a gtfs:Timeframe ; gtfs:startTime "08:00:00" ; shapes:violates shapes:Timeframe-times .
 <#f3> a gtfs:FareLegJoinRule ; gtfs:originStop <#x> ; shapes:violates shapes:FareLegJoinRule-stops .

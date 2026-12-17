@@ -147,6 +147,24 @@ shapes:Service-schedule a sh:NodeShape ;
         [ sh:property [ sh:path gtfs:serviceRule ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:monday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:tuesday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:wednesday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:thursday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:friday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:saturday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:sunday ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:startDate ; sh:maxCount 0 ] ; sh:property [ sh:path gtfs:endDate ; sh:maxCount 0 ] ]
     ) .
 
+# --- Changed datatypes
+
+shapes:startTime-old-notation a sh:NodeShape ;
+    sh:targetClass gtfs:Frequency , gtfs:Timeframe ;
+    sh:property [
+        sh:path gtfs:startTime ; sh:node shapes:Duration ;
+        sh:severity sh:Warning ;
+        sh:message "Use an xsd:duration for gtfs:startTime, such as \"PT6H\" instead of \"06:00:00\""@en
+    ] .
+
+shapes:endTime-old-notation a sh:NodeShape ;
+    sh:targetClass gtfs:Frequency , gtfs:Timeframe ;
+    sh:property [
+        sh:path gtfs:endTime ; sh:node shapes:Duration ;
+        sh:severity sh:Warning ;
+        sh:message "Use an xsd:duration for gtfs:endTime, such as \"PT6H\" instead of \"06:00:00\""@en
+    ] .
+
 # --- Fares
 
 shapes:FareRule-applies-to a sh:NodeShape ;

@@ -22,6 +22,8 @@ GTFS = Namespace('http://vocab.gtfs.org/terms#')
 SHAPES = Namespace('http://vocab.gtfs.org/shapes#')
 # The gtfs:translation property links to a gtfs:Translation, it isn't used on one
 SKIP = {('translations.txt', 'translation')}
+# These used to be strings. shacl-conditions.ttl gives a warning for the old notation.
+FORMER_STRINGS = {'startTime', 'endTime'}
 # Neither the spec nor the vocabulary prescribes how to write these values
 FREE = {'Language code', 'Email', 'Phone number'}
 
@@ -150,9 +152,11 @@ class Generator:
         if kind == 'Date':
             return [(SH.datatype, XSD.date)]
         if kind in ('Time', 'Local time'):
-            if self.vocabulary.value(GTFS[name], RDFS.range) == XSD.duration:
-                return self.by_range(name)
-            return [(SH.pattern, Literal('^[0-9]{1,3}:[0-5][0-9]:[0-5][0-9]$'))]
+            duration = self.by_range(name)
+            if name not in FORMER_STRINGS:
+                return duration
+            old = self.add(BNode(), (SH.datatype, XSD.string), (SH.pattern, Literal('^[0-9]{1,3}:[0-5][0-9]:[0-5][0-9]$')))
+            return [(SH['or'], self.list([self.add(BNode(), *duration), old]))]
         if kind in ('Latitude', 'Longitude'):
             limit = 90 if kind == 'Latitude' else 180
             return self.number() + [(SH.minInclusive, Literal(-limit)), (SH.maxInclusive, Literal(limit))]
