@@ -2211,3 +2211,54 @@ gtfs:licensedTable a rdf:Property ;
             rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#licensestxt> ;
             rdfs:domain gtfs:LicenseRule ;
             rdfs:range xsd:string .
+
+# Notices and trip segments
+
+gtfs:Notice a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Notice"@en ;
+            rdfs:comment "A text to be displayed to riders of specific routes, trips or parts of trips. It is known when the schedule is planned, unlike a real-time service alert. It must not replace or duplicate information for which there is another term."@en ;
+            gtfs:comment "Corresponds to a row in notices.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#noticestxt> .
+
+gtfs:displayText a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Display Text"@en ;
+            rdfs:comment "The text of the notice to be displayed to riders. It should be shorter than 250 characters, and cannot contain formatting characters such as HTML entities."@en ;
+            gtfs:comment "This is the display_text field in notices.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#noticestxt> ;
+            rdfs:domain gtfs:Notice .
+
+#domain left open: a notice can apply to a gtfs:Route, a gtfs:Trip or a gtfs:TripSegment
+gtfs:notice a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Notice"@en ;
+            rdfs:comment "Links a gtfs:Route, gtfs:Trip or gtfs:TripSegment to a notice that applies to it. On a route, it applies to all trips of the route. On a trip, it applies to the entire trip."@en ;
+            gtfs:comment "Corresponds to a row in notice_assignments.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#notice_assignmentstxt> ;
+            rdfs:range gtfs:Notice .
+
+gtfs:TripSegment a rdfs:Class ;
+            status:term_status "unstable"@en ;
+            rdfs:label "Trip Segment"@en ;
+            rdfs:comment "A contiguous part of a gtfs:Trip, from one stop to another. When both stops are the same, it is only the time at that stop, from arrival to departure. Otherwise, it starts at the departure from the first stop, and ends at the arrival at the last stop."@en ;
+            gtfs:comment "Corresponds to a row in trip_segments.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#trip_segmentstxt> .
+
+gtfs:fromStopSequence a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "From Stop Sequence"@en ;
+            rdfs:comment "The gtfs:stopSequence of the first gtfs:StopTime of the segment. This must be a gtfs:StopTime of the same gtfs:Trip."@en ;
+            gtfs:comment "This is the from_stop_sequence field in trip_segments.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#trip_segmentstxt> ;
+            rdfs:domain gtfs:TripSegment ;
+            rdfs:range xsd:nonNegativeInteger .
+
+gtfs:toStopSequence a rdf:Property ;
+            status:term_status "unstable"@en ;
+            rdfs:label "To Stop Sequence"@en ;
+            rdfs:comment "The gtfs:stopSequence of the last gtfs:StopTime of the segment, which is included. This must be a gtfs:StopTime of the same gtfs:Trip. It cannot be lower than gtfs:fromStopSequence."@en ;
+            gtfs:comment "This is the to_stop_sequence field in trip_segments.txt"@en ;
+            rdfs:seeAlso <https://gtfs.org/documentation/schedule/reference/#trip_segmentstxt> ;
+            rdfs:domain gtfs:TripSegment ;
+            rdfs:range xsd:nonNegativeInteger .

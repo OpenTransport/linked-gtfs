@@ -205,6 +205,7 @@ _Optional properties_:
  * [gtfs:continuousDropOffType](http://vocab.gtfs.org/terms#continuousDropOffType) - whether a rider can alight from the vehicle at any point along its travel path. Links to a [gtfs:ContinuousDropOff](http://vocab.gtfs.org/terms#ContinuousDropOff).
  * [gtfs:network](http://vocab.gtfs.org/terms#network) - links to the [gtfs:Network](http://vocab.gtfs.org/terms#Network) the route belongs to
  * [gtfs:cemvSupport](http://vocab.gtfs.org/terms#cemvSupport) - whether riders can use a contactless EMV (Europay, Mastercard and Visa) card or mobile device as fare media on all services of this route. Leave this out when there is no information. This takes precedence over the value of the agency. (xsd:boolean)
+ * [gtfs:notice](http://vocab.gtfs.org/terms#notice) - links to a [gtfs:Notice](http://vocab.gtfs.org/terms#Notice) that applies to all trips of the route
 
 ### gtfs:RouteType
 
@@ -245,6 +246,7 @@ _Optional properties_:
  * [gtfs:carsAllowed](http://vocab.gtfs.org/terms#carsAllowed) - cars allowed or not. Leave this out when there is no information. (xsd:boolean)
  * [gtfs:safeDurationFactor](http://vocab.gtfs.org/terms#safeDurationFactor) - multiplier applied to travel time estimates calculated for on-demand trips (xsd:decimal)
  * [gtfs:safeDurationOffset](http://vocab.gtfs.org/terms#safeDurationOffset) - fixed offset in seconds applied to travel time estimates calculated for on-demand trips (xsd:decimal)
+ * [gtfs:notice](http://vocab.gtfs.org/terms#notice) - links to a [gtfs:Notice](http://vocab.gtfs.org/terms#Notice) that applies to the entire trip
 
 ### [gtfs:Block](http://vocab.gtfs.org/terms#Block)
 
@@ -585,6 +587,35 @@ _Optional properties_:
  * [gtfs:phone](http://vocab.gtfs.org/terms#phone) - the phone number to call to make the booking request
  * [gtfs:url](http://vocab.gtfs.org/terms#url) - a page with information about the booking rule
  * [gtfs:bookingUrl](http://vocab.gtfs.org/terms#bookingUrl) - an online interface or app where the booking request can be made
+
+### [gtfs:Notice](http://vocab.gtfs.org/terms#Notice)
+
+A text to be displayed to riders, which is already known when the schedule is planned. A [gtfs:Route](http://vocab.gtfs.org/terms#Route), [gtfs:Trip](http://vocab.gtfs.org/terms#Trip) or [gtfs:TripSegment](http://vocab.gtfs.org/terms#TripSegment) is linked to it with [gtfs:notice](http://vocab.gtfs.org/terms#notice). Don't use it for information that has its own property, such as [gtfs:bikesAllowed](http://vocab.gtfs.org/terms#bikesAllowed).
+
+_Mandatory properties_:
+ * [gtfs:displayText](http://vocab.gtfs.org/terms#displayText) - the text of the notice. It should be shorter than 250 characters, without formatting such as HTML entities.
+
+### [gtfs:TripSegment](http://vocab.gtfs.org/terms#TripSegment)
+
+A contiguous part of a [gtfs:Trip](http://vocab.gtfs.org/terms#Trip), to which a [gtfs:notice](http://vocab.gtfs.org/terms#notice) can apply.
+
+_Mandatory properties_:
+ * [gtfs:trip](http://vocab.gtfs.org/terms#trip) - the [gtfs:Trip](http://vocab.gtfs.org/terms#Trip) the segment is a part of
+ * [gtfs:fromStopSequence](http://vocab.gtfs.org/terms#fromStopSequence) - the [gtfs:stopSequence](http://vocab.gtfs.org/terms#stopSequence) of the first stop of the segment (xsd:nonNegativeInteger)
+ * [gtfs:toStopSequence](http://vocab.gtfs.org/terms#toStopSequence) - the [gtfs:stopSequence](http://vocab.gtfs.org/terms#stopSequence) of the last stop of the segment, which is included. It cannot be lower than [gtfs:fromStopSequence](http://vocab.gtfs.org/terms#fromStopSequence). (xsd:nonNegativeInteger)
+
+_Optional properties_:
+ * [gtfs:notice](http://vocab.gtfs.org/terms#notice) - links to a [gtfs:Notice](http://vocab.gtfs.org/terms#Notice) that applies to this part of the trip
+
+When both numbers are the same, the segment is only the time at that stop, from arrival to departure. Otherwise, it starts at the departure from the first stop and ends at the arrival at the last stop:
+
+```turtle
+<#segment> a gtfs:TripSegment ;
+           gtfs:trip <#trip> ;
+           gtfs:fromStopSequence 3 ;
+           gtfs:toStopSequence 5 ;
+           gtfs:notice [ a gtfs:Notice ; gtfs:displayText "No catering on this part of the trip" ] .
+```
 
 ### [gtfs:Attribution](http://vocab.gtfs.org/terms#Attribution)
 
