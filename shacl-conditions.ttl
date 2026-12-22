@@ -279,6 +279,15 @@ shapes:BookingRule-start a sh:NodeShape ;
         [ sh:not [ sh:property [ sh:path gtfs:bookingType ; sh:minCount 1 ; sh:in ( gtfs:RealTimeBooking ) ] ] ; sh:property [ sh:path gtfs:priorNoticeStartDay ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:priorNoticeStartTime ; sh:minCount 1 ] ; sh:property [ sh:path gtfs:priorNoticeDurationMax ; sh:maxCount 0 ] ]
     ) .
 
+# --- Trip segments
+
+shapes:TripSegment-order a sh:NodeShape ;
+    sh:targetClass gtfs:TripSegment ;
+    sh:property [
+        sh:path gtfs:fromStopSequence ; sh:lessThanOrEquals gtfs:toStopSequence ;
+        sh:message "gtfs:toStopSequence cannot be lower than gtfs:fromStopSequence"@en
+    ] .
+
 # --- Attributions
 
 shapes:Attribution-applies-to a sh:NodeShape ;

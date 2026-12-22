@@ -335,6 +335,18 @@ booking_rules.txt,drop_off_message,,Text,Optional,,gtfs:dropOffMessage,
 booking_rules.txt,phone_number,,Phone number,Optional,,gtfs:phone,
 booking_rules.txt,info_url,,URL,Optional,,gtfs:url,
 booking_rules.txt,booking_url,,URL,Optional,,gtfs:bookingUrl,
+notices.txt,,,,,,gtfs:Notice,
+notices.txt,notice_id,,Unique ID,Required,,uri,
+notices.txt,display_text,,Text,Required,,gtfs:displayText,
+notice_assignments.txt,,,,,,none,Each row is one gtfs:notice property
+notice_assignments.txt,notice_id,,Foreign ID referencing notices.notice_id,Required,,gtfs:notice,
+notice_assignments.txt,table_name,,Enum,Required,,none,"The type of the subject of gtfs:notice: a gtfs:Route, gtfs:Trip or gtfs:TripSegment"
+notice_assignments.txt,record_id,,Foreign ID,Required,,none,The subject of gtfs:notice
+trip_segments.txt,,,,,,gtfs:TripSegment,
+trip_segments.txt,trip_segment_id,,Unique ID,Required,,uri,
+trip_segments.txt,trip_id,,Foreign ID referencing trips.trip_id,Required,,gtfs:trip,
+trip_segments.txt,from_stop_sequence,,Non-negative integer,Required,,gtfs:fromStopSequence,
+trip_segments.txt,to_stop_sequence,,Non-negative integer,Required,,gtfs:toStopSequence,
 translations.txt,,,,,,gtfs:Translation,Text can use language tags instead
 translations.txt,table_name,,Enum,Required,,none,Identifies the resource and the property that is translated
 translations.txt,field_name,,Text,Required,,none,Identifies the resource and the property that is translated

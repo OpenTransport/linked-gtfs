@@ -224,7 +224,9 @@ class Generator:
             many = False
             if classes is None:  # a link table: the other column is the subject
                 subject = next(r for r in self.rows if r['file'] == row['file'] and r['field'] and r['term'] == 'none')
-                classes = self.classes[re.search(r'\w+\.txt|$', subject['type'].replace('.', '.txt.'))[0]]
+                classes = self.classes.get(re.search(r'\w+\.txt|$', subject['type'].replace('.', '.txt.'))[0])
+                if classes is None:  # the subject can be in several files: use the classes that list it in the spec
+                    continue
                 many = True
                 if (classes[0], path[0]) in done:
                     continue

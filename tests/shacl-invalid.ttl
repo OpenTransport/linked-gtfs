@@ -25,6 +25,11 @@
 <#g17> a gtfs:Feed ; shapes:violates shapes:Feed-publisher-name-recommended .
 <#g18> a gtfs:Pathway ; shapes:violates shapes:Pathway-pathwayMode-mandatory .
 <#g19> a gtfs:Frequency ; gtfs:startTime "6h" ; shapes:violates shapes:Frequency-startTime .
+<#g20> a gtfs:Notice ; shapes:violates shapes:Notice-displayText-mandatory .
+<#g21> a gtfs:Route ; gtfs:notice "No catering" ; shapes:violates shapes:Route-notice .
+<#g22> a gtfs:Trip ; gtfs:notice <#g21> ; shapes:violates shapes:Trip-notice .
+<#g23> a gtfs:TripSegment ; gtfs:notice <#g21> ; shapes:violates shapes:TripSegment-notice , shapes:TripSegment-trip-mandatory ,
+    shapes:TripSegment-fromStopSequence-mandatory , shapes:TripSegment-toStopSequence-mandatory .
 
 # One resource for each rule in shacl-conditions.ttl
 <#l1> a gtfs:Platform ; shapes:violates shapes:Platform-StationEntrance-name , shapes:Platform-StationEntrance-latitude , shapes:Platform-StationEntrance-longitude .
@@ -53,4 +58,5 @@
 <#b1> a gtfs:BookingRule ; gtfs:bookingType gtfs:SameDayBooking ; gtfs:priorNoticeLastDay 1 ; shapes:violates shapes:BookingRule-SameDayBooking , shapes:BookingRule-lastDay .
 <#b2> a gtfs:BookingRule ; gtfs:bookingType gtfs:PriorDayBooking ; gtfs:priorNoticeDurationMin 60 ; shapes:violates shapes:BookingRule-PriorDayBooking , shapes:BookingRule-duration .
 <#b3> a gtfs:BookingRule ; gtfs:bookingType gtfs:RealTimeBooking ; gtfs:priorNoticeStartDay 2 ; gtfs:priorNoticeStartTime "PT8H"^^xsd:duration ; shapes:violates shapes:BookingRule-start .
+<#n1> a gtfs:TripSegment ; gtfs:trip <#x> ; gtfs:fromStopSequence 5 ; gtfs:toStopSequence 3 ; shapes:violates shapes:TripSegment-order .
 <#a1> a gtfs:Attribution ; gtfs:route <#r1> ; gtfs:trip <#x> ; gtfs:isProducer false ; shapes:violates shapes:Attribution-applies-to , shapes:Attribution-role .

@@ -81,3 +81,11 @@
 <#booking1> a gtfs:BookingRule ; gtfs:bookingType gtfs:SameDayBooking ; gtfs:priorNoticeDurationMin 60 ; gtfs:priorNoticeDurationMax 600 .
 <#booking2> a gtfs:BookingRule ; gtfs:bookingType gtfs:PriorDayBooking ; gtfs:priorNoticeLastDay 1 ; gtfs:priorNoticeLastTime "PT17H"^^xsd:duration ;
     gtfs:priorNoticeStartDay 7 ; gtfs:priorNoticeStartTime "PT8H"^^xsd:duration ; gtfs:priorNoticeService <#weekly> .
+
+# Notices
+<#notice> a gtfs:Notice ; gtfs:displayText "No catering" , "Geen catering"@nl .
+<#notice2> a gtfs:Notice ; gtfs:displayText "Reservation recommended" .
+<#route2> a gtfs:Route ; gtfs:shortName "2" ; gtfs:routeType gtfs:Rail ; gtfs:agency <#agency> ; gtfs:notice <#notice> , <#notice2> .
+<#trip2> a gtfs:Trip ; gtfs:route <#route2> ; gtfs:service <#weekly> ; gtfs:notice <#notice> , <#notice2> .
+<#segment> a gtfs:TripSegment ; gtfs:trip <#trip2> ; gtfs:fromStopSequence 3 ; gtfs:toStopSequence 5 ; gtfs:notice <#notice> .
+<#segment2> a gtfs:TripSegment ; gtfs:trip <#trip2> ; gtfs:fromStopSequence 5 ; gtfs:toStopSequence 5 ; gtfs:notice <#notice2> .
