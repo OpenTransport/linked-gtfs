@@ -5,7 +5,7 @@
 @base <http://example.org/valid> .
 
 <#feed> a gtfs:Feed ; gtfs:publisher [ gtfs:name "Example" ; gtfs:url <https://example.org/> ] ; gtfs:language "en" ;
-    gtfs:startDate "2026-01-01"^^xsd:date ; gtfs:endDate "2026-12-31"^^xsd:date ; gtfs:version "1" ;
+    gtfs:startDate "2026-01-01"^^xsd:date ; gtfs:endDate "2026-12-31"^^xsd:date ; gtfs:version "1" ; gtfs:contactUrl "https://example.org/contact"^^xsd:anyURI ;
     gtfs:attribution <#attribution> ; gtfs:licenseRule <#license> ; gtfs:license <https://spdx.org/licenses/CC-BY-4.0> .
 <#license> a gtfs:LicenseRule ; gtfs:licensedTable "shapes" ; gtfs:license <https://spdx.org/licenses/CC0-1.0> .
 <#attribution> a gtfs:Attribution ; gtfs:name "Example" ; gtfs:isOperator true ; gtfs:route <#route> .

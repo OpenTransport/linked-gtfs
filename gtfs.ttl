@@ -19,7 +19,7 @@
 <http://vocab.gtfs.org/terms> a foaf:Document ;
                               foaf:primaryTopic <http://vocab.gtfs.org/terms#> ;
                               dct:issued "2014-10-23"^^xsd:date ;
-                              dct:modified "2026-12-17"^^xsd:date ;
+                              dct:modified "2026-12-22"^^xsd:date ;
                               dct:hasFormat <https://raw.githubusercontent.com/OpenTransport/linked-gtfs/master/gtfs.ttl> ;
                               cc:license <http://creativecommons.org/licenses/by/3.0/> ;
                               dct:rights "Copyright 2014 - Open Transport contributors" .
@@ -1206,7 +1206,8 @@ gtfs:contactUrl a rdf:Property ;
                   rdfs:label "Contact URL"@en ;
                   rdfs:comment "URL for contact information, a web-form, support desk, or other tools for communication regarding the GTFS dataset and data publishing practices. This is a technical contact for GTFS-consuming applications and not a customer service contact."@en ;
                   rdfs:domain gtfs:Feed ;
-                  rdfs:range xsd:string .                 
+                  adms:versionNotes "The range used to be xsd:string. Use an xsd:anyURI instead, such as \"https://example.org/contact\"^^xsd:anyURI."@en ;
+                  rdfs:range xsd:anyURI .
 
 gtfs:defaultLanguage a rdf:Property ;
                   rdfs:label "Default Language"@en ;
