@@ -165,6 +165,14 @@ shapes:endTime-old-notation a sh:NodeShape ;
         sh:message "Use an xsd:duration for gtfs:endTime, such as \"PT6H\" instead of \"06:00:00\""@en
     ] .
 
+shapes:contactUrl-old-notation a sh:NodeShape ;
+    sh:targetClass gtfs:Feed ;
+    sh:property [
+        sh:path gtfs:contactUrl ; sh:datatype <http://www.w3.org/2001/XMLSchema#anyURI> ;
+        sh:severity sh:Warning ;
+        sh:message "Use an xsd:anyURI for gtfs:contactUrl, such as \"https://example.org/contact\"^^xsd:anyURI"@en
+    ] .
+
 # --- Fares
 
 shapes:FareRule-applies-to a sh:NodeShape ;

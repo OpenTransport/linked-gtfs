@@ -28,7 +28,7 @@ _Recommended properties_:
  * [gtfs:language](http://vocab.gtfs.org/terms#language) - the main language used by the feed
  * [gtfs:distribution](http://vocab.gtfs.org/terms#distribution) - e.g., link to the zip or link to the Linked Data interface
  * [gtfs:version](http://vocab.gtfs.org/terms#version) - the version number
- * [gtfs:contactUrl](http://vocab.gtfs.org/terms#contactUrl) - a URL for technical contact about the dataset and its publishing practices, such as a web-form or support desk. This is not a customer service contact. (xsd:string)
+ * [gtfs:contactUrl](http://vocab.gtfs.org/terms#contactUrl) - a URL for technical contact about the dataset and its publishing practices, such as a web-form or support desk. This is not a customer service contact. For example, `"https://example.org/contact"^^xsd:anyURI`. (xsd:anyURI)
  * [gtfs:defaultLanguage](http://vocab.gtfs.org/terms#defaultLanguage) - the language to use when the data consumer doesn't know the language of the rider, often English (en) (xsd:string)
  * [gtfs:contactEmail](http://vocab.gtfs.org/terms#contactEmail) - an email address for technical contact about the dataset. This is not a customer service contact. (xsd:string)
  * [gtfs:attribution](http://vocab.gtfs.org/terms#attribution) - links to an [gtfs:Attribution](http://vocab.gtfs.org/terms#Attribution) that applies to the feed, or to a part of it
@@ -647,6 +647,8 @@ These properties duplicate an older property, which must be used instead:
 ### Changed datatypes
 
 The range of [gtfs:startTime](http://vocab.gtfs.org/terms#startTime) and [gtfs:endTime](http://vocab.gtfs.org/terms#endTime) used to be xsd:string, with values such as `"06:00:00"`. It is now xsd:duration, like all other times: `"PT6H"^^xsd:duration`. The SHACL shapes give a warning for the old notation.
+
+The range of [gtfs:contactUrl](http://vocab.gtfs.org/terms#contactUrl) used to be xsd:string. It is now xsd:anyURI: `"https://example.org/contact"^^xsd:anyURI`. The SHACL shapes give a warning for other notations.
 
 ### Alignments with other vocabularies
 
